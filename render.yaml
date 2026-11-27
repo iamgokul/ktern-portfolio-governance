@@ -1,0 +1,10 @@
+services:
+  - type: web
+    runtime: static
+    name: ktern-portfolio-motiva
+    buildCommand: echo "static"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
