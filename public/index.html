@@ -1,802 +1,987 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KTern.AI Portfolio · Prepared for Motiva</title>
+<meta name="robots" content="noindex, nofollow">
+<title>KTern.AI Portfolio · CIO briefing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/*
+VOICE   Executive, calm, confident. Few words, real numbers, every claim traceable.
+IDEA    A control room for the portfolio: one line of sight from goal to evidence.
+PICTURE Live flow of evidence rolling up from work to goals; agent screens that run.
+COLOUR  White and cool silver-greys, ink black, one committed red (#ED1C24).
+TYPE    Inter Tight for display, Inter for text.
+*/
 :root{
-  --red:#D71920; --red-d:#A8131A; --red-t:#FBE9EA;
-  --ink:#16181D; --slate:#454B57; --mute:#868C98; --line:#E4E1DC; --line2:#EFECE8;
-  --bg:#F6F4F1; --panel:#FFFFFF; --deep:#121419; --deep2:#1C1F26;
-  --ok:#2F7D5B; --ok-t:#E6F2EC; --warn:#C98A12; --warn-t:#FBF1DC; --risk:#C2312F; --risk-t:#F9E4E3;
-  --steel:#5B6B7C; --steel-t:#E8EDF2;
-  --hf:'Archivo',system-ui,-apple-system,Segoe UI,sans-serif;
-  --bf:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  --red:#ED1C24;--red-d:#C8141B;--red-t:rgba(237,28,36,.09);
+  --bg:#FFFFFF;--bg2:#F3F5F8;--bg3:#E9EDF2;--card:#FFFFFF;--ink:#0F1217;--ink2:#3B4350;--mute:#6B7482;--line:#E2E6EC;--line2:#EEF1F5;
+  --ok:#14965F;--ok-t:rgba(20,150,95,.12);--warn:#D99A00;--warn-t:rgba(217,154,0,.14);--risk:#E0262D;--risk-t:rgba(224,38,45,.1);
+  --steel:#8A94A6;--steel-t:#E6EAF0;--shadow:0 24px 60px -28px rgba(15,18,23,.28),0 2px 6px rgba(15,18,23,.05);
+  --hf:'Inter Tight',system-ui,-apple-system,Segoe UI,sans-serif;--bf:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  --hdr:66px;--pad:clamp(20px,5vw,88px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0C0D10;overflow:hidden;font-family:var(--bf);color:var(--ink);-webkit-font-smoothing:antialiased}
-#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#canvas{width:1920px;height:1080px;position:relative;background:var(--bg);transform-origin:center center;display:flex;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+[data-theme=dark]{
+  --bg:#0B0E13;--bg2:#11151C;--bg3:#181D26;--card:#141922;--ink:#F2F4F7;--ink2:#C3C9D2;--mute:#8C95A3;--line:#252C37;--line2:#1C222C;
+  --steel-t:#222935;--red-t:rgba(237,28,36,.16);--shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.noanim *,.noanim *::before,.noanim *::after{transition:none!important;animation:none!important}
 
-/* ---------- Rail (always visible navigation) ---------- */
-#rail{width:320px;flex:none;background:var(--deep);color:#fff;display:flex;flex-direction:column;padding:40px 0 28px;position:relative;z-index:5}
-.brand{padding:0 36px 30px;border-bottom:1px solid rgba(255,255,255,.08)}
-.brand .k{font-family:var(--hf);font-weight:800;font-size:26px;letter-spacing:-.3px}
-.brand .k span{color:var(--red)}
-.brand .p{font-size:13px;color:#9AA0AB;margin-top:6px;letter-spacing:.2px}
-.brand .p b{color:#fff;font-weight:600}
-#chapters{flex:1;overflow:hidden;padding:18px 0}
-.grp{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#6E7480;padding:16px 36px 8px;font-weight:600}
-.ch{display:flex;align-items:center;gap:14px;padding:9px 36px;cursor:pointer;color:#B5BAC4;font-size:15px;position:relative;transition:color .2s,background .2s}
-.ch .n{font-family:var(--hf);font-size:12px;color:#5E6470;width:20px;font-weight:600}
-.ch:hover{color:#fff;background:rgba(255,255,255,.03)}
-.ch.on{color:#fff;background:rgba(215,25,32,.12)}
-.ch.on::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;background:var(--red)}
-.ch.on .n{color:var(--red)}
-.ch.done .n{color:#8A909B}
-.railfoot{padding:18px 36px 0;border-top:1px solid rgba(255,255,255,.08)}
-.prog{height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .5s}
-.railfoot .hint{font-size:12px;color:#6E7480;margin-top:12px;display:flex;justify-content:space-between}
-kbd{font-family:var(--bf);font-size:11px;border:1px solid #3A3F49;border-radius:4px;padding:1px 6px;color:#9AA0AB}
+/* ---------- header ---------- */
+#hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:50;display:flex;align-items:center;gap:20px;padding:0 var(--pad);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);transition:background .3s}
+.logo{font-family:var(--hf);font-weight:800;font-size:19px;letter-spacing:-.2px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo b{color:var(--red)}
+.logo .sub{font-weight:600;color:var(--mute);font-size:14px;padding-left:10px;border-left:1px solid var(--line)}
+@media(max-width:1440px){.logo .sub{display:none}}
+.ondark #hdr{background:rgba(11,14,19,.82);border-bottom-color:#1E242E;color:#F2F4F7}.ondark #nav a{color:#8C95A3}.ondark #nav a.on,.ondark #nav a:hover{color:#fff;background:transparent}.ondark .ib{background:transparent;border-color:#323A47}.ondark .ib svg{stroke:#fff}.ondark .logo .sub{border-color:#323A47}
+#nav{display:flex;gap:2px;margin-left:auto;position:relative}
+#nav a{position:relative;padding:8px 12px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
+#nav a:hover{color:var(--ink);background:var(--bg2)}
+#nav a.on{color:var(--ink);font-weight:600}
+#nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-12px;height:3px;border-radius:2px;background:var(--red)}
+.tools{display:flex;gap:6px;margin-left:8px}
+.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;background:var(--card);transition:border-color .2s,background .2s}
+.ib:hover{border-color:var(--red)}
+.ib svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#burger{display:none}
+#prog{position:fixed;top:var(--hdr);left:0;height:2px;background:var(--red);width:0;z-index:51;transition:width .15s}
+#menu{position:fixed;inset:var(--hdr) 0 auto 0;z-index:49;background:var(--bg);border-bottom:1px solid var(--line);padding:12px var(--pad) 22px;display:none;flex-direction:column}
+#menu.open{display:flex}
+#menu a{padding:13px 4px;border-bottom:1px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:500;display:flex;gap:14px}
+#menu a i{font-style:normal;color:var(--red);font-family:var(--hf);font-weight:700;width:22px}
+@media(max-width:1180px){#nav{display:none}#burger{display:grid}.tools{margin-left:auto}}
 
-/* ---------- Stage ---------- */
-#stage{flex:1;position:relative}
-.slide{position:absolute;inset:0;padding:84px 110px 110px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;display:flex;flex-direction:column}
-.slide.on{opacity:1;visibility:visible}
-.slide.dark{background:var(--deep);color:#fff}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.slide.on .rv{opacity:1;transform:none}
-.slide.on .d1{transition-delay:.08s}.slide.on .d2{transition-delay:.18s}.slide.on .d3{transition-delay:.28s}.slide.on .d4{transition-delay:.38s}.slide.on .d5{transition-delay:.48s}.slide.on .d6{transition-delay:.58s}.slide.on .d7{transition-delay:.68s}
-
-.eyebrow{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
-h1{font-family:var(--hf);font-weight:800;font-size:104px;line-height:.98;letter-spacing:-2.5px}
-h2{font-family:var(--hf);font-weight:700;font-size:54px;line-height:1.06;letter-spacing:-1.2px;max-width:1300px}
-.lede{font-size:23px;line-height:1.5;color:var(--slate);max-width:1150px;margin-top:20px}
-.dark .lede{color:#B5BAC4}
-.body{flex:1;margin-top:44px;min-height:0;position:relative}
-.foot{position:absolute;left:110px;bottom:40px;font-size:13px;color:var(--mute)}
-.dark .foot{color:#6E7480}
-
-/* controls */
-#ctrl{position:absolute;right:56px;bottom:30px;display:flex;align-items:center;gap:14px;z-index:6}
-#ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:all .2s}
-#ctrl button:hover{border-color:var(--red);background:var(--red)}
-#ctrl button:hover svg{stroke:#fff}
-#ctrl svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2}
-#count{font-family:var(--hf);font-size:15px;color:var(--mute);min-width:64px;text-align:center}
-#count b{color:var(--ink)}
-.isdark #ctrl button{background:transparent;border-color:#3A3F49}.isdark #ctrl svg{stroke:#fff}.isdark #count b{color:#fff}
-
-/* ---------- generic components ---------- */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--line2);color:var(--slate)}
+/* ---------- chapters ---------- */
+.chap{min-height:100vh;min-height:100dvh;padding:calc(var(--hdr) + clamp(28px,5vh,64px)) var(--pad) clamp(40px,7vh,80px);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center}
+.chap.alt{background:var(--bg2)}
+.wrap{width:100%;max-width:1480px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--red);margin-bottom:16px}
+.kick i{font-style:normal;font-family:var(--hf);width:26px;height:26px;border-radius:8px;background:var(--red-t);display:grid;place-items:center;font-size:12px}
+h1,h2,h3,h4{font-family:var(--hf);letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,52px);line-height:1.06;font-weight:700;max-width:1100px}
+.lede{font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:var(--ink2);max-width:780px;margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,4vh,40px)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.in .rv{opacity:1;transform:none}
+.in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}.in .rv:nth-child(5){transition-delay:.32s}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:8px 14px;white-space:nowrap}
+.pbtn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border-radius:10px;padding:11px 18px;border:1px solid var(--line);background:var(--card);transition:all .2s;white-space:nowrap}
+.pbtn:hover{border-color:var(--ink)}
+.pbtn.red{background:var(--red);border-color:var(--red);color:#fff}
+.pbtn.red:hover{background:var(--red-d)}
+.pbtn svg{width:15px;height:15px;fill:currentColor}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
-.d-ok{background:var(--ok)}.d-warn{background:var(--warn)}.d-risk{background:var(--risk)}.d-steel{background:var(--steel)}
-.illus{position:absolute;right:110px;top:92px;font-size:12px;color:var(--mute);border:1px dashed #CFCAC3;padding:4px 10px;border-radius:6px}
-
-/* ---------- App window (illustrative product screens) ---------- */
-.app{background:#fff;border:1px solid #DAD6D0;border-radius:14px;box-shadow:0 30px 60px -30px rgba(20,22,28,.35),0 2px 6px rgba(20,22,28,.05);overflow:hidden;display:flex;flex-direction:column;font-size:14px}
-.app .bar{height:46px;background:#FAF9F7;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:16px;flex:none}
-.app .bar .lg{font-family:var(--hf);font-weight:800;font-size:15px}.app .bar .lg span{color:var(--red)}
-.app .bar .crumb{font-size:13px;color:var(--mute)}.app .bar .crumb b{color:var(--ink);font-weight:600}
-.app .bar .sp{flex:1}
-.app .bar .av{width:26px;height:26px;border-radius:50%;background:var(--steel-t);font-size:11px;display:grid;place-items:center;color:var(--steel);font-weight:700}
-.app .wrap{display:flex;flex:1;min-height:0}
-.app .side{width:58px;background:#FAF9F7;border-right:1px solid var(--line);padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:14px;flex:none}
-.app .side i{width:26px;height:26px;border-radius:7px;background:var(--line2);display:block}
-.app .side i.on{background:var(--red)}
-.app .main{flex:1;padding:22px 24px;min-width:0;overflow:hidden}
-.app h4{font-family:var(--hf);font-size:18px;font-weight:700;margin-bottom:4px}
-.app .sub{font-size:12.5px;color:var(--mute)}
-.agentnote{background:linear-gradient(0deg,#FFF,#FFF) padding-box,linear-gradient(120deg,var(--red),#E8A33D) border-box;border:1.5px solid transparent;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.5;color:var(--slate)}
-.agentnote .who{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);font-size:13px;margin-bottom:6px}
-.spark{width:20px;height:20px;border-radius:6px;background:var(--red);display:grid;place-items:center;flex:none}
+.d-ok{background:var(--ok)}.d-warn{background:var(--warn)}.d-risk{background:var(--risk)}.d-st{background:var(--steel)}
+.illus{font-size:12px;color:var(--mute)}
+.spark{width:22px;height:22px;border-radius:7px;background:var(--red);display:inline-grid;place-items:center;flex:none}
 .spark svg{width:12px;height:12px;fill:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
-table.t{width:100%;border-collapse:collapse;font-size:13.5px}
-table.t th{text-align:left;font-weight:600;color:var(--mute);font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--line)}
-table.t td{padding:12px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
-table.t tr.hl td{background:#FFF8F0}
-.bar-mini{height:6px;background:var(--line2);border-radius:3px;overflow:hidden}
-.bar-mini i{display:block;height:100%}
 
-/* ---------- slide specific ---------- */
-/* hero */
-.hero h1{font-size:132px;margin-top:70px}
-.hero h1 em{font-style:normal;color:var(--red)}
-.hero .lede{font-size:26px;max-width:980px;margin-top:34px}
-.sight{position:absolute;left:110px;right:110px;bottom:150px;display:flex;justify-content:space-between}
-.sight .track{position:absolute;left:12px;right:12px;top:47px;height:3px;background:rgba(255,255,255,.08)}
-.sight .track i{display:block;height:100%;width:0;background:var(--red)}
-.slide.on .sight .track i{animation:draw 2.2s .5s ease forwards}
-@keyframes draw{to{width:100%}}
-.sight .nd{position:relative;display:flex;flex-direction:column;gap:12px;width:280px}
-.sight .nd:nth-child(n+3){align-items:center;text-align:center}
-.sight .nd:last-child{align-items:flex-end;text-align:right}
-.sight .nd b{font-family:var(--hf);font-size:21px;color:#fff}
-.sight .nd .o{width:26px;height:26px;border-radius:50%;background:var(--deep);border:3px solid var(--red);position:relative;z-index:1}
-.sight .nd:last-child .o{background:var(--red)}
-.sight .nd span{color:#9AA0AB;font-size:16px}
-.hero .meta{position:absolute;right:110px;top:84px;text-align:right;font-size:14px;color:#8A909B;line-height:1.7}
-.hero .meta b{color:#fff;font-weight:600}
+/* ---------- HOME ---------- */
+#home{background:#0B0E13;color:#F2F4F7;overflow:hidden;padding-bottom:0}
+#home .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;flex:1}
+#home .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9AA3B0;font-weight:600}
+#home .eyebrow b{color:var(--red)}
+#home h1{font-size:clamp(46px,6.4vw,104px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin-top:22px}
+#home h1 em{font-style:normal;color:var(--red);display:block}
+#home .lede{color:#B4BCC8;font-size:clamp(17px,1.4vw,21px);margin-top:26px;max-width:620px}
+#home .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+#home .pbtn{background:transparent;border-color:#323A47;color:#fff}
+#home .pbtn.red{background:var(--red);border-color:var(--red)}
+.netbox{position:relative;height:min(64vh,600px);min-height:340px}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.netlbl{position:absolute;top:0;transform:translateX(-50%);font-family:var(--hf);font-weight:700;font-size:clamp(13px,1vw,16px);color:#fff;white-space:nowrap;text-align:center}
+.netlbl small{display:block;font-family:var(--bf);font-weight:400;font-size:12px;color:#8C95A3;margin-top:2px}
+.homefoot{display:flex!important;flex:none!important;justify-content:space-between;gap:20px;border-top:1px solid #1E242E;padding:18px 0;margin-top:clamp(20px,4vh,40px);font-size:13px;color:#7D8695;flex-wrap:wrap}
+.homefoot kbd{font-family:var(--bf);border:1px solid #323A47;border-radius:5px;padding:1px 7px;color:#B4BCC8;font-size:12px}
 
-/* shifts */
-.shifts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
-.shift{background:#fff;border:1px solid var(--line);border-radius:16px;padding:38px 36px 36px;position:relative;overflow:hidden;min-height:430px;display:flex;flex-direction:column}
-.shift .num{font-family:var(--hf);font-size:15px;color:var(--red);font-weight:700;letter-spacing:1px}
-.shift h3{font-family:var(--hf);font-size:34px;line-height:1.1;margin:18px 0 16px;letter-spacing:-.5px}
-.shift p{font-size:18px;line-height:1.55;color:var(--slate)}
-.shift .from{margin-top:auto;padding-top:26px;border-top:1px solid var(--line2);font-size:15px;color:var(--mute);display:flex;gap:10px;align-items:center}
-.shift .from s{color:var(--mute)}
-.shift .from b{color:var(--ink);font-weight:600}
-.band{margin-top:30px;display:flex;align-items:center;gap:18px;font-size:19px;color:var(--slate)}
-.band .tag{font-size:14px;padding:7px 14px;background:#fff;border:1px solid var(--line)}
+/* ---------- SHIFT ---------- */
+.shiftgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.seg{display:inline-flex;background:var(--bg3);border-radius:12px;padding:4px;gap:4px}
+.seg button{padding:9px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mute);transition:all .25s}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.flip{position:relative;margin-top:18px;min-height:380px}
+.face{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.face.off{opacity:0;transform:translateY(14px) scale(.98);pointer-events:none}
+.face .ttl{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.face h4{font-size:21px}
+.face .src{font-size:13px;color:var(--mute);margin-top:4px}
+.bigstat{display:flex;align-items:center;gap:12px;margin:22px 0 18px;font-family:var(--hf);font-size:clamp(24px,2vw,30px);font-weight:700}
+.bigstat .dot{width:14px;height:14px}
+.today .bigstat{color:var(--ink2)}
+.quote{background:var(--bg2);border-radius:12px;padding:16px 18px;font-size:15px;color:var(--ink2);font-style:italic}
+.sigrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line2);font-size:14.5px}
+.sigrow .meter{grid-column:1/-1;height:7px;background:var(--bg3);border-radius:4px;position:relative;overflow:hidden}
+.sigrow .meter i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.sigrow .meter s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.sigrow b{font-weight:700;white-space:nowrap}
+.shifts{display:grid;gap:14px}
+.sh{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.sh .n{font-family:var(--hf);font-weight:800;font-size:34px;color:var(--red);line-height:1}
+.sh h3{font-size:clamp(20px,1.6vw,24px);line-height:1.2}
+.sh p{color:var(--ink2);margin-top:6px;font-size:15.5px}
+.sh .fr{margin-top:10px;font-size:13.5px;color:var(--mute)}.sh .fr s{opacity:.8}.sh .fr b{color:var(--ink);font-weight:600}
 
-/* model */
-.model{display:grid;grid-template-columns:1fr 430px;gap:44px;height:100%}
-.tiers{display:flex;flex-direction:column;gap:12px}
-.tier{display:grid;grid-template-columns:200px 1fr;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tier .lv{background:#FAF9F7;border-right:1px solid var(--line);padding:18px 22px;font-family:var(--hf);font-weight:700;font-size:19px;display:flex;flex-direction:column;justify-content:center}
-.tier .lv small{font-family:var(--bf);font-weight:500;font-size:12.5px;color:var(--mute);margin-top:3px}
-.tier .ex{padding:16px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px}
-.tier .ex .chip{background:var(--line2);border-radius:8px;padding:8px 13px;font-size:15px}
-.tier .ex .chip.sap{background:var(--steel-t)}
-.tier .ex .chip.ns{background:#F3EEE6}
-.tier.ev{border-color:var(--red)}
-.tier.ev .lv{background:var(--red);color:#fff;border-right:0}.tier.ev .lv small{color:#FFD9DA}
-.tier:nth-child(2){margin-left:24px}.tier:nth-child(3){margin-left:48px}.tier:nth-child(4){margin-left:72px}.tier:nth-child(5){margin-left:96px}
-.cross{background:var(--deep);color:#fff;border-radius:16px;padding:34px}
-.cross h3{font-family:var(--hf);font-size:24px;margin-bottom:8px}
-.cross p{color:#9AA0AB;font-size:15px;line-height:1.5;margin-bottom:22px}
-.cross ul{list-style:none;display:grid;gap:12px}
-.cross li{display:flex;gap:14px;align-items:flex-start;font-size:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
-.cross li b{display:block;font-weight:600}.cross li span{color:#9AA0AB;font-size:14px}
-.cross li i{width:8px;height:8px;background:var(--red);border-radius:2px;margin-top:8px;flex:none}
+/* ---------- MODEL ---------- */
+.goalpick{display:flex;gap:8px;flex-wrap:wrap}
+.goalpick button{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink2);transition:all .25s}
+.goalpick button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modelbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2vw,26px);box-shadow:var(--shadow)}
+#modelsvg{width:100%;height:auto;display:block}
+#modelsvg .colh{font-family:var(--hf);font-size:15px;font-weight:700;fill:var(--ink)}
+#modelsvg .colh2{font-size:12px;fill:var(--mute)}
+#modelsvg .nd rect{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+#modelsvg .nd text{font-family:var(--bf);font-size:14.5px;font-weight:600;fill:var(--ink)}
+#modelsvg .nd text.t2{font-size:11.5px;font-weight:500;fill:var(--mute)}
+#modelsvg .nd.goal rect{fill:var(--bg2)}#modelsvg .nd.goal text.t2{font-size:14.5px;font-weight:600;fill:var(--ink)}#modelsvg .nd.goal.sel text.t2{fill:var(--bg)}
+#modelsvg .nd.sel rect{fill:var(--ink);stroke:var(--ink)}#modelsvg .nd.sel text{fill:var(--bg)}#modelsvg .nd.sel text.t2{fill:var(--steel)}
+#modelsvg .nd.ev rect{fill:var(--red-t);stroke:transparent}
+#modelsvg .nd.ev text{fill:var(--ink)}
+#modelsvg .nd.ev text.num{font-family:var(--hf);font-size:17px;font-weight:800;fill:var(--red)}
+#modelsvg .lk{fill:none;stroke:var(--steel);stroke-width:1.5;opacity:.55;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drawln .9s cubic-bezier(.2,.7,.2,1) forwards}
+#modelsvg .lk.ev{stroke:var(--red);opacity:.6}
+#modelsvg .fade{opacity:0;animation:fin .5s forwards}
+#modelsvg .tag rect{rx:5}
+@keyframes drawln{to{stroke-dashoffset:0}}
+@keyframes fin{to{opacity:1}}
+.carried{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.carried span.lbl{font-size:14px;color:var(--mute);margin-right:4px}
 
-/* office */
-.cycle{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;position:relative}
-.cycle::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 10px,transparent 10px 18px)}
-.stg{position:relative;text-align:left}
-.stg .pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;background:var(--bg);padding:0 10px 0 0}
-.stg .pill .c{width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid var(--red);display:grid;place-items:center;font-family:var(--hf);font-weight:800;font-size:20px;color:var(--red)}
-.stg .verb{font-family:var(--hf);font-weight:700;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin:22px 0 8px}
-.stg .ag{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 18px;min-height:250px}
-.stg .ag h5{font-family:var(--hf);font-size:20px;line-height:1.15;margin-bottom:10px}
-.stg .ag p{font-size:14.5px;line-height:1.5;color:var(--slate)}
-.copilot{margin-top:26px;background:var(--deep);color:#fff;border-radius:14px;padding:24px 30px;display:flex;align-items:center;gap:22px}
-.copilot .spark{width:44px;height:44px;border-radius:12px}.copilot .spark svg{width:22px;height:22px}
-.copilot h5{font-family:var(--hf);font-size:22px}
-.copilot p{color:#9AA0AB;font-size:16px;margin-top:3px}
-.copilot .q{margin-left:auto;background:var(--deep2);border:1px solid #2E323B;border-radius:10px;padding:12px 18px;color:#D5D8DE;font-size:15px}
+/* ---------- OFFICE ---------- */
+.officegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.orbitbox{position:relative;aspect-ratio:1/1;max-height:min(70vh,640px);margin:0 auto;width:100%}
+#orbit{width:100%;height:100%;overflow:visible}
+#orbit .ring{fill:none;stroke:var(--line);stroke-width:2}
+#orbit .ringp{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
+#orbit .an circle{fill:var(--card);stroke:var(--line);stroke-width:2;transition:all .35s}
+#orbit .an text{font-family:var(--hf);font-weight:700;fill:var(--ink);font-size:15px;text-anchor:middle;transition:fill .3s}
+#orbit .an text.v{font-family:var(--bf);font-weight:600;font-size:11.5px;letter-spacing:.08em;fill:var(--mute);text-transform:uppercase}
+#orbit .an{cursor:pointer}
+#orbit .an.on circle{fill:var(--red);stroke:var(--red);r:34}
+#orbit .an.on text.num{fill:#fff}
+#orbit .an.on text.v{fill:var(--red)}
+#orbit .an.done circle{stroke:var(--red)}
+#orbit .core circle{fill:var(--ink)}
+#orbit .core text{fill:var(--bg);font-family:var(--hf);font-weight:700;text-anchor:middle}
+#orbit .pulse{fill:none;stroke:var(--red);stroke-width:2;opacity:0;transform-origin:center;transform-box:fill-box}
+.agcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,2.4vw,34px);box-shadow:var(--shadow);min-height:380px;display:flex;flex-direction:column}
+.agcard .stage{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.agcard h3{font-size:clamp(26px,2.3vw,36px);margin:8px 0 10px}
+.agcard p.what{font-size:17px;color:var(--ink2);line-height:1.55}
+.agcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;margin-top:22px;font-size:15px;padding-top:20px;border-top:1px solid var(--line2)}
+.agcard dt{color:var(--mute);font-weight:500}
+.agcard dd{color:var(--ink);font-weight:500}
+.agcard .ctl{display:flex;gap:8px;margin-top:auto;padding-top:22px;align-items:center;flex-wrap:wrap}
+.agcard .fadebox{transition:opacity .35s,transform .35s}
+.agcard .fadebox.swap{opacity:0;transform:translateY(8px)}
 
-/* split layout for agent slides */
-.split{display:grid;grid-template-columns:470px 1fr;gap:56px;height:100%}
-.split .txt h2{font-size:46px}
-.split .txt .lede{font-size:19.5px;margin-top:16px}
-.pts{list-style:none;margin-top:30px;display:grid;gap:18px}
-.pts li{position:relative;padding-left:32px;font-size:17px;line-height:1.45;color:var(--slate)}
-.pts li b{color:var(--ink);font-weight:600}
-.pts li::before{content:"";position:absolute;left:0;top:12px;width:18px;height:2px;background:var(--red)}
-.agentname{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 16px 7px 8px;margin-bottom:22px}
-.screen{position:relative;height:100%}
-.screen .app{max-height:100%}
+/* ---------- AGENTS ---------- */
+.atabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.atabs button{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--ink2);transition:all .25s}
+.atabs button i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--bg3);display:grid;place-items:center;font-family:var(--hf);font-size:12px;color:var(--mute);transition:all .25s}
+.atabs button.on{border-color:var(--ink);color:var(--ink)}
+.atabs .sb{font-weight:500;color:var(--mute)}
+.atabs .sb{display:none}
+.atabs button.on i{background:var(--red);color:#fff}
+.pane{display:none;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(22px,3.5vw,56px);align-items:start}
+.pane.on{display:grid;animation:fin .4s}
+.ptxt h3{font-size:clamp(26px,2.4vw,38px);line-height:1.1}
+.ptxt .lede{font-size:16.5px}
+.ptxt ul{list-style:none;margin-top:22px;display:grid;gap:14px}
+.ptxt li{position:relative;padding-left:26px;font-size:15.5px;color:var(--ink2);line-height:1.5}
+.ptxt li::before{content:"";position:absolute;left:0;top:11px;width:14px;height:2px;background:var(--red)}
+.ptxt li b{color:var(--ink);font-weight:600}
+.ptxt .ctl{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
 
-/* strategy screen */
-.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-.goal{border:1px solid var(--line);border-radius:10px;padding:14px}
-.goal .gt{font-weight:700;font-size:13.5px;line-height:1.3;min-height:36px}
-.goal .gm{font-size:12px;color:var(--mute);margin:8px 0 8px}
-.goal .ini{font-size:12.5px;padding:7px 9px;background:#FAF9F7;border-radius:6px;margin-top:6px;display:flex;align-items:center;gap:7px}
-.intake{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.score{font-family:var(--hf);font-size:44px;font-weight:800;color:var(--ink);line-height:1}
+/* app window */
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;font-size:14px}
+.app .bar{height:46px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.app .dots{display:flex;gap:6px}.app .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.app .crumb{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.app .crumb b{color:var(--ink);font-weight:600}
+.app .bar .sp{flex:1}
+.app .body{padding:clamp(14px,1.6vw,22px);display:grid;gap:14px}
+.app h5{font-family:var(--hf);font-size:17px}
+.app .sub{font-size:12.5px;color:var(--mute)}
+.cardin{border:1px solid var(--line);border-radius:12px;padding:14px}
+.note{border-radius:12px;padding:15px 17px;font-size:14px;line-height:1.5;color:var(--ink2);background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--red),#F5A524) border-box;border:1.5px solid transparent}
+.note .who{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);font-size:13px;margin-bottom:6px}
+.note b{color:var(--ink)}
+.cite{display:inline-flex;font-size:11px;font-weight:600;background:var(--steel-t);color:var(--ink2);border-radius:5px;padding:1px 7px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+/* animation states */
+.a{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.a.show{opacity:1;transform:none}
+.grow{width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+/* align */
+.cov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cov .g{border:1px solid var(--line);border-radius:11px;padding:12px}
+.cov .g.unl{border-color:var(--risk);background:var(--risk-t)}
+.cov .gt{font-weight:700;font-size:13px;line-height:1.3;min-height:34px}
+.cov .gm{font-size:12px;color:var(--mute);margin:6px 0}
+.mbar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}.mbar i{display:block;height:100%;border-radius:3px}
+.cov .ini{font-size:12px;margin-top:8px;display:flex;gap:6px;align-items:center;color:var(--ink2)}
+.duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+.score{font-family:var(--hf);font-size:46px;font-weight:800;line-height:1}
 .score small{font-size:16px;color:var(--mute);font-weight:600}
-.kv{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line2)}
-.kv span{color:var(--mute)}
-
-/* sentinel */
-.sig{display:flex;gap:6px}
-.sig i{width:22px;height:8px;border-radius:2px;display:block}
-.vs{display:flex;align-items:center;gap:8px;font-size:13px}
-.trend svg{width:80px;height:24px}
-
-/* graph */
-.graph svg{width:100%;height:100%}
-.gnode rect{fill:#fff;stroke:#CFCAC3;stroke-width:1.2}
-.gnode text{font-family:var(--bf);font-size:15px;fill:var(--ink);font-weight:600}
-.gnode text.s{font-weight:400;fill:var(--mute);font-size:12.5px}
-.gnode.hot rect{stroke:var(--red);stroke-width:2.2}
-.edge{stroke:#CFCAC3;stroke-width:1.5;fill:none}
-.edge.hot{stroke:var(--red);stroke-width:3;stroke-dasharray:8 6;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-14}}
-.edge.amb{stroke:var(--warn);stroke-width:2}
-
-/* scenario */
-.prompt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px;font-size:15px}
-.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.scn{border:1px solid var(--line);border-radius:12px;padding:16px}
-.scn.pick{border:2px solid var(--red)}
-.scn h6{font-family:var(--hf);font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.imp{display:flex;justify-content:space-between;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--line2);gap:10px}
-.imp b{font-weight:600;white-space:nowrap}
-.cap{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:12px;padding-top:10px;position:relative}
-.cap .b{flex:1;border-radius:4px 4px 0 0;background:var(--steel-t);position:relative}
-.cap .b.over{background:var(--risk-t);border-top:3px solid var(--risk)}
-.cap .lim{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ink);}
-.cap .lim span{position:absolute;right:0;top:-18px;font-size:11px;color:var(--mute)}
-.caplbl{display:flex;gap:6px;font-size:11px;color:var(--mute)}.caplbl span{flex:1;text-align:center}
-
-/* steerco */
-.deckthumbs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.th{border:1px solid var(--line);border-radius:10px;min-height:170px;padding:16px 16px 16px 20px;position:relative;background:#fff;overflow:hidden}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line2)}
+.kv span{color:var(--mute)}.kv b{text-align:right}
+/* sense */
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th{text-align:left;font-weight:600;color:var(--mute);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.t td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+table.t tr.a{transform:translateX(-10px)}table.t tr.a.show{transform:none}
+table.t tr.hl td{background:var(--warn-t)}
+.vs{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ev .calc{display:inline-block;height:10px;width:90px;border-radius:5px;background:linear-gradient(90deg,var(--bg3),var(--line),var(--bg3));background-size:200% 100%;animation:shim 1s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.sig{display:flex;gap:4px}.sig i{width:18px;height:8px;border-radius:2px;display:block}
+/* resolve */
+.graph svg{width:100%;height:auto;display:block}
+.graph .gn rect{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+.graph .gn text{font-family:var(--bf);font-size:15px;font-weight:600;fill:var(--ink)}
+.graph .gn text.s{font-weight:500;fill:var(--mute);font-size:12.5px}
+.graph .gn.hot rect{stroke:var(--risk);stroke-width:2.4}
+.graph .ed{fill:none;stroke:var(--steel);stroke-width:1.6;opacity:.6;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1s ease}
+.graph .ed.drawn{stroke-dashoffset:0}
+.graph .ed.amb{stroke:var(--warn);opacity:.9}
+.graph .ed.hot{stroke:var(--risk);stroke-width:3;opacity:1;stroke-dasharray:9 7;stroke-dashoffset:0;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+/* decide */
+.prompt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ink);border-radius:12px;padding:13px 15px;font-size:15px;min-height:50px}
+.prompt .caret{display:inline-block;width:2px;height:18px;background:var(--red);margin-left:2px;animation:blink 1s steps(1) infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:14px}
+.opt.pick{border:2px solid var(--red)}
+.opt h6{font-family:var(--hf);font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.imp{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line2)}
+.imp b{white-space:nowrap}
+.rec{font-size:11px;font-weight:700;color:var(--red);background:var(--red-t);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.capw{display:flex;align-items:flex-end;gap:6px;height:100px;position:relative;margin-top:8px}
+.capw .b{flex:1;height:0;background:var(--steel-t);border-radius:4px 4px 0 0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.capw .b.over{background:var(--risk-t);border-top:3px solid var(--risk)}
+.capw .lim{position:absolute;left:0;right:0;bottom:70px;border-top:1.5px dashed var(--ink);opacity:.6}
+.capl{display:flex;gap:6px;font-size:11px;color:var(--mute);margin-top:4px}.capl span{flex:1;text-align:center}
+/* report */
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:14px}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.th{border:1px solid var(--line);border-radius:10px;padding:13px 13px 13px 17px;min-height:132px;position:relative;overflow:hidden;background:var(--card)}
+.th.a{transform:scale(.94)}.th.a.show{transform:none}
+.th .rd{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
 .th .tt{font-family:var(--hf);font-weight:700;font-size:13px;margin-bottom:8px}
-.th .ln{height:6px;background:var(--line2);border-radius:3px;margin:6px 0}
-.th .rd{position:absolute;top:0;left:0;width:5px;height:100%;background:var(--red)}
-.th .kp{display:flex;gap:8px;margin-top:6px}
-.th .kp{gap:5px}.th .kp div{flex:1;min-width:0;border:1px solid var(--line2);border-radius:6px;padding:7px;font-family:var(--hf);font-size:16px;font-weight:700;white-space:nowrap}
-.th .kp div small{display:block;font-family:var(--bf);font-size:10.5px;color:var(--mute);font-weight:500;white-space:normal;line-height:1.3;margin-top:3px}
-.gen{border:1px solid var(--line);border-radius:12px;padding:20px}
-.fld{margin-top:12px}.fld label{display:block;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;font-weight:600;margin-bottom:6px}
-.fld .in{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px;display:flex;justify-content:space-between}
-.seg{display:flex;gap:6px}.seg span{flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
-.seg span.on{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600}
-.check{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:7px 0}
-.check i{width:18px;height:18px;border-radius:5px;background:var(--ok);display:grid;place-items:center;flex:none}
-.check i::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
-
-/* copilot */
-.chat{display:flex;flex-direction:column;gap:16px}
-.msg{max-width:84%;font-size:15px;line-height:1.55}
-.msg.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;padding:14px 18px}
-.msg.a{align-self:flex-start;background:#FAF9F7;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:16px 20px}
-.msg.a ol{margin:8px 0 6px 18px}.msg.a li{margin:6px 0}
-.cite{display:inline-flex;font-size:11px;font-weight:600;background:var(--steel-t);color:var(--steel);border-radius:5px;padding:1px 7px;margin-left:4px;vertical-align:1px}
-.brief{background:var(--deep);color:#fff;border-radius:14px;padding:24px;height:100%}
-.brief h5{font-family:var(--hf);font-size:18px;margin-bottom:4px}
-.brief .s{font-size:12.5px;color:#8A909B;margin-bottom:16px}
-.brief .it{padding:13px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px;line-height:1.5;color:#D5D8DE;display:flex;gap:12px}
-.brief .it b{color:#fff}
-
-/* value */
-.vrow{display:grid;grid-template-columns:230px 1fr 110px;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line2);font-size:14px}
-.vbar{position:relative;height:22px;background:var(--line2);border-radius:5px;overflow:hidden}
-.vbar .pl{position:absolute;top:0;bottom:0;left:0;border-right:2px solid var(--ink)}
+.th .ln{height:6px;background:var(--bg3);border-radius:3px;margin:7px 0}
+.th .kp{display:flex;gap:6px}.th .kp div{flex:1;border:1px solid var(--line2);border-radius:7px;padding:7px;font-family:var(--hf);font-weight:800;font-size:17px}
+.th .kp small{display:block;font-family:var(--bf);font-size:10.5px;font-weight:500;color:var(--mute);line-height:1.3;margin-top:3px}
+.ck{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:7px 0;color:var(--mute);transition:color .3s}
+.ck i{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;transition:all .3s}
+.ck.done{color:var(--ink)}.ck.done i{background:var(--ok);border-color:var(--ok)}
+.ck.done i::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.dl{width:100%;justify-content:center;padding:12px;opacity:.35;transition:opacity .4s}
+.dl.ready{opacity:1}
+.fmt{display:flex;gap:6px;margin:10px 0}.fmt span{flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;padding:7px;font-size:12.5px}.fmt span.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+/* ask */
+.chat{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;font-size:14.5px;line-height:1.55}
+.msg.u{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:16px 16px 4px 16px;padding:12px 16px}
+.msg.b{align-self:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:14px 18px}
+.msg.b ol{margin:6px 0 4px 18px}.msg.b li{margin:5px 0}
+.brief{background:#0B0E13;color:#E9ECF1;border-radius:14px;padding:18px}
+[data-theme=dark] .brief{background:#05070A;border:1px solid var(--line)}
+.brief h6{font-family:var(--hf);font-size:16px;color:#fff}.brief .s{font-size:12px;color:#8C95A3;margin-bottom:8px}
+.brief .it{display:flex;gap:10px;padding:10px 0;border-top:1px solid #1F2530;font-size:13.5px;line-height:1.45}
+.brief .it b{color:#fff}.brief .it .dot{margin-top:7px}
+.askgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+/* realise */
+.vrow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.vbar{position:relative;height:20px;background:var(--bg3);border-radius:5px;overflow:hidden}
+.vbar .pl{position:absolute;top:0;bottom:0;left:0;border-right:2px solid var(--ink);z-index:1}
 .vbar .re{position:absolute;top:4px;bottom:4px;left:0;border-radius:3px}
 .vnum{text-align:right;font-family:var(--hf);font-weight:700;font-size:15px}
-.vnum small{display:block;font-family:var(--bf);font-weight:400;font-size:11px;color:var(--mute)}
 
-/* trust */
-.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.tc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;min-height:240px}
-.tc .ic{width:46px;height:46px;border-radius:12px;background:var(--red-t);display:grid;place-items:center;margin-bottom:18px}
-.tc .ic svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:2}
-.tc h4{font-family:var(--hf);font-size:22px;margin-bottom:10px}
-.tc p{font-size:16px;line-height:1.55;color:var(--slate)}
-.gate{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 30px;display:flex;align-items:center;gap:20px;font-size:16px}
-.gate .st{display:flex;align-items:center;gap:10px;font-weight:600}
-.gate .ar{color:var(--mute)}
-.gate .st.h{color:var(--red)}
+/* ---------- TRUST ---------- */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;margin:6px 0 30px}
+.flow::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line)}
+.flow .tok{position:absolute;top:21px;left:10%;width:14px;height:14px;transform:translateX(-50%);z-index:2;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--red-t);transition:left 1s cubic-bezier(.5,0,.2,1)}
+.fs{text-align:center;position:relative;padding:0 8px}
+.fs .c{width:56px;height:56px;border-radius:50%;margin:0 auto;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--hf);font-weight:800;color:var(--mute);transition:all .4s}
+.fs.on .c{border-color:var(--red);color:var(--red)}
+.fs.h .c{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fs b{display:block;margin-top:12px;font-family:var(--hf);font-size:16px}
+.fs span{font-size:13.5px;color:var(--mute);display:block;margin-top:3px}
+.tcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.tc .ic{width:42px;height:42px;border-radius:11px;background:var(--red-t);display:grid;place-items:center;margin-bottom:16px}
+.tc .ic svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tc h4{font-size:19px;margin-bottom:8px}
+.tc p{font-size:15px;color:var(--ink2)}
+.tools2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
+.tools2 .lbl{font-size:14px;color:var(--mute);margin-right:4px}
 
-/* proof */
-.proof{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;height:100%}
-.feat{background:var(--deep);color:#fff;border-radius:18px;padding:48px;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.feat::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;border:2px solid rgba(215,25,32,.35)}
-.feat .lbl{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--red);font-weight:700}
-.feat h3{font-family:var(--hf);font-size:40px;line-height:1.1;margin:16px 0 14px;max-width:640px}
-.feat p{color:#B5BAC4;font-size:18px;line-height:1.55;max-width:620px}
-.bign{display:flex;gap:56px;margin-top:auto}
-.bign div{font-family:var(--hf);font-size:88px;font-weight:800;line-height:1;letter-spacing:-2px}
-.bign div small{display:block;font-family:var(--bf);font-size:16px;font-weight:500;color:#9AA0AB;letter-spacing:0;margin-top:10px}
-.bign div em{font-style:normal;color:var(--red)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
-.stat b{font-family:var(--hf);font-size:40px;font-weight:800;display:block;letter-spacing:-1px}
-.stat span{font-size:15px;color:var(--slate);line-height:1.4;display:block;margin-top:6px}
-.more{grid-column:span 2;border:1.5px dashed #CFCAC3;border-radius:14px;padding:22px;color:var(--mute);font-size:15px;display:flex;align-items:center;gap:12px}
+/* ---------- PROOF ---------- */
+.proof{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.feat{background:#0B0E13;color:#F2F4F7;border-radius:22px;padding:clamp(26px,3.4vw,52px);position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column}
+[data-theme=dark] .feat{background:#05070A;border:1px solid var(--line)}
+.feat::after{content:"";position:absolute;right:-140px;bottom:-140px;width:460px;height:460px;border-radius:50%;border:2px solid rgba(237,28,36,.4)}
+.feat::before{content:"";position:absolute;right:-60px;bottom:-60px;width:300px;height:300px;border-radius:50%;border:2px solid rgba(237,28,36,.2)}
+.feat .lb{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.feat h3{font-size:clamp(26px,2.4vw,38px);line-height:1.12;margin:14px 0 12px;max-width:640px}
+.feat p{color:#B4BCC8;font-size:16.5px;max-width:600px}
+.bign{display:flex;gap:clamp(24px,4vw,64px);margin-top:auto;padding-top:30px;flex-wrap:wrap;position:relative;z-index:1}
+.bign div{font-family:var(--hf);font-size:clamp(52px,6vw,96px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.bign div:first-child{color:var(--red)}
+.bign small{display:block;font-family:var(--bf);font-size:15px;font-weight:500;color:#8C95A3;letter-spacing:0;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.stats .lb{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat b{font-family:var(--hf);font-size:clamp(28px,2.6vw,40px);font-weight:800;display:block;letter-spacing:-.02em}
+.stat>span{font-size:14.5px;color:var(--ink2);display:block;margin-top:4px;line-height:1.4}
+.more{grid-column:1/-1;border:1.5px dashed var(--line);border-radius:16px;padding:18px 22px;color:var(--mute);font-size:14.5px}
 
-/* path */
-.path{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-top:10px}
-.ph{padding:0 30px 0 0}
-.ph .hd{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.ph .hd .c{width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--red-t)}
-.ph .hd .ln{flex:1;height:2px;background:var(--line)}
-.ph .dd{font-family:var(--hf);font-size:15px;color:var(--red);font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.ph h4{font-family:var(--hf);font-size:32px;margin:8px 0 18px}
-.ph ul{list-style:none;display:grid;gap:12px}
-.ph li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.45;color:var(--slate)}
-.ph .out{margin-top:16px;font-size:15px;color:var(--ink);font-weight:600;display:flex;gap:10px;align-items:flex-start}
-.ph .out::before{content:"→";color:var(--red)}
-.start{margin-top:34px;display:flex;align-items:center;gap:16px;background:var(--steel-t);border-radius:12px;padding:18px 24px;font-size:17px;color:var(--ink)}
+/* ---------- PLAN ---------- */
+.planbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gantt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:44px clamp(14px,2vw,26px) clamp(14px,2vw,26px);box-shadow:var(--shadow);overflow-x:auto}
+.gg{display:grid;grid-template-columns:200px repeat(13,minmax(34px,1fr));min-width:820px;position:relative}
+.gg .wk{font-size:12px;color:var(--mute);text-align:center;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.gg .wk.ph{grid-column:span 4;text-align:left;padding-left:8px;font-size:12.5px;color:var(--ink);font-weight:700;border-bottom:0}
+.gg .rl{font-size:14px;font-weight:600;padding:14px 12px 14px 0;border-bottom:1px solid var(--line2);display:flex;align-items:center}
+.gg .cell{border-bottom:1px solid var(--line2);border-left:1px dashed var(--line2);position:relative}
+.gbar{position:absolute;top:12px;height:26px;border-radius:7px;background:var(--steel-t);overflow:hidden;z-index:1}
+.gbar i{position:absolute;inset:0;width:0;background:rgba(237,28,36,.25);transition:width .25s linear}
+.gbar.lit{background:var(--ink)}.gbar.lit i{opacity:0}
+.gbar span{position:absolute;inset:0;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap;z-index:1;mix-blend-mode:normal}
+.gbar.lit span{color:var(--bg)}
+.ms{position:absolute;width:16px;height:16px;transform:translate(-50%,0) rotate(45deg);top:17px;background:var(--card);border:2px solid var(--line);z-index:2;transition:all .3s}
+.ms.lit{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px var(--red-t)}
+#cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:3;left:200px;transition:left .25s linear}
+#cursor::before{content:attr(data-w);position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.phc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:all .4s;opacity:.55}
+.phc.on{opacity:1;border-color:var(--ink);box-shadow:var(--shadow)}
+.phc .d{font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.phc h4{font-size:21px;margin:6px 0 10px}
+.phc ul{list-style:none;display:grid;gap:7px}
+.phc li{font-size:14px;color:var(--ink2);padding-left:16px;position:relative}.phc li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:2px;background:var(--red)}
+.phc .out{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2);font-size:14px;font-weight:600}
+.startline{margin-top:16px;display:flex;gap:12px;align-items:center;font-size:15.5px;color:var(--ink2)}
 
-/* close */
-.close h1{font-size:110px;margin-top:120px}
-.close h1 span{display:block}
-.close h1 em{font-style:normal;color:var(--red)}
-.ask{position:absolute;left:110px;right:110px;bottom:120px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
-.ask div{border-top:2px solid var(--red);padding-top:18px}
-.ask b{font-family:var(--hf);font-size:21px;display:block;margin-bottom:8px}
-.ask span{color:#9AA0AB;font-size:16px;line-height:1.5}
+/* ---------- NEXT ---------- */
+#next{background:#0B0E13;color:#F2F4F7}
+#next h2{font-size:clamp(40px,5.4vw,88px);line-height:1;font-weight:800;letter-spacing:-.03em;max-width:1200px}
+#next h2 em{font-style:normal;color:var(--red)}
+.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(30px,6vh,64px)}
+.ask{border-top:2px solid var(--red);padding-top:20px}
+.ask .n{font-family:var(--hf);font-size:15px;font-weight:800;color:var(--red)}
+.ask b{display:block;font-family:var(--hf);font-size:clamp(20px,1.7vw,25px);margin:8px 0}
+.ask span{color:#9AA3B0;font-size:15.5px}
+.endfoot{margin-top:clamp(30px,6vh,64px);padding-top:20px;border-top:1px solid #1E242E;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#7D8695;flex-wrap:wrap}
+
+/* ---------- keys panel ---------- */
+#keys{position:fixed;right:var(--pad);top:calc(var(--hdr) + 12px);z-index:60;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;width:320px;display:none}
+#keys.open{display:block}
+#keys h6{font-family:var(--hf);font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between}
+#keys div{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
+#keys kbd{font-family:var(--bf);font-size:12px;border:1px solid var(--line);border-radius:5px;padding:1px 7px;background:var(--bg2);color:var(--ink);white-space:nowrap}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+  #home .wrap,.shiftgrid,.officegrid,.pane,.proof{grid-template-columns:minmax(0,1fr)}
+  .netbox{height:46vh}
+  .tcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .orbitbox{max-width:560px}
+}
+@media(max-width:700px){
+  :root{--hdr:58px}
+  .flip{min-height:470px}
+  .netlbl small{display:none}.netlbl{font-size:12px}.netlbl:nth-of-type(1){transform:translateX(-25%)}.netlbl:nth-of-type(4){transform:translateX(-80%)}
+  .cov{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo,.opts,.rep,.askgrid,.asks,.phases,.tcards{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(5,minmax(0,1fr))}.fs span{display:none}.fs b{font-size:12px}.fs .c{width:44px;height:44px}.flow::before{top:21px}.flow .tok{top:15px}
+  .vrow{grid-template-columns:minmax(0,1fr) 54px}.vrow .vbar{grid-column:1/-1;grid-row:2}
+  table.t th:nth-child(4),table.t td:nth-child(4){display:none}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .atabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.atabs button{flex:none}
+  .chap{min-height:auto}
+  html{scroll-snap-type:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="viewport"><div id="canvas">
 
-<!-- ================= RAIL ================= -->
-<aside id="rail">
-  <div class="brand"><div class="k">KTern<span>.</span>AI Portfolio</div><div class="p">Prepared for <b>Motiva</b> · CIO briefing</div></div>
-  <nav id="chapters"></nav>
-  <div class="railfoot"><div class="prog"><i id="progbar"></i></div><div class="hint"><span><kbd>←</kbd> <kbd>→</kbd> to navigate</span><span id="railcount"></span></div></div>
-</aside>
-
-<!-- ================= STAGE ================= -->
-<main id="stage">
-
-<!-- 1 HERO -->
-<section class="slide dark hero" data-title="One line of sight" data-group="Vision">
-  <div class="meta rv d1"><b>KaarTech · KTern.AI</b><br>CIO briefing · Confidential</div>
-  <div class="eyebrow rv d1">KTern.AI Portfolio</div>
-  <h1 class="rv d2">Every initiative.<br><em>One line of sight.</em></h1>
-  <p class="lede rv d3">Motiva's SAP program already runs on evidence in KTern. Now extend that to every initiative, SAP and non-SAP, with AI agents that watch the work, so your leaders can decide.</p>
-  <div class="sight rv d4">
-    <div class="track"><i></i></div>
-    <div class="nd"><b>Goals</b><div class="o"></div><span>Where Motiva is heading</span></div>
-    <div class="nd"><b>Initiatives</b><div class="o"></div><span>What we fund to get there</span></div>
-    <div class="nd"><b>Projects</b><div class="o"></div><span>SAP and non-SAP delivery</span></div>
-    <div class="nd"><b>Evidence</b><div class="o"></div><span>What the work actually shows</span></div>
+<header id="hdr">
+  <div class="logo"><span class="lk">KTern<b>.</b>AI</span><span class="sub">Portfolio · CIO briefing</span></div>
+  <nav id="nav"></nav>
+  <div class="tools">
+    <button class="ib" id="burger" aria-label="Sections"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="ib" id="themeBtn" aria-label="Toggle light or dark theme (T)"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+    <button class="ib" id="fsBtn" aria-label="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ib" id="keysBtn" aria-label="Keyboard shortcuts (?)"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></button>
   </div>
-</section>
-
-<!-- 2 SHIFTS -->
-<section class="slide" data-title="Governance, redesigned" data-group="Vision">
-  <div class="eyebrow rv d1">What portfolio governance looks like with KTern</div>
-  <h2 class="rv d2">Leadership time goes to decisions, not to assembling the picture.</h2>
-  <div class="body">
-    <div class="shifts">
-      <div class="shift rv d3"><div class="num">01</div><h3>Status that reports itself</h3><p>Health is computed from sign-offs, test runs, defects, milestones and cost actuals, the records teams already work in. Nobody re-types a colour on Friday.</p><div class="from"><s>Weekly status decks</s> → <b>Live evidence</b></div></div>
-      <div class="shift rv d4"><div class="num">02</div><h3>Trade-offs you can see before you commit</h3><p>Every "speed up, pause or stop" shows what it frees, what it consumes and what slips across the portfolio, before the SteerCo decides.</p><div class="from"><s>Quarterly re-plans</s> → <b>Continuous rebalancing</b></div></div>
-      <div class="shift rv d5"><div class="num">03</div><h3>Governance without the overhead</h3><p>An AI portfolio office drafts the SteerCo pack, the weekly brief and the follow-ups. Teams keep delivering; leaders keep deciding.</p><div class="from"><s>Chasing updates</s> → <b>Acting on them</b></div></div>
-    </div>
-    <div class="band rv d6"><span class="tag">SAP programs</span><span class="tag">Non-SAP projects</span><span class="tag">Infrastructure &amp; OT</span><span class="tag">Data &amp; analytics</span><span style="margin-left:6px">One portfolio, one governance rhythm.</span></div>
-  </div>
-</section>
-
-<!-- 3 MODEL -->
-<section class="slide" data-title="The portfolio model" data-group="Portfolio">
-  <div class="eyebrow rv d1">The portfolio model</div>
-  <h2 class="rv d2">Every project rolls up to a goal. Every goal drills down to evidence.</h2>
-  <div class="illus rv d2">Illustrative example</div>
-  <div class="body">
-    <div class="model">
-      <div class="tiers">
-        <div class="tier rv d2"><div class="lv">Goal<small>Board-level direction</small></div><div class="ex"><span class="chip">Safe &amp; reliable operations</span></div></div>
-        <div class="tier rv d3"><div class="lv">Objective<small>Measurable KPI</small></div><div class="ex"><span class="chip">Sample KPI: reduce unplanned downtime</span></div></div>
-        <div class="tier rv d4"><div class="lv">Initiative<small>What we fund</small></div><div class="ex"><span class="chip">Predictive maintenance</span><span class="chip">Maintenance planning on S/4HANA</span></div></div>
-        <div class="tier rv d5"><div class="lv">Projects<small>SAP and non-SAP</small></div><div class="ex"><span class="chip sap">S/4HANA EAM wave · SAP</span><span class="chip ns">Sensor data platform · Azure DevOps</span><span class="chip ns">Mobile work orders · Jira</span></div></div>
-        <div class="tier ev rv d6"><div class="lv">Evidence<small>From the work itself</small></div><div class="ex"><span class="chip">412 sign-offs</span><span class="chip">1,980 test runs</span><span class="chip">146 open defects</span><span class="chip">Milestones</span><span class="chip">Cost actuals</span></div></div>
-      </div>
-      <div class="cross rv d4">
-        <h3>Carried at every level</h3>
-        <p>The same attributes roll up from project to goal, so any number on the CIO view can be traced back to its source.</p>
-        <ul>
-          <li><i></i><div><b>Owners &amp; sponsors</b><span>Accountable person at each level</span></div></li>
-          <li><i></i><div><b>Budget, forecast &amp; actuals</b><span>Actuals from SAP finance</span></div></li>
-          <li><i></i><div><b>People &amp; capacity</b><span>Internal teams, partners, vendors</span></div></li>
-          <li><i></i><div><b>Risks &amp; dependencies</b><span>Declared and detected</span></div></li>
-          <li><i></i><div><b>Benefits</b><span>Planned vs realised, after go-live</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 OFFICE -->
-<section class="slide" data-title="Your AI portfolio office" data-group="AI Portfolio Office">
-  <div class="eyebrow rv d1">The AI portfolio office</div>
-  <h2 class="rv d2">AI that does the portfolio office's legwork, at every step of the cycle.</h2>
-  <div class="body">
-    <div class="cycle">
-      <div class="stg rv d2"><div class="pill"><div class="c">1</div></div><div class="verb">Align</div><div class="ag"><h5>Strategy Alignment Agent</h5><p>Links every initiative to a goal. Flags spend with no objective, and objectives with no work behind them.</p></div></div>
-      <div class="stg rv d3"><div class="pill"><div class="c">2</div></div><div class="verb">Prioritise</div><div class="ag"><h5>Intake Agent</h5><p>Drafts the business case for new demand and scores it against goals, value and capacity.</p></div></div>
-      <div class="stg rv d3"><div class="pill"><div class="c">3</div></div><div class="verb">Sense</div><div class="ag"><h5>Portfolio Sentinel</h5><p>Computes health from delivery evidence and warns weeks before a milestone is missed.</p></div></div>
-      <div class="stg rv d4"><div class="pill"><div class="c">4</div></div><div class="verb">Resolve</div><div class="ag"><h5>Dependency Agent</h5><p>Finds collisions between projects: shared systems, people, release windows and vendors.</p></div></div>
-      <div class="stg rv d4"><div class="pill"><div class="c">5</div></div><div class="verb">Decide</div><div class="ag"><h5>Scenario Agent</h5><p>Models "what if" trade-offs and shows the knock-on effects before you commit.</p></div></div>
-      <div class="stg rv d5"><div class="pill"><div class="c">6</div></div><div class="verb">Report</div><div class="ag"><h5>SteerCo Agent</h5><p>Builds the SteerCo pack in one click, then records decisions and assigns actions.</p></div></div>
-      <div class="stg rv d5"><div class="pill"><div class="c">7</div></div><div class="verb">Realise</div><div class="ag"><h5>Value Agent</h5><p>Tracks benefits after go-live against the business case that funded them.</p></div></div>
-    </div>
-    <div class="copilot rv d6"><div class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></div><div><h5>Portfolio Copilot</h5><p>One place to ask across all seven agents, in plain language.</p></div><div class="q">"What needs my decision this week?"</div></div>
-  </div>
-</section>
-
-<!-- 5 ALIGN + INTAKE -->
-<section class="slide" data-title="Align &amp; prioritise" data-group="AI Portfolio Office">
-  <div class="split">
-    <div class="txt">
-      <div class="eyebrow rv d1">Align · Prioritise</div>
-      <div class="agentname rv d1"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Strategy Alignment + Intake agents</div>
-      <h2 class="rv d2">Fund what moves the goals, and see what doesn't.</h2>
-      <p class="lede rv d3">Every initiative is mapped to Motiva's objectives. New requests arrive scored, with a draft business case and a capacity check already done.</p>
-      <ul class="pts rv d4">
-        <li><b>Coverage view:</b> which goals are under-invested, and which spend has no goal behind it. The agent proposes the mapping and your PMO confirms it.</li>
-        <li><b>Scored intake:</b> value, strategic fit, risk and capacity, using the same criteria for every request.</li>
-        <li><b>Stage gates:</b> approvals routed to the right owners, with a full audit trail.</li>
-      </ul>
-    </div>
-    <div class="screen rv d3">
-      <div class="app">
-        <div class="bar"><div class="lg">KTern<span>.</span>AI</div><div class="crumb">Portfolio / <b>Strategy &amp; intake</b></div><div class="sp"></div><span class="tag">Annual plan</span><div class="av">CIO</div></div>
-        <div class="wrap"><div class="side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-        <div class="main">
-          <h4>Strategic coverage</h4><div class="sub">Share of portfolio spend by goal · illustrative</div>
-          <div class="goals">
-            <div class="goal"><div class="gt">Safe &amp; reliable operations</div><div class="gm">31% of spend</div><div class="bar-mini"><i style="width:82%;background:var(--ok)"></i></div><div class="ini"><span class="dot d-ok"></span>Predictive maintenance</div><div class="ini"><span class="dot d-ok"></span>OT cyber uplift</div></div>
-            <div class="goal"><div class="gt">Digital core modernisation</div><div class="gm">48% of spend</div><div class="bar-mini"><i style="width:96%;background:var(--ok)"></i></div><div class="ini"><span class="dot d-warn"></span>S/4HANA waves</div><div class="ini"><span class="dot d-ok"></span>Data platform</div></div>
-            <div class="goal"><div class="gt">Customer &amp; market growth</div><div class="gm">16% of spend</div><div class="bar-mini"><i style="width:31%;background:var(--warn)"></i></div><div class="ini"><span class="dot d-ok"></span>Wholesaler portal</div><div class="ini" style="color:var(--mute)">Objective "terminal throughput" has no funded work</div></div>
-            <div class="goal" style="border-color:var(--risk);background:#FFFBFA"><div class="gt">Not linked to any goal</div><div class="gm">5% of spend</div><div class="bar-mini"><i style="width:100%;background:var(--risk)"></i></div><div class="ini">Legacy reporting refresh</div><div class="ini">Shared drive migration</div></div>
-          </div>
-          <div class="intake">
-            <div class="agentnote"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Intake Agent · new request</div><b style="color:var(--ink)">Terminal scheduling app</b><br>Draft business case ready. Fits <b>Customer &amp; market growth</b> and covers the unfunded "terminal throughput" objective. Integration team is already committed at 104% in Q2, so a Q3 start is recommended.<div style="margin-top:12px;display:flex;gap:8px"><span class="btn pri">Review business case</span><span class="btn">Route to gate 1</span></div></div>
-            <div class="goal"><div class="gt" style="min-height:0">Intake score</div><div style="display:flex;align-items:baseline;gap:8px;margin:10px 0 6px"><div class="score">78<small> / 100</small></div><span style="font-size:12.5px;color:var(--mute)">top quartile of this year's requests</span></div><div class="kv"><span>Strategic fit</span><b>High · 2 objectives</b></div><div class="kv"><span>Indicative value</span><b>High · recurring</b></div><div class="kv"><span>Delivery risk</span><b>Moderate · new vendor</b></div><div class="kv" style="border:0"><span>Capacity</span><b>Available from Q3</b></div></div>
-          </div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 SENTINEL -->
-<section class="slide" data-title="Sense: health from evidence" data-group="AI Portfolio Office">
-  <div class="split">
-    <div class="txt">
-      <div class="eyebrow rv d1">Sense</div>
-      <div class="agentname rv d1"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Portfolio Sentinel</div>
-      <h2 class="rv d2">The status you see is the status of the work.</h2>
-      <p class="lede rv d3">Sentinel reads the delivery signals continuously and sets what teams report beside what the evidence shows. Where the two disagree, the gap is what to discuss.</p>
-      <ul class="pts rv d4">
-        <li><b>Signals, not opinions:</b> sign-off aging, test execution and pass rate, defect inflow vs closure, scope churn, milestone drift, cost burn.</li>
-        <li><b>Early warning:</b> forecasts which milestones are likely to slip, weeks ahead.</li>
-        <li><b>Non-SAP too:</b> stories, builds, tickets and releases from Jira, Azure DevOps and ServiceNow.</li>
-        <li><b>Explained:</b> every flag links to the records behind it.</li>
-      </ul>
-    </div>
-    <div class="screen rv d3">
-      <div class="app">
-        <div class="bar"><div class="lg">KTern<span>.</span>AI</div><div class="crumb">Portfolio / <b>Health</b></div><div class="sp"></div><span class="tag">Illustrative data</span><div class="av">CIO</div></div>
-        <div class="wrap"><div class="side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
-        <div class="main">
-          <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><h4>Initiative health</h4><div class="sub">Reported status vs evidence · illustrative</div></div><div style="display:flex;gap:8px"><span class="btn">All goals</span><span class="btn">SAP + non-SAP</span></div></div>
-          <table class="t" style="margin-top:14px">
-            <tr><th>Initiative</th><th>Team reports</th><th>Evidence shows</th><th>Signals</th><th>8-week trend</th></tr>
-            <tr><td><b>Finance &amp; supply chain release</b><div class="sub">SAP · S/4HANA</div></td><td><div class="vs"><span class="dot d-ok"></span>On track</div></td><td><div class="vs"><span class="dot d-warn"></span>Cutover at risk</div></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i><i style="background:var(--risk)"></i><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i></div></td><td class="trend"><svg viewBox="0 0 80 24"><polyline points="0,6 16,6 32,8 48,12 64,15 80,19" fill="none" stroke="#C98A12" stroke-width="2"/></svg></td></tr>
-            <tr class="hl"><td><b>Terminal automation</b><div class="sub">Non-SAP · Jira</div></td><td><div class="vs"><span class="dot d-ok"></span>On track</div></td><td><div class="vs"><span class="dot d-risk"></span>UAT pass rate 61%</div></td><td><div class="sig"><i style="background:var(--risk)"></i><i style="background:var(--warn)"></i><i style="background:var(--risk)"></i><i style="background:var(--ok)"></i><i style="background:var(--risk)"></i></div></td><td class="trend"><svg viewBox="0 0 80 24"><polyline points="0,5 16,7 32,10 48,15 64,18 80,21" fill="none" stroke="#C2312F" stroke-width="2"/></svg></td></tr>
-            <tr><td><b>Predictive maintenance</b><div class="sub">SAP + Azure</div></td><td><div class="vs"><span class="dot d-warn"></span>Some concerns</div></td><td><div class="vs"><span class="dot d-ok"></span>Recovering, 3 weeks of gains</div></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i></div></td><td class="trend"><svg viewBox="0 0 80 24"><polyline points="0,19 16,18 32,15 48,11 64,8 80,6" fill="none" stroke="#2F7D5B" stroke-width="2"/></svg></td></tr>
-            <tr><td><b>OT cyber uplift</b><div class="sub">Non-SAP · ServiceNow</div></td><td><div class="vs"><span class="dot d-ok"></span>On track</div></td><td><div class="vs"><span class="dot d-ok"></span>Consistent with report</div></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i></div></td><td class="trend"><svg viewBox="0 0 80 24"><polyline points="0,9 16,8 32,9 48,8 64,7 80,7" fill="none" stroke="#2F7D5B" stroke-width="2"/></svg></td></tr>
-            <tr><td><b>Data platform</b><div class="sub">Non-SAP · Azure DevOps</div></td><td><div class="vs"><span class="dot d-ok"></span>On track</div></td><td><div class="vs"><span class="dot d-ok"></span>Consistent with report</div></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i></div></td><td class="trend"><svg viewBox="0 0 80 24"><polyline points="0,10 16,9 32,10 48,9 64,9 80,8" fill="none" stroke="#2F7D5B" stroke-width="2"/></svg></td></tr>
-          </table>
-          <div class="agentnote" style="margin-top:16px"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Sentinel · early warning</div><b style="color:var(--ink)">The finance &amp; supply chain release cutover is likely to slip about 3 weeks.</b> 22% of test cases have run against a plan of 70%, and 14 business sign-offs have been waiting more than 10 days, mostly in one function. <span class="cite">38 test records</span><span class="cite">14 sign-offs</span></div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 DEPENDENCY -->
-<section class="slide" data-title="Resolve: collisions" data-group="AI Portfolio Office">
-  <div class="split">
-    <div class="txt">
-      <div class="eyebrow rv d1">Resolve</div>
-      <div class="agentname rv d1"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Dependency Agent</div>
-      <h2 class="rv d2">Collisions found before they become incidents.</h2>
-      <p class="lede rv d3">Projects rarely fail alone. The agent reads the systems, plans and rosters behind each project and shows where they touch, including links nobody declared.</p>
-      <ul class="pts rv d4">
-        <li><b>Shared systems:</b> the same SAP processes, objects or interfaces changed by two projects.</li>
-        <li><b>Shared people:</b> key experts committed to more than one critical path.</li>
-        <li><b>Shared windows:</b> overlapping releases, change freezes, turnarounds and management-of-change windows.</li>
-      </ul>
-    </div>
-    <div class="screen rv d3">
-      <div class="app">
-        <div class="bar"><div class="lg">KTern<span>.</span>AI</div><div class="crumb">Portfolio / <b>Dependencies</b></div><div class="sp"></div><span class="tag"><span class="dot d-risk"></span>1 critical · 2 to watch</span><div class="av">CIO</div></div>
-        <div class="wrap"><div class="side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
-        <div class="main" style="display:grid;grid-template-rows:1fr auto;gap:14px">
-          <div class="graph">
-            <svg viewBox="0 0 900 400">
-              <path class="edge" d="M190 80 C300 80 330 200 430 200"/>
-              <path class="edge hot" d="M190 200 L430 200"/>
-              <path class="edge" d="M190 320 C300 320 330 200 430 200"/>
-              <path class="edge amb" d="M560 200 C650 200 640 90 720 90"/>
-              <path class="edge" d="M560 200 C650 200 640 310 720 310"/>
-              <path class="edge amb" d="M190 320 C420 380 600 360 720 310"/>
-              <g class="gnode"><rect x="20" y="52" width="170" height="56" rx="10"/><text x="36" y="76">Predictive maint.</text><text class="s" x="36" y="94">SAP + Azure</text></g>
-              <g class="gnode hot"><rect x="20" y="172" width="170" height="56" rx="10"/><text x="36" y="196">Pricing engine</text><text class="s" x="36" y="214">Non-SAP · Jira</text></g>
-              <g class="gnode"><rect x="20" y="292" width="170" height="56" rx="10"/><text x="36" y="316">Data platform</text><text class="s" x="36" y="334">Azure DevOps</text></g>
-              <g class="gnode hot"><rect x="430" y="172" width="130" height="56" rx="10"/><text x="446" y="196">S/4 release</text><text class="s" x="446" y="214">SAP · Fin &amp; SC</text></g>
-              <g class="gnode"><rect x="720" y="62" width="160" height="56" rx="10"/><text x="736" y="86">Integration team</text><text class="s" x="736" y="104">Shared people</text></g>
-              <g class="gnode"><rect x="720" y="282" width="160" height="56" rx="10"/><text x="736" y="306">Q1 release window</text><text class="s" x="736" y="324">Mar 9 – 20</text></g>
-            </svg>
-          </div>
-          <div class="agentnote"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Dependency Agent · critical collision</div><b style="color:var(--ink)">The pricing engine and the S/4 release both change pricing condition logic, and their go-lives overlap in the Mar 9–20 window.</b> Neither plan lists the other. Recommended: release pricing after cutover and run 18 shared regression scenarios jointly. <span class="cite">7 shared objects</span><span class="cite">2 release plans</span><div style="margin-top:12px;display:flex;gap:8px"><span class="btn pri">Assign to both owners</span><span class="btn">Model in Scenario Agent</span></div></div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 SCENARIO -->
-<section class="slide" data-title="Decide: scenarios" data-group="AI Portfolio Office">
-  <div class="split">
-    <div class="txt">
-      <div class="eyebrow rv d1">Decide</div>
-      <div class="agentname rv d1"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Scenario Agent</div>
-      <h2 class="rv d2">Ask "what if" and see the whole portfolio respond.</h2>
-      <p class="lede rv d3">Describe a change in plain language. The agent models its effect on capacity, timelines, cost and benefits, and puts options side by side for the SteerCo.</p>
-      <ul class="pts rv d4">
-        <li><b>Accelerate, pause or stop:</b> each option shows what it frees and what it costs.</li>
-        <li><b>Capacity by skill:</b> internal teams, partners and vendors.</li>
-        <li><b>Respects hard dates:</b> turnarounds, regulatory deadlines and change freezes are treated as constraints.</li>
-        <li><b>One click to SteerCo:</b> the chosen options go straight into the decision pack.</li>
-      </ul>
-    </div>
-    <div class="screen rv d3">
-      <div class="app">
-        <div class="bar"><div class="lg">KTern<span>.</span>AI</div><div class="crumb">Portfolio / <b>Scenarios</b></div><div class="sp"></div><div class="av">CIO</div></div>
-        <div class="wrap"><div class="side"><i></i><i></i><i></i><i class="on"></i><i></i></div>
-        <div class="main">
-          <div class="prompt"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Bring predictive maintenance forward one quarter. What does it cost us?</div>
-          <div class="cols2">
-            <div class="scn pick"><h6>Option A · Shift data platform phase 2 <span class="tag" style="background:var(--red-t);color:var(--red)">Recommended</span></h6>
-              <div class="imp"><span>Predictive maintenance go-live</span><b>Q3 → Q2</b></div>
-              <div class="imp"><span>Benefit pulled forward</span><b>+1 quarter</b></div>
-              <div class="imp"><span>Data platform phase 2</span><b>slips 6 weeks</b></div>
-              <div class="imp" style="border:0"><span>Integration team peak</span><b>98% of capacity</b></div>
-            </div>
-            <div class="scn"><h6>Option B · Add partner capacity</h6>
-              <div class="imp"><span>Predictive maintenance go-live</span><b>Q3 → Q2</b></div>
-              <div class="imp"><span>Benefit pulled forward</span><b>+1 quarter</b></div>
-              <div class="imp"><span>Additional cost</span><b>Partner team · 2 quarters</b></div>
-              <div class="imp" style="border:0"><span>Integration team peak</span><b>118% in Q1</b></div>
-            </div>
-          </div>
-          <div class="cols2">
-            <div class="scn"><h6 style="font-size:14px">Integration team load · Option B</h6>
-              <div class="cap"><div class="lim" style="bottom:72px"><span>capacity</span></div><div class="b" style="height:60%"></div><div class="b" style="height:70%"></div><div class="b over" style="height:85%"></div><div class="b over" style="height:92%"></div><div class="b" style="height:64%"></div><div class="b" style="height:58%"></div></div>
-              <div class="caplbl"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
-            </div>
-            <div class="agentnote"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Scenario Agent</div>Option A delivers the same benefit at no added cost. No regulatory or turnaround date in the current plan is affected; confirm with turnaround planning before committing.<div style="margin-top:12px;display:flex;gap:8px"><span class="btn pri">Add to SteerCo</span><span class="btn">Compare more</span></div></div>
-          </div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 STEERCO -->
-<section class="slide" data-title="Report: SteerCo in one click" data-group="AI Portfolio Office">
-  <div class="split">
-    <div class="txt">
-      <div class="eyebrow rv d1">Report</div>
-      <div class="agentname rv d1"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>SteerCo Agent</div>
-      <h2 class="rv d2">The SteerCo pack, built from live data in one click.</h2>
-      <p class="lede rv d3">The agent assembles portfolio health, decisions needed, risks and benefits into Motiva's SteerCo format. After the meeting it records the decisions and assigns the actions.</p>
-      <ul class="pts rv d4">
-        <li><b>Download as PowerPoint or PDF,</b> in your template and level of detail.</li>
-        <li><b>Decisions first:</b> the pack opens with what needs a call, not with status.</li>
-        <li><b>Closes the loop:</b> minutes, a decision log and assigned actions, all tracked.</li>
-      </ul>
-    </div>
-    <div class="screen rv d3">
-      <div class="app">
-        <div class="bar"><div class="lg">KTern<span>.</span>AI</div><div class="crumb">Portfolio / <b>SteerCo</b></div><div class="sp"></div><div class="av">CIO</div></div>
-        <div class="wrap"><div class="side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
-        <div class="main" style="display:grid;grid-template-columns:1fr 300px;gap:18px">
-          <div>
-            <h4>Draft pack · December SteerCo</h4><div class="sub" style="margin-bottom:14px">Generated 2 minutes ago · 9 slides · illustrative</div>
-            <div class="deckthumbs">
-              <div class="th"><div class="rd"></div><div class="tt">Decisions required</div><div style="font-size:12.5px;line-height:1.6;color:var(--slate);margin-top:6px">1 · Pricing release sequencing<br>2 · Predictive maintenance: option A<br>3 · Terminal scheduling: gate 1</div></div>
-              <div class="th"><div class="tt">Portfolio at a glance</div><div class="kp"><div>2/3<small>goals funded to plan</small></div><div>2<small>need attention</small></div><div>+1Q<small>benefit pulled forward</small></div></div></div>
-              <div class="th"><div class="tt">Risks &amp; collisions</div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:50%"></div></div>
-              <div class="th"><div class="tt">Benefits realised vs plan</div><div style="display:flex;align-items:flex-end;gap:6px;height:60px;margin-top:6px"><div style="flex:1;height:70%;background:var(--steel-t)"></div><div style="flex:1;height:90%;background:var(--steel)"></div><div style="flex:1;height:50%;background:var(--steel-t)"></div><div style="flex:1;height:62%;background:var(--steel)"></div><div style="flex:1;height:80%;background:var(--steel-t)"></div><div style="flex:1;height:40%;background:var(--red)"></div></div></div>
-            </div>
-          </div>
-          <div class="gen">
-            <h4 style="font-size:16px">Generate SteerCo pack</h4>
-            <div class="fld"><label>Scope</label><div class="in">Full IT portfolio <span style="color:var(--mute)">▾</span></div></div>
-            <div class="fld"><label>Audience</label><div class="in">Executive SteerCo <span style="color:var(--mute)">▾</span></div></div>
-            <div class="fld"><label>Format</label><div class="seg"><span class="on">PPTX</span><span>PDF</span><span>Brief</span></div></div>
-            <div style="margin-top:14px">
-              <div class="check"><i></i>Health computed from live delivery records</div>
-              <div class="check"><i></i>3 decisions drafted with options</div>
-              <div class="check"><i></i>Every number linked to its source</div>
-            </div>
-            <div style="margin-top:16px;display:grid;gap:8px"><span class="btn pri" style="justify-content:center;padding:12px">⤓ Download SteerCo pack</span><span class="btn" style="justify-content:center">Send to SteerCo members</span></div>
-          </div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10 COPILOT -->
-<section class="slide" data-title="Ask: Portfolio Copilot" data-group="AI Portfolio Office">
-  <div class="eyebrow rv d1">Ask</div>
-  <h2 class="rv d2">A portfolio you can ask questions of, with answers that show their evidence.</h2>
-  <div class="body" style="display:grid;grid-template-columns:1fr 520px;gap:28px">
-    <div class="app rv d3">
-      <div class="bar"><div class="lg">KTern<span>.</span>AI</div><div class="crumb">Portfolio / <b>Copilot</b></div><div class="sp"></div><div class="av">CIO</div></div>
-      <div class="main chat" style="padding:26px 30px">
-        <div class="msg u">Which initiatives behind "Digital core modernisation" are at risk this quarter, and why?</div>
-        <div class="msg a">Two of five need attention:
-          <ol>
-            <li><b>Finance &amp; supply chain release:</b> cutover is likely to slip about 3 weeks. Test execution is at 22% against a 70% plan, and business sign-offs are aging. <span class="cite">Sentinel</span></li>
-            <li><b>Pricing engine:</b> overlaps with that release on pricing logic in the March window. <span class="cite">Dependency</span></li>
-          </ol>
-          The other three are on plan. Sequencing the pricing release after cutover takes care of item 2 with no added cost.</div>
-        <div class="msg u">Draft a note to both owners asking for a joint recovery plan by Friday.</div>
-        <div class="msg a" style="color:var(--mute)">Drafted for your review: two recipients, evidence attached, action tracked in the decision log. <span class="btn pri" style="margin-left:8px;padding:6px 12px">Review &amp; send</span></div>
-      </div>
-    </div>
-    <div class="brief rv d4">
-      <h5>Monday portfolio brief</h5><div class="s">Written by the agents · ready at 7:00 am</div>
-      <div class="it"><span class="dot d-risk" style="margin-top:7px"></span><div><b>1 decision this week:</b> pricing release sequencing, before the Mar 9 window.</div></div>
-      <div class="it"><span class="dot d-warn" style="margin-top:7px"></span><div><b>Release test execution</b> has risen 9 points in a week but is still well short of plan.</div></div>
-      <div class="it"><span class="dot d-ok" style="margin-top:7px"></span><div><b>Predictive maintenance</b> has recovered after three straight weeks of gains.</div></div>
-      <div class="it"><span class="dot d-steel" style="margin-top:7px"></span><div><b>2 new requests</b> scored and waiting for gate 1.</div></div>
-      <div class="it"><span class="dot d-ok" style="margin-top:7px"></span><div><b>Licence right-sizing</b> benefits confirmed for another month.</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 VALUE -->
-<section class="slide" data-title="Realise: value delivered" data-group="AI Portfolio Office">
-  <div class="split">
-    <div class="txt">
-      <div class="eyebrow rv d1">Realise</div>
-      <div class="agentname rv d1"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Value Agent</div>
-      <h2 class="rv d2">Go-live is where value tracking starts.</h2>
-      <p class="lede rv d3">Each initiative carries the benefits that justified it. The Value Agent tracks them against operational and financial data after go-live, and finds out why when they fall short.</p>
-      <ul class="pts rv d4">
-        <li><b>Planned vs realised</b> for every initiative, rolled up by goal.</li>
-        <li><b>Root cause when value lags,</b> e.g. low adoption, a process workaround or a scope gap.</li>
-        <li><b>Feeds the next intake:</b> actual results calibrate future business cases.</li>
-      </ul>
-    </div>
-    <div class="screen rv d3">
-      <div class="app">
-        <div class="bar"><div class="lg">KTern<span>.</span>AI</div><div class="crumb">Portfolio / <b>Value</b></div><div class="sp"></div><span class="tag">Year to date</span><div class="av">CIO</div></div>
-        <div class="wrap"><div class="side"><i></i><i></i><i></i><i></i><i class="on"></i></div>
-        <div class="main">
-          <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><h4>Benefits realisation</h4><div class="sub">Bar = realised · line = plan to date · illustrative</div></div><div style="text-align:right"><div class="score" style="font-size:36px">84%</div><div class="sub">of planned benefits realised to date</div></div></div>
-          <div style="margin-top:12px">
-            <div class="vrow"><b>Procurement automation</b><div class="vbar"><div class="pl" style="width:70%"></div><div class="re" style="width:45%;background:var(--warn)"></div></div><div class="vnum">64%<small>of plan</small></div></div>
-            <div class="vrow"><b>Invoice processing on S/4</b><div class="vbar"><div class="pl" style="width:60%"></div><div class="re" style="width:66%;background:var(--ok)"></div></div><div class="vnum">110%<small>of plan</small></div></div>
-            <div class="vrow"><b>Wholesaler portal</b><div class="vbar"><div class="pl" style="width:50%"></div><div class="re" style="width:48%;background:var(--ok)"></div></div><div class="vnum">96%<small>of plan</small></div></div>
-            <div class="vrow"><b>Licence right-sizing</b><div class="vbar"><div class="pl" style="width:80%"></div><div class="re" style="width:86%;background:var(--ok)"></div></div><div class="vnum">108%<small>of plan</small></div></div>
-            <div class="vrow"><b>Maintenance planning</b><div class="vbar"><div class="pl" style="width:40%"></div><div class="re" style="width:34%;background:var(--ok)"></div></div><div class="vnum">85%<small>of plan</small></div></div>
-          </div>
-          <div class="agentnote" style="margin-top:18px"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Value Agent · why procurement automation lags</div>A large share of purchase requests in some business units still goes around the new workflow. Most of the shortfall would be recovered by bringing them onto it, with no new build. <span class="cite">usage data</span><span class="cite">PO volumes</span></div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 12 TRUST -->
-<section class="slide" data-title="Trust &amp; control" data-group="Confidence">
-  <div class="eyebrow rv d1">Trust &amp; control</div>
-  <h2 class="rv d2">Agents recommend. People decide. Everything is traceable.</h2>
-  <div class="body">
-    <div class="trust">
-      <div class="tc rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h4>Human-gated by design</h4><p>No agent approves a gate, changes a plan or sends a message on its own. Every action waits for its owner's confirmation.</p></div>
-      <div class="tc rv d3"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div><h4>Every answer shows its sources</h4><p>Each flag, forecast and figure links to the records behind it. If it can't be traced, it isn't shown.</p></div>
-      <div class="tc rv d4"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h4>Enterprise-grade access</h4><p>Single sign-on, role-based views from CIO down to project, and a full audit trail of every decision and AI recommendation.</p></div>
-    <div class="tc rv d5"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></div><h4>Your data, your boundary</h4><p>Hosting region, AI model provider and data retention documented for Motiva and Aramco cyber review.</p></div>
-    </div>
-    <div class="gate rv d5"><span class="st">Agent detects</span><span class="ar">→</span><span class="st">Agent recommends, with evidence</span><span class="ar">→</span><span class="st h">Owner decides</span><span class="ar">→</span><span class="st">Action tracked</span><span class="ar">→</span><span class="st">Outcome learned</span></div>
-    <div class="band rv d6" style="margin-top:22px"><span style="margin-right:6px">Works with the tools teams already use:</span><span class="tag">SAP S/4HANA &amp; ECC</span><span class="tag">SAP Cloud ALM</span><span class="tag">Jira</span><span class="tag">Azure DevOps</span><span class="tag">ServiceNow</span><span class="tag">Microsoft Project</span><span class="tag">Smartsheet</span></div>
-  </div>
-</section>
-
-<!-- 13 PROOF -->
-<section class="slide" data-title="Proven at Motiva" data-group="Confidence">
-  <div class="eyebrow rv d1">Proof</div>
-  <h2 class="rv d2">Motiva's SAP program already runs on evidence. Portfolio AI starts there.</h2>
-  <div class="body">
-    <div class="proof">
-      <div class="feat rv d3">
-        <div class="lbl">Motiva · SAP transformation</div>
-        <h3>Eight waves governed on one platform, with one source of truth.</h3>
-        <p>Workshops, sign-offs, testing and cutover readiness for every wave ran on KTern, so each wave started from the evidence and lessons of the previous one.</p>
-        <div class="bign"><div><em>8</em><small>waves governed</small></div><div>250<small>members on one platform</small></div><div>1<small>source of truth</small></div></div>
-      </div>
-      <div class="stats"><div class="rv d3" style="grid-column:span 2;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);font-weight:600">Across KTern customers</div>
-        <div class="stat rv d3"><b>600,000+</b><span>work items tracked in enterprise programs</span></div>
-        <div class="stat rv d4"><b>110,000+</b><span>test cases captured for continuous UAT</span></div>
-        <div class="stat rv d4"><b>4,000+</b><span>sign-off items driven by workflow</span></div>
-        <div class="stat rv d5"><b>3,000+</b><span>live users across SAP programs</span></div>
-        <div class="more rv d6"><span style="font-size:20px">＋</span>More customer references available on request</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 14 PATH -->
-<section class="slide" data-title="The first 90 days" data-group="Next steps">
-  <div class="eyebrow rv d1">The first 90 days</div>
-  <h2 class="rv d2">Building on the delivery data Motiva already has in KTern.</h2>
-  <div class="body">
-    <div class="path">
-      <div class="ph rv d2"><div class="hd"><span class="c"></span><span class="ln"></span></div><div class="dd">Days 1 – 30</div><h4>Model the portfolio</h4><ul><li>Set out goals, objectives and initiatives with Motiva leadership</li><li>Bring the existing KTern programs into the portfolio view</li><li>Connect the first non-SAP delivery tool</li></ul><div class="out">A live portfolio view, from goals down to evidence</div></div>
-      <div class="ph rv d3"><div class="hd"><span class="c"></span><span class="ln"></span></div><div class="dd">Days 31 – 60</div><h4>Switch on the agents</h4><ul><li>Back-test Sentinel against Motiva's completed SAP waves, then run it live</li><li>Dependency agent running on the live portfolio</li><li>Intake scoring agreed and applied to new demand</li><li>Portfolio Copilot for the CIO leadership team</li></ul><div class="out">The first early warnings and collisions found</div></div>
-      <div class="ph rv d4"><div class="hd"><span class="c"></span><span class="ln" style="background:transparent"></span></div><div class="dd">Days 61 – 90</div><h4>Govern with it</h4><ul><li>The first SteerCo run on an agent-built pack</li><li>Scenario reviews for upcoming planning decisions</li><li>Benefit baselines set for the Value Agent</li></ul><div class="out">A SteerCo run entirely from evidence</div></div>
-    </div>
-    <div class="start rv d5"><span class="spark" style="width:30px;height:30px"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>No new system to adopt from scratch: the teams, programs and history are already on the platform.</div>
-  </div>
-</section>
-
-<!-- 15 CLOSE -->
-<section class="slide dark close" data-title="One Motiva. One portfolio." data-group="Next steps">
-  <div class="eyebrow rv d1">KTern.AI Portfolio</div>
-  <h1 class="rv d2"><span>One Motiva.</span><span>One portfolio.</span><span><em>One line of sight.</em></span></h1>
-  <div class="ask">
-    <div class="rv d3"><b>Agree the pilot scope</b><span>Which goals and initiatives go first into the portfolio view.</span></div>
-    <div class="rv d4"><b>Agree three pilot measures</b><span>Hours saved building the SteerCo pack, early warnings that proved right, and decisions taken from evidence.</span></div>
-    <div class="rv d5"><b>Set a date for the first agent-built SteerCo</b><span>Within 90 days of kick-off.</span></div>
-  </div>
-  <div class="foot">KaarTech · KTern.AI · Product screens are illustrative and use sample data.</div>
-</section>
-
-<div id="ctrl">
-  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div id="count"></div>
-  <button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</header>
+<div id="prog"></div>
+<div id="menu"></div>
+<div id="keys">
+  <h6>Keyboard <button id="keysClose" aria-label="Close">✕</button></h6>
+  <div><span>Next / previous section</span><span><kbd>↓</kbd> <kbd>↑</kbd> <kbd>Space</kbd></span></div>
+  <div><span>Next / previous tab</span><span><kbd>N</kbd> <kbd>Shift N</kbd></span></div>
+  <div><span>Play / pause the story</span><kbd>P</kbd></div>
+  <div><span>Replay this section</span><kbd>R</kbd></div>
+  <div><span>Home</span><kbd>K</kbd></div>
+  <div><span>Light / dark theme</span><kbd>T</kbd></div>
+  <div><span>Fullscreen</span><kbd>F</kbd></div>
+  <div><span>Animations on / off</span><kbd>M</kbd></div>
+  <div style="border:0"><span>Close panels</span><kbd>Esc</kbd></div>
 </div>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="chap" id="home" data-label="Home">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv"><b>KTern.AI Portfolio</b>&nbsp; · &nbsp;Governance with AI agents</div>
+      <h1 class="rv">Every initiative.<em>One line of sight.</em></h1>
+      <p class="lede rv">From strategic goals to the evidence on the ground, across SAP and non-SAP work. Assembled and watched by AI agents. Decided by your leadership.</p>
+      <div class="cta rv"><button class="pbtn red" data-go="shift"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Start the briefing</button><button class="pbtn" data-go="office">Meet the AI portfolio office</button></div>
+    </div>
+    <div class="netbox rv" aria-label="Evidence from projects rolling up through initiatives to goals">
+      <canvas id="net"></canvas>
+      <div class="netlbl" style="left:8%">Goals<small>where we're heading</small></div>
+      <div class="netlbl" style="left:36%">Initiatives<small>what we fund</small></div>
+      <div class="netlbl" style="left:64%">Projects<small>SAP and non-SAP</small></div>
+      <div class="netlbl" style="left:92%">Evidence<small>what the work shows</small></div>
+    </div>
+  </div>
+  <div class="wrap homefoot"><span>KaarTech · KTern.AI · CIO briefing · Confidential</span><span>Scroll, or press <kbd>Space</kbd> · <kbd>?</kbd> for shortcuts</span></div>
+</section>
+
+<!-- ============ SHIFT ============ -->
+<section class="chap" id="shift" data-label="The shift">
+  <div class="wrap">
+    <div class="shiftgrid">
+      <div>
+        <div class="kick rv"><i>01</i>Governance, redesigned</div>
+        <h2 class="rv">The status you see becomes the status of the work.</h2>
+        <p class="lede rv">Same project, two views. One is typed in by a project manager once a week. The other is computed continuously from the records the team already works in.</p>
+        <div class="rv" style="margin-top:24px"><div class="seg" id="shiftSeg"><button data-v="0">Reported today</button><button data-v="1" class="on">With KTern</button></div></div>
+        <div class="flip rv">
+          <div class="face today off" data-f="0">
+            <div class="ttl"><div><h4>Finance &amp; supply chain release</h4><div class="src">Status entered by the project manager · 6 days ago</div></div><span class="pill">Weekly report</span></div>
+            <div class="bigstat"><span class="dot d-ok"></span>On track</div>
+            <div class="quote">"Testing is progressing well. A few sign-offs are pending with the business, but we expect to close them this week."</div>
+            <div class="sigrow" style="margin-top:14px"><span style="color:var(--mute)">Evidence attached</span><b style="color:var(--mute)">None</b></div>
+            <div class="sigrow"><span style="color:var(--mute)">Next update</span><b style="color:var(--mute)">In 1 week</b></div>
+          </div>
+          <div class="face" data-f="1">
+            <div class="ttl"><div><h4>Finance &amp; supply chain release</h4><div class="src">Computed by Portfolio Sentinel from test runs, sign-offs and defects</div></div><span class="pill"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Evidence</span></div>
+            <div class="bigstat"><span class="dot d-warn"></span>Cutover likely to slip about 3 weeks</div>
+            <div class="sigrow"><span>Test cases executed, against a 70% plan to date</span><b>22%</b><div class="meter"><i data-w="22%" style="background:var(--warn)"></i><s style="left:70%"></s></div></div>
+            <div class="sigrow"><span>Business sign-offs waiting more than 10 days</span><b>14</b><div class="meter"><i data-w="58%" style="background:var(--risk)"></i></div></div>
+            <div class="sigrow"><span>Defects closed for every one raised this week</span><b>0.6</b><div class="meter"><i data-w="60%" style="background:var(--warn)"></i><s style="left:100%"></s></div></div>
+          </div>
+        </div>
+        <div class="illus rv" style="margin-top:10px">Illustrative sample data</div>
+      </div>
+      <div class="shifts">
+        <div class="sh rv"><div class="n">1</div><div><h3>Status that reports itself</h3><p>Health comes from sign-offs, test runs, defects, milestones and cost actuals. Nobody re-types a colour on Friday.</p><div class="fr"><s>Weekly status decks</s> → <b>live evidence</b></div></div></div>
+        <div class="sh rv"><div class="n">2</div><div><h3>Trade-offs visible before you commit</h3><p>Every "speed up, pause or stop" shows what it frees, what it consumes and what slips across the portfolio.</p><div class="fr"><s>Quarterly re-plans</s> → <b>continuous rebalancing</b></div></div></div>
+        <div class="sh rv"><div class="n">3</div><div><h3>Governance without the overhead</h3><p>Agents draft the SteerCo pack, the weekly brief and the follow-ups. Teams keep delivering; leaders keep deciding.</p><div class="fr"><s>Chasing updates</s> → <b>acting on them</b></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODEL ============ -->
+<section class="chap alt" id="model" data-label="The model">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kick rv"><i>02</i>The portfolio model</div><h2 class="rv">Every project rolls up to a goal. Every goal drills down to evidence.</h2></div>
+      <div class="goalpick rv" id="goalPick"></div>
+    </div>
+    <div class="modelbox rv"><svg id="modelsvg" viewBox="0 0 1240 470" role="img" aria-label="Goal to evidence hierarchy"></svg></div>
+    <div class="carried rv"><span class="lbl">Carried at every level, rolling up:</span><span class="pill">Owners &amp; sponsors</span><span class="pill">Budget, forecast &amp; actuals</span><span class="pill">People &amp; capacity</span><span class="pill">Risks &amp; dependencies</span><span class="pill">Benefits, planned vs realised</span><span class="illus" style="margin-left:auto">Illustrative example</span></div>
+  </div>
+</section>
+
+<!-- ============ OFFICE ============ -->
+<section class="chap" id="office" data-label="AI office">
+  <div class="wrap">
+    <div class="officegrid">
+      <div class="orbitbox rv"><svg id="orbit" viewBox="0 0 600 600" aria-label="Governance cycle with seven agents"></svg></div>
+      <div>
+        <div class="kick rv"><i>03</i>The AI portfolio office</div>
+        <h2 class="rv" style="font-size:clamp(28px,2.8vw,44px)">AI that does the portfolio office's legwork, at every step of the cycle.</h2>
+        <div class="agcard rv" style="margin-top:24px">
+          <div class="fadebox" id="agBox"></div>
+          <div class="ctl"><button class="pbtn" id="agPrev">← Previous</button><button class="pbtn" id="agNext">Next →</button><button class="pbtn" id="agPlay" style="margin-left:auto">❚❚ Pause</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENTS ============ -->
+<section class="chap alt" id="agents" data-label="Agents">
+  <div class="wrap">
+    <div class="head"><div><div class="kick rv"><i>04</i>Agents at work</div><h2 class="rv">See each agent do the work.</h2></div><div class="illus rv">Product screens are illustrative and use sample data</div></div>
+    <div class="atabs rv" id="atabs"></div>
+
+    <!-- ALIGN -->
+    <div class="pane" data-p="align">
+      <div class="ptxt"><h3>Fund what moves the goals, and see what doesn't.</h3><p class="lede">Every initiative is mapped to your objectives. New requests arrive scored, with a draft business case and a capacity check already done.</p>
+        <ul><li><b>Coverage view:</b> under-invested goals, and spend with no goal behind it. The agent proposes the mapping; your PMO confirms it.</li><li><b>Scored intake:</b> value, fit, risk and capacity, using the same criteria for every request.</li><li><b>Stage gates:</b> approvals routed to the right owners, with an audit trail.</li></ul>
+        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
+      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Strategy &amp; intake</b></div></div>
+        <div class="body">
+          <div><h5>Strategic coverage</h5><div class="sub">Share of portfolio spend by goal</div></div>
+          <div class="cov">
+            <div class="g a"><div class="gt">Safe &amp; reliable operations</div><div class="gm">31% of spend</div><div class="mbar"><i class="grow" data-w="82%" style="background:var(--ok)"></i></div><div class="ini"><span class="dot d-ok"></span>Predictive maintenance</div><div class="ini"><span class="dot d-ok"></span>OT cyber uplift</div></div>
+            <div class="g a"><div class="gt">Digital core modernisation</div><div class="gm">48% of spend</div><div class="mbar"><i class="grow" data-w="95%" style="background:var(--ok)"></i></div><div class="ini"><span class="dot d-warn"></span>S/4HANA program</div><div class="ini"><span class="dot d-ok"></span>Data platform</div></div>
+            <div class="g a"><div class="gt">Customer &amp; market growth</div><div class="gm">16% of spend</div><div class="mbar"><i class="grow" data-w="34%" style="background:var(--warn)"></i></div><div class="ini"><span class="dot d-ok"></span>Wholesaler portal</div><div class="ini" style="color:var(--mute)">"Terminal throughput" objective has no funded work</div></div>
+            <div class="g unl a"><div class="gt">Not linked to any goal</div><div class="gm">5% of spend</div><div class="mbar"><i class="grow" data-w="100%" style="background:var(--risk)"></i></div><div class="ini">Legacy reporting refresh</div><div class="ini">Shared drive migration</div></div>
+          </div>
+          <div class="duo">
+            <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Intake Agent · new request</div><b>Terminal scheduling app.</b> Draft business case ready. It fits <b>Customer &amp; market growth</b> and covers the unfunded "terminal throughput" objective. The integration team is committed at 104% in Q2, so a Q3 start is recommended.<div class="btns"><span class="btn red">Review business case</span><span class="btn">Route to gate 1</span></div></div>
+            <div class="cardin a"><div style="font-weight:700;font-size:13px">Intake score</div><div style="display:flex;align-items:baseline;gap:10px;margin:8px 0 6px"><div class="score"><span data-count="78">0</span><small> / 100</small></div><span class="sub">top quartile this year</span></div><div class="kv"><span>Strategic fit</span><b>High · 2 objectives</b></div><div class="kv"><span>Indicative value</span><b>High · recurring</b></div><div class="kv"><span>Delivery risk</span><b>Moderate · new vendor</b></div><div class="kv" style="border:0"><span>Capacity</span><b>Available from Q3</b></div></div>
+          </div>
+        </div></div>
+    </div>
+
+    <!-- SENSE -->
+    <div class="pane" data-p="sense">
+      <div class="ptxt"><h3>Health computed from the work, not typed in.</h3><p class="lede">Portfolio Sentinel reads delivery signals continuously and sets what teams report beside what the evidence shows. Where the two disagree, that gap is the conversation to have.</p>
+        <ul><li><b>Signals:</b> sign-off aging, test execution and pass rate, defect inflow vs closure, scope churn, milestone drift, cost burn.</li><li><b>Non-SAP too:</b> stories, builds, tickets and releases from Jira, Azure DevOps and ServiceNow.</li><li><b>Early warning:</b> likely slips forecast weeks ahead, each linked to its records.</li></ul>
+        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
+      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Health</b></div></div>
+        <div class="body">
+          <div><h5>Initiative health</h5><div class="sub">What teams report vs what the evidence shows</div></div>
+          <table class="t">
+            <thead><tr><th>Initiative</th><th>Team reports</th><th>Evidence shows</th><th>Signals</th></tr></thead>
+            <tbody>
+            <tr class="a"><td><b>Finance &amp; supply chain release</b><div class="sub">SAP · S/4HANA</div></td><td><span class="vs"><span class="dot d-ok"></span>On track</span></td><td class="ev" data-final='<span class="vs"><span class="dot d-warn"></span>Cutover at risk</span>'><span class="calc"></span></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i><i style="background:var(--risk)"></i><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i></div></td></tr>
+            <tr class="a"><td><b>Terminal automation</b><div class="sub">Non-SAP · Jira</div></td><td><span class="vs"><span class="dot d-ok"></span>On track</span></td><td class="ev" data-final='<span class="vs"><span class="dot d-risk"></span>UAT pass rate 61%</span>'><span class="calc"></span></td><td><div class="sig"><i style="background:var(--risk)"></i><i style="background:var(--warn)"></i><i style="background:var(--risk)"></i><i style="background:var(--ok)"></i><i style="background:var(--risk)"></i></div></td></tr>
+            <tr class="a"><td><b>Predictive maintenance</b><div class="sub">SAP + Azure</div></td><td><span class="vs"><span class="dot d-warn"></span>Some concerns</span></td><td class="ev" data-final='<span class="vs"><span class="dot d-ok"></span>Recovering for 3 weeks</span>'><span class="calc"></span></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i></div></td></tr>
+            <tr class="a"><td><b>OT cyber uplift</b><div class="sub">Non-SAP · ServiceNow</div></td><td><span class="vs"><span class="dot d-ok"></span>On track</span></td><td class="ev" data-final='<span class="vs"><span class="dot d-ok"></span>Matches the report</span>'><span class="calc"></span></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i></div></td></tr>
+            </tbody>
+          </table>
+          <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Sentinel · early warning</div><b>The finance &amp; supply chain release cutover is likely to slip about 3 weeks.</b> 22% of test cases have run against a 70% plan, and 14 business sign-offs have waited more than 10 days, mostly in one function. <span class="cite">38 test records</span><span class="cite">14 sign-offs</span></div>
+        </div></div>
+    </div>
+
+    <!-- RESOLVE -->
+    <div class="pane" data-p="resolve">
+      <div class="ptxt"><h3>Collisions found before they become incidents.</h3><p class="lede">Projects rarely fail alone. The Dependency Agent reads the systems, plans and rosters behind each project and shows where they touch, including links nobody declared.</p>
+        <ul><li><b>Shared systems:</b> the same SAP processes, objects or interfaces changed by two projects.</li><li><b>Shared people:</b> key experts committed to more than one critical path.</li><li><b>Shared windows:</b> releases, change freezes, turnarounds and management-of-change windows.</li></ul>
+        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
+      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Dependencies</b></div></div>
+        <div class="body">
+          <div class="graph"><svg viewBox="0 0 900 330">
+            <path class="ed" d="M200 60 C320 60 330 165 440 165"/>
+            <path class="ed" id="hotEdge" d="M200 165 L440 165"/>
+            <path class="ed" d="M200 270 C320 270 330 165 440 165"/>
+            <path class="ed amb" d="M580 165 C660 165 650 70 710 70"/>
+            <path class="ed" d="M580 165 C660 165 650 260 710 260"/>
+            <path class="ed amb" d="M200 270 C430 330 600 320 710 260"/>
+            <g class="gn"><rect x="10" y="32" width="190" height="58" rx="10"/><text x="26" y="57">Predictive maint.</text><text class="s" x="26" y="77">SAP + Azure</text></g>
+            <g class="gn" id="hotA"><rect x="10" y="137" width="190" height="58" rx="10"/><text x="26" y="162">Pricing engine</text><text class="s" x="26" y="182">Non-SAP · Jira</text></g>
+            <g class="gn"><rect x="10" y="242" width="190" height="58" rx="10"/><text x="26" y="267">Data platform</text><text class="s" x="26" y="287">Azure DevOps</text></g>
+            <g class="gn" id="hotB"><rect x="440" y="137" width="140" height="58" rx="10"/><text x="456" y="162">S/4 release</text><text class="s" x="456" y="182">SAP · Fin &amp; SC</text></g>
+            <g class="gn"><rect x="710" y="42" width="180" height="58" rx="10"/><text x="726" y="67">Integration team</text><text class="s" x="726" y="87">Shared people</text></g>
+            <g class="gn"><rect x="710" y="232" width="180" height="58" rx="10"/><text x="726" y="257">Release window</text><text class="s" x="726" y="277">Mar 9 – 20</text></g>
+          </svg></div>
+          <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Dependency Agent · critical collision</div><b>The pricing engine and the S/4 release both change pricing condition logic, and their go-lives overlap in the Mar 9–20 window.</b> Neither plan lists the other. Recommended: release pricing after cutover and run 18 shared regression scenarios jointly. <span class="cite">7 shared objects</span><span class="cite">2 release plans</span><div class="btns"><span class="btn red">Assign to both owners</span><span class="btn">Model in Scenario Agent</span></div></div>
+        </div></div>
+    </div>
+
+    <!-- DECIDE -->
+    <div class="pane" data-p="decide">
+      <div class="ptxt"><h3>Ask "what if", and see the whole portfolio respond.</h3><p class="lede">Describe a change in plain language. The Scenario Agent models its effect on capacity, timelines, cost and benefits, and lays the options side by side for the SteerCo.</p>
+        <ul><li><b>Accelerate, pause or stop:</b> each option shows what it frees and what it costs.</li><li><b>Hard dates respected:</b> turnarounds, regulatory deadlines and change freezes are fixed constraints.</li><li><b>One click to SteerCo:</b> the chosen options go straight into the decision pack.</li></ul>
+        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
+      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Scenarios</b></div></div>
+        <div class="body">
+          <div class="prompt"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span><span><span id="typeTarget"></span><span class="caret"></span></span></div>
+          <div class="opts">
+            <div class="opt pick a"><h6>A · Shift data platform phase 2 <span class="rec">Recommended</span></h6><div class="imp"><span>Predictive maintenance go-live</span><b>Q3 → Q2</b></div><div class="imp"><span>Benefit pulled forward</span><b>+1 quarter</b></div><div class="imp"><span>Data platform phase 2</span><b>slips 6 weeks</b></div><div class="imp" style="border:0"><span>Integration team peak</span><b>98% of capacity</b></div></div>
+            <div class="opt a"><h6>B · Add partner capacity</h6><div class="imp"><span>Predictive maintenance go-live</span><b>Q3 → Q2</b></div><div class="imp"><span>Benefit pulled forward</span><b>+1 quarter</b></div><div class="imp"><span>Additional cost</span><b>Partner team, 2 quarters</b></div><div class="imp" style="border:0"><span>Integration team peak</span><b>118% in Q1</b></div></div>
+          </div>
+          <div class="opts">
+            <div class="cardin a"><div style="font-weight:700;font-size:13px">Integration team load · option B</div><div class="capw"><div class="lim"></div><div class="b" data-h="58%"></div><div class="b" data-h="66%"></div><div class="b over" data-h="84%"></div><div class="b over" data-h="92%"></div><div class="b" data-h="62%"></div><div class="b" data-h="55%"></div></div><div class="capl"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div></div>
+            <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Scenario Agent</div>Option A delivers the same benefit at no added cost. No regulatory or turnaround date in the current plan is affected; confirm with turnaround planning before committing.<div class="btns"><span class="btn red">Add to SteerCo</span><span class="btn">Compare more</span></div></div>
+          </div>
+        </div></div>
+    </div>
+
+    <!-- REPORT -->
+    <div class="pane" data-p="report">
+      <div class="ptxt"><h3>The SteerCo pack, built from live data in one click.</h3><p class="lede">The SteerCo Agent puts portfolio health, decisions needed, risks and benefits into your SteerCo format. After the meeting it records the decisions and assigns the actions.</p>
+        <ul><li><b>Download as PowerPoint or PDF,</b> in your template and level of detail.</li><li><b>Decisions first:</b> the pack opens with what needs a call, not with status.</li><li><b>Closes the loop:</b> minutes, a decision log and assigned actions, all tracked.</li></ul>
+        <div class="ctl"><button class="pbtn red" data-replay><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Generate again</button></div></div>
+      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>SteerCo</b></div></div>
+        <div class="body">
+          <div class="rep">
+            <div><h5>Draft pack · monthly SteerCo</h5><div class="sub" style="margin-bottom:12px" id="repStatus">Ready to generate</div>
+              <div class="thumbs">
+                <div class="th a"><div class="rd"></div><div class="tt">Decisions required</div><div style="font-size:12.5px;line-height:1.6;color:var(--ink2)">1 · Pricing release sequencing<br>2 · Predictive maintenance: option A<br>3 · Terminal scheduling: gate 1</div></div>
+                <div class="th a"><div class="tt">Portfolio at a glance</div><div class="kp"><div>2/3<small>goals on plan</small></div><div>2<small>at risk</small></div><div>+1Q<small>benefit earlier</small></div></div></div>
+                <div class="th a"><div class="tt">Risks &amp; collisions</div><div class="ln" style="width:88%"></div><div class="ln" style="width:64%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:52%"></div></div>
+                <div class="th a"><div class="tt">Benefits vs plan</div><div style="display:flex;align-items:flex-end;gap:6px;height:66px"><div style="flex:1;height:64%;background:var(--steel-t);border-radius:3px"></div><div style="flex:1;height:96%;background:var(--steel);border-radius:3px"></div><div style="flex:1;height:52%;background:var(--steel-t);border-radius:3px"></div><div style="flex:1;height:84%;background:var(--steel);border-radius:3px"></div><div style="flex:1;height:44%;background:var(--red);border-radius:3px"></div></div></div>
+              </div></div>
+            <div class="cardin"><div style="font-family:var(--hf);font-weight:700">Generate SteerCo pack</div>
+              <div class="fmt"><span class="on">PPTX</span><span>PDF</span><span>Brief</span></div>
+              <div class="ck"><i></i>Health computed from live records</div>
+              <div class="ck"><i></i>Collisions and risks ranked</div>
+              <div class="ck"><i></i>3 decisions drafted with options</div>
+              <div class="ck"><i></i>Every number linked to its source</div>
+              <div style="display:grid;gap:8px;margin-top:12px"><span class="btn red dl">⤓ Download SteerCo pack</span><span class="btn" style="justify-content:center">Send to SteerCo members</span></div></div>
+          </div>
+        </div></div>
+    </div>
+
+    <!-- ASK -->
+    <div class="pane" data-p="ask">
+      <div class="ptxt"><h3>A portfolio you can question, with answers that show their evidence.</h3><p class="lede">Portfolio Copilot works across every agent. Ask in plain language and get a sourced answer. Every Monday a brief is waiting, written by the agents.</p>
+        <ul><li><b>Sourced answers:</b> each claim links to the agent and records behind it.</li><li><b>From question to action:</b> drafts the follow-up, and you approve before anything is sent.</li><li><b>The Monday brief:</b> decisions due, movements and confirmed benefits.</li></ul>
+        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
+      <div class="askgrid">
+        <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · <b>Copilot</b></div></div>
+          <div class="body chat">
+            <div class="msg u a">Which initiatives behind "Digital core modernisation" are at risk this quarter, and why?</div>
+            <div class="msg b a">Two of five need attention:<ol><li><b>Finance &amp; supply chain release:</b> cutover is likely to slip about 3 weeks. Test execution is at 22% against a 70% plan. <span class="cite">Sentinel</span></li><li><b>Pricing engine:</b> overlaps with that release on pricing logic in the March window. <span class="cite">Dependency</span></li></ol>Sequencing the pricing release after cutover resolves the second at no added cost.</div>
+            <div class="msg u a">Draft a note to both owners asking for a joint recovery plan by Friday.</div>
+            <div class="msg b a" style="color:var(--mute)">Drafted for your review: two recipients, evidence attached, action logged. <span class="btn red" style="margin-left:6px;padding:5px 11px">Review &amp; send</span></div>
+          </div></div>
+        <div class="brief a"><h6>Monday portfolio brief</h6><div class="s">Written by the agents · ready at 7:00</div>
+          <div class="it"><span class="dot d-risk"></span><div><b>1 decision this week:</b> pricing release sequencing, before the Mar 9 window.</div></div>
+          <div class="it"><span class="dot d-warn"></span><div><b>Release test execution</b> is up 9 points in a week, but still well short of plan.</div></div>
+          <div class="it"><span class="dot d-ok"></span><div><b>Predictive maintenance</b> has recovered after three weeks of gains.</div></div>
+          <div class="it"><span class="dot d-st"></span><div><b>2 new requests</b> scored and waiting for gate 1.</div></div>
+          <div class="it"><span class="dot d-ok"></span><div><b>Licence right-sizing</b> benefits confirmed for another month.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REALISE -->
+    <div class="pane" data-p="realise">
+      <div class="ptxt"><h3>Value tracking starts at go-live.</h3><p class="lede">Each initiative carries the benefits that justified it. The Value Agent tracks them against operational and financial data after go-live, and finds the cause when they fall short.</p>
+        <ul><li><b>Planned vs realised</b> for every initiative, rolled up by goal.</li><li><b>Root cause when value lags:</b> adoption, a workaround or a scope gap.</li><li><b>Feeds intake:</b> actual results calibrate future business cases.</li></ul>
+        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
+      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Value</b></div></div>
+        <div class="body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><div><h5>Benefits realisation</h5><div class="sub">Bar = realised · line = plan to date</div></div><div style="text-align:right"><div class="score" style="font-size:38px"><span data-count="84">0</span>%</div><div class="sub">of planned benefits realised to date</div></div></div>
+          <div>
+            <div class="vrow"><b>Procurement automation</b><div class="vbar"><div class="pl" style="width:70%"></div><div class="re grow" data-w="45%" style="background:var(--warn)"></div></div><div class="vnum"><span data-count="64">0</span>%</div></div>
+            <div class="vrow"><b>Invoice processing on S/4</b><div class="vbar"><div class="pl" style="width:60%"></div><div class="re grow" data-w="66%" style="background:var(--ok)"></div></div><div class="vnum"><span data-count="110">0</span>%</div></div>
+            <div class="vrow"><b>Wholesaler portal</b><div class="vbar"><div class="pl" style="width:50%"></div><div class="re grow" data-w="48%" style="background:var(--ok)"></div></div><div class="vnum"><span data-count="96">0</span>%</div></div>
+            <div class="vrow"><b>Licence right-sizing</b><div class="vbar"><div class="pl" style="width:80%"></div><div class="re grow" data-w="86%" style="background:var(--ok)"></div></div><div class="vnum"><span data-count="108">0</span>%</div></div>
+            <div class="vrow"><b>Maintenance planning</b><div class="vbar"><div class="pl" style="width:40%"></div><div class="re grow" data-w="34%" style="background:var(--ok)"></div></div><div class="vnum"><span data-count="85">0</span>%</div></div>
+          </div>
+          <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Value Agent · why procurement automation lags</div>A large share of purchase requests in some business units still bypasses the new workflow. Bringing them onto it recovers most of the shortfall with no new build. <span class="cite">usage data</span><span class="cite">PO volumes</span></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section class="chap" id="trust" data-label="Trust">
+  <div class="wrap">
+    <div class="head"><div><div class="kick rv"><i>05</i>Trust &amp; control</div><h2 class="rv">Agents recommend. People decide. Everything is traceable.</h2></div></div>
+    <div class="flow rv" id="flow"><div class="tok" id="tok"></div>
+      <div class="fs"><div class="c">1</div><b>Agent detects</b><span>from live delivery records</span></div>
+      <div class="fs"><div class="c">2</div><b>Agent recommends</b><span>with its evidence attached</span></div>
+      <div class="fs h"><div class="c">3</div><b>Owner decides</b><span>nothing moves without them</span></div>
+      <div class="fs"><div class="c">4</div><b>Action tracked</b><span>in the decision log</span></div>
+      <div class="fs"><div class="c">5</div><b>Outcome learned</b><span>sharpens the next call</span></div>
+    </div>
+    <div class="tcards">
+      <div class="tc rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h4>Human-gated by design</h4><p>No agent approves a gate, changes a plan or sends a message on its own. Every action waits for its owner.</p></div>
+      <div class="tc rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div><h4>Every answer shows its sources</h4><p>Each flag, forecast and figure links to the records behind it. If it can't be traced, it isn't shown.</p></div>
+      <div class="tc rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h4>Enterprise-grade access</h4><p>Single sign-on, role-based views from CIO to project, and a full audit trail of every decision and recommendation.</p></div>
+      <div class="tc rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></div><h4>Your data, your boundary</h4><p>Hosting region, AI model provider and data retention documented for your cyber and third-party risk review.</p></div>
+    </div>
+    <div class="tools2 rv"><span class="lbl">Reads from the tools teams already use:</span><span class="pill">SAP S/4HANA &amp; ECC</span><span class="pill">SAP Cloud ALM</span><span class="pill">Jira</span><span class="pill">Azure DevOps</span><span class="pill">ServiceNow</span><span class="pill">Microsoft Project</span><span class="pill">Smartsheet</span></div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="chap alt" id="proof" data-label="Proof">
+  <div class="wrap">
+    <div class="head"><div><div class="kick rv"><i>06</i>Proof</div><h2 class="rv">Portfolio AI starts from evidence that already exists.</h2></div></div>
+    <div class="proof">
+      <div class="feat rv">
+        <div class="lb">US downstream energy · SAP transformation</div>
+        <h3>Eight waves governed on one platform, with one source of truth.</h3>
+        <p>Workshops, sign-offs, testing and cutover readiness for every wave ran on KTern. Each wave started from the evidence and lessons of the one before.</p>
+        <div class="bign"><div><span data-count="8">0</span><small>waves governed</small></div><div><span data-count="250">0</span><small>members on one platform</small></div><div>1<small>source of truth</small></div></div>
+      </div>
+      <div class="stats">
+        <div class="lb rv">Across KTern customers</div>
+        <div class="stat rv"><b><span data-count="600000" data-fmt="k">0</span>+</b><span>work items tracked in enterprise programs</span></div>
+        <div class="stat rv"><b><span data-count="110000" data-fmt="k">0</span>+</b><span>test cases captured for continuous UAT</span></div>
+        <div class="stat rv"><b><span data-count="4000" data-fmt="k">0</span>+</b><span>sign-off items driven by workflow</span></div>
+        <div class="stat rv"><b><span data-count="3000" data-fmt="k">0</span>+</b><span>live users across SAP programs</span></div>
+        <div class="more rv">More customer references available on request</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="chap" id="plan" data-label="The plan">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kick rv"><i>07</i>The first 90 days</div><h2 class="rv">From the delivery data already in KTern to a SteerCo run on evidence.</h2></div>
+      <div class="planbar rv"><button class="pbtn" id="phPrev">← Previous phase</button><button class="pbtn red" id="planPlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play the plan</button><button class="pbtn" id="phNext">Next phase →</button></div>
+    </div>
+    <div class="gantt rv"><div class="gg" id="gg"></div></div>
+    <div class="phases" id="phases">
+      <div class="phc" data-ph="0"><div class="d">Weeks 1 – 4</div><h4>Model the portfolio</h4><ul><li>Goals, objectives and initiatives set out with leadership</li><li>Existing KTern programs brought into the portfolio view</li><li>First non-SAP delivery tool connected</li></ul><div class="out">→ A live view, from goals down to evidence</div></div>
+      <div class="phc" data-ph="1"><div class="d">Weeks 5 – 8</div><h4>Switch on the agents</h4><ul><li>Sentinel back-tested on completed SAP waves, then run live</li><li>Dependency and Intake agents on the live portfolio</li><li>Copilot for the CIO leadership team</li></ul><div class="out">→ First early warnings and collisions found</div></div>
+      <div class="phc" data-ph="2"><div class="d">Weeks 9 – 13</div><h4>Govern with it</h4><ul><li>The first SteerCo run on an agent-built pack</li><li>Scenario reviews for upcoming planning decisions</li><li>Benefit baselines set for the Value Agent</li></ul><div class="out">→ A SteerCo run entirely on evidence</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEXT ============ -->
+<section class="chap" id="next" data-label="Next steps">
+  <div class="wrap">
+    <div class="kick rv" style="color:var(--red)"><i>08</i>Next steps</div>
+    <h2 class="rv">One portfolio.<br><em>One line of sight.</em></h2>
+    <div class="asks">
+      <div class="ask rv"><div class="n">01</div><b>Agree the pilot scope</b><span>Which goals and initiatives go first into the portfolio view.</span></div>
+      <div class="ask rv"><div class="n">02</div><b>Agree three pilot measures</b><span>Hours saved building the SteerCo pack, early warnings that proved right, and decisions taken from evidence.</span></div>
+      <div class="ask rv"><div class="n">03</div><b>Set the first agent-built SteerCo</b><span>Within 90 days of kick-off.</span></div>
+    </div>
+    <div class="endfoot rv"><span>KaarTech · KTern.AI · Thank you</span><span>Product screens are illustrative and use sample data</span></div>
+  </div>
+</section>
 </main>
-</div></div>
 
 <script>
-(function(){
-  var canvas=document.getElementById('canvas');
-  function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);canvas.style.transform='scale('+s+')';}
-  window.addEventListener('resize',fit);fit();
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+let anim=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPARK='<span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>';
+function group(){let t=[];return{at(ms,fn){t.push(setTimeout(fn,anim?ms:0))},clear(){t.forEach(clearTimeout);t=[]}}}
+function countTo(el,to,dur){const fmt=el.dataset.fmt;const f=v=>fmt==='k'?Math.round(v).toLocaleString('en-US'):Math.round(v);if(!anim){el.textContent=f(to);return}const s=performance.now();const step=n=>{const p=Math.min(1,(n-s)/dur),e=1-Math.pow(1-p,3);el.textContent=f(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
-  var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var nav=document.getElementById('chapters');
-  var lastGroup=null, items=[];
-  slides.forEach(function(s,i){
-    var g=s.getAttribute('data-group');
-    if(g!==lastGroup){var h=document.createElement('div');h.className='grp';h.textContent=g;nav.appendChild(h);lastGroup=g;}
-    var it=document.createElement('div');it.className='ch';
-    it.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span>'+s.getAttribute('data-title')+'</span>';
-    it.onclick=function(){go(i)};nav.appendChild(it);items.push(it);
-  });
-  var cur=0;
-  function go(i){
-    if(i<0||i>=slides.length)return;
-    slides[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');
-    items.forEach(function(it,k){it.classList.toggle('on',k===cur);it.classList.toggle('done',k<cur)});
-    document.getElementById('count').innerHTML='<b>'+(cur+1)+'</b> / '+slides.length;
-    document.getElementById('railcount').textContent=(cur+1)+' of '+slides.length;
-    document.getElementById('progbar').style.width=((cur+1)/slides.length*100)+'%';
-    document.getElementById('stage').classList.toggle('isdark',slides[cur].classList.contains('dark'));
-    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
-  }
-  document.getElementById('prev').onclick=function(){go(cur-1)};
-  document.getElementById('next').onclick=function(){go(cur+1)};
-  document.addEventListener('keydown',function(e){
-    if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}
-    else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}
-    else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
-  });
-  var tx=null;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
-  document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
-  var h=parseInt((location.hash||'').replace('#',''),10);
-  go(h>0&&h<=slides.length?h-1:0);
-})();
+/* ---------- theme ---------- */
+try{const t=localStorage.getItem('kt-theme');if(t)root.dataset.theme=t}catch(e){}
+function toggleTheme(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kt-theme',root.dataset.theme)}catch(e){}}
+$('#themeBtn').onclick=toggleTheme;
+function fs(){try{if(!document.fullscreenElement)root.requestFullscreen();else document.exitFullscreen()}catch(e){}}
+$('#fsBtn').onclick=fs;
+const keys=$('#keys');$('#keysBtn').onclick=()=>keys.classList.toggle('open');$('#keysClose').onclick=()=>keys.classList.remove('open');
+
+/* ---------- nav ---------- */
+const chaps=$$('.chap');const nav=$('#nav'),menu=$('#menu');
+chaps.forEach((c,i)=>{const a=document.createElement('a');a.href='#'+c.id;a.textContent=c.dataset.label;nav.appendChild(a);
+  const m=document.createElement('a');m.href='#'+c.id;m.innerHTML='<i>'+String(i).padStart(2,'0')+'</i>'+c.dataset.label;m.onclick=()=>menu.classList.remove('open');menu.appendChild(m)});
+$('#burger').onclick=()=>menu.classList.toggle('open');
+$$('[data-go]').forEach(b=>b.onclick=()=>$('#'+b.dataset.go).scrollIntoView({behavior:anim?'smooth':'auto'}));
+let cur=0;
+function onScroll(){const y=innerHeight*.42;let idx=0;chaps.forEach((c,i)=>{if(c.getBoundingClientRect().top<=y)idx=i});
+  if(idx!==cur){cur=idx;try{history.replaceState(null,'','#'+chaps[cur].id)}catch(e){}}
+  document.body.classList.toggle('ondark',['home','next'].includes(chaps[cur].id));$$('a',nav).forEach((a,i)=>a.classList.toggle('on',i===cur));$$('a',menu).forEach((a,i)=>a.style.fontWeight=i===cur?'700':'500');
+  const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(h>0?scrollY/h*100:0)+'%'}
+addEventListener('scroll',onScroll,{passive:true});
+function go(i){i=Math.max(0,Math.min(chaps.length-1,i));chaps[i].scrollIntoView({behavior:anim?'smooth':'auto'})}
+
+/* ---------- enter observer ---------- */
+const enter={},leave={};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(e.isIntersecting){e.target.classList.add('in');enter[id]&&enter[id]()}else{leave[id]&&leave[id]()}}),{threshold:.3});
+chaps.forEach(c=>io.observe(c));
+
+/* ---------- HOME network ---------- */
+{
+const c=$('#net'),x=c.getContext('2d');let W=0,H=0,N=[],L=[],P=[],run=false,raf=0,last=0;
+const COLS=[3,5,8,13],XS=[.08,.36,.64,.92],R=[10,7,5,3.5];
+function build(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);N=[];
+  COLS.forEach((n,ci)=>{for(let i=0;i<n;i++)N.push({c:ci,i,n,x:W*XS[ci],y:H*(.16+(i+.5)*(.8/n)),r:R[ci],glow:0})});
+  N.forEach(m=>{if(m.c===0)return;const prev=N.filter(p=>p.c===m.c-1);m.p=prev[Math.min(prev.length-1,Math.floor((m.i+.5)/m.n*prev.length))]});}
+function spawn(){const ev=N.filter(n=>n.c===3);const s=ev[Math.floor(Math.random()*ev.length)];const path=[s];let k=s;while(k.p){path.push(k.p);k=k.p}
+  const bad=Math.random()<.18;P.push({path,seg:0,t:0,sp:.5+Math.random()*.5,col:bad?'#F5A524':'#ED1C24'})}
+function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;x.clearRect(0,0,W,H);
+  x.lineWidth=1;N.forEach(m=>{if(!m.p)return;x.strokeStyle='rgba(140,149,163,.22)';x.beginPath();x.moveTo(m.x,m.y);const mx=(m.x+m.p.x)/2;x.bezierCurveTo(mx,m.y,mx,m.p.y,m.p.x,m.p.y);x.stroke()});
+  if(Math.random()<dt*6)spawn();
+  P=P.filter(p=>{p.t+=dt*p.sp*1.4;if(p.t>=1){p.t=0;p.seg++;p.path[p.seg]&&(p.path[p.seg].glow=1);if(p.seg>=p.path.length-1)return false}
+    const a=p.path[p.seg],b=p.path[p.seg+1],t=p.t,mx=(a.x+b.x)/2;const bz=(p0,p1,p2,p3)=>Math.pow(1-t,3)*p0+3*Math.pow(1-t,2)*t*p1+3*(1-t)*t*t*p2+t*t*t*p3;
+    const px=bz(a.x,mx,mx,b.x),py=bz(a.y,a.y,b.y,b.y);x.fillStyle=p.col;x.shadowColor=p.col;x.shadowBlur=12;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0;return true});
+  N.forEach(m=>{m.glow=Math.max(0,m.glow-dt*1.5);x.beginPath();x.arc(m.x,m.y,m.r+m.glow*4,0,7);x.fillStyle=m.c===0?'#ED1C24':(m.glow>.05?'rgba(237,28,36,'+(.35+m.glow*.6)+')':'#1B212B');x.fill();x.lineWidth=1.5;x.strokeStyle=m.c===0?'#ED1C24':'#3A4352';x.stroke()});
+  if(run)raf=requestAnimationFrame(frame)}
+const ro=new ResizeObserver(()=>{build();if(!run)frame(performance.now())});ro.observe(c);
+enter.home=()=>{if(!anim){build();frame(performance.now());return}if(!run){run=true;last=performance.now();raf=requestAnimationFrame(frame)}};
+leave.home=()=>{run=false;cancelAnimationFrame(raf)};
+}
+
+/* ---------- SHIFT ---------- */
+{
+let v=1,timer=0;const seg=$('#shiftSeg');
+function show(n,user){v=n;$$('button',seg).forEach(b=>b.classList.toggle('on',+b.dataset.v===n));$$('.face').forEach(f=>f.classList.toggle('off',+f.dataset.f!==n));
+  $$('.face[data-f="1"] .meter i').forEach(i=>{i.style.width='0';if(n===1)setTimeout(()=>i.style.width=i.dataset.w,anim?350:0)});if(user)stop()}
+function loop(){stop();timer=setInterval(()=>show(v?0:1),4200)}function stop(){clearInterval(timer)}
+$$('button',seg).forEach(b=>b.onclick=()=>show(+b.dataset.v,true));
+enter.shift=()=>{show(0);setTimeout(()=>show(1),anim?1600:0);if(anim)setTimeout(loop,1700)};leave.shift=stop;
+}
+
+/* ---------- MODEL ---------- */
+{
+const G=[
+ {g:'Safe & reliable|operations',o:'Reduce unplanned downtime',i:['Predictive maintenance','OT cyber uplift'],p:[['EAM release','SAP · S/4HANA'],['Sensor data platform','Non-SAP · Azure DevOps'],['OT network segmentation','Non-SAP · ServiceNow']],e:[['412','sign-offs'],['1,980','test runs'],['146','open defects'],['38','milestones']]},
+ {g:'Digital core|modernisation',o:'Retire the legacy ERP',i:['S/4HANA program','Data platform'],p:[['Finance & SC release','SAP · S/4HANA'],['Pricing engine','Non-SAP · Jira'],['Data platform phase 2','Non-SAP · Azure DevOps']],e:[['655','sign-offs'],['3,410','test runs'],['212','open defects'],['51','milestones']]},
+ {g:'Customer &|market growth',o:'Faster wholesaler ordering',i:['Wholesaler portal','Terminal automation'],p:[['Portal v2','Non-SAP · Jira'],['Terminal scheduling','Non-SAP · Jira'],['Order-to-cash on S/4','SAP · S/4HANA']],e:[['128','sign-offs'],['760','test runs'],['41','open defects'],['17','milestones']]}];
+const svg=$('#modelsvg'),pick=$('#goalPick');let sel=0,timer=0;
+G.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.g.replace('|',' ');b.onclick=()=>{draw(i);stop()};pick.appendChild(b)});
+const COLX=[0,258,516,774,1032],NW=208,NH=58,TOP=64;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function node(x,y,t1,t2,cls,d){return '<g class="nd '+cls+'" style="animation-delay:'+d+'s"><rect x="'+x+'" y="'+y+'" width="'+NW+'" height="'+NH+'" rx="11"/>'+(cls.includes('ev')?'<text class="num" x="'+(x+16)+'" y="'+(y+36)+'">'+esc(t1)+'</text><text x="'+(x+16+t1.length*11+8)+'" y="'+(y+35)+'">'+esc(t2)+'</text>':'<text x="'+(x+16)+'" y="'+(y+(t2?25:35))+'">'+esc(t1)+'</text>'+(t2?'<text class="t2" x="'+(x+16)+'" y="'+(y+44)+'">'+esc(t2)+'</text>':''))+'</g>'}
+function ys(n,h){const gap=(h-n*NH)/(n+1);return Array.from({length:n},(_,i)=>TOP+gap+(i*(NH+gap)))}
+function link(x1,y1,x2,y2,cls,d){const mx=(x1+x2)/2;const len=Math.round(Math.hypot(x2-x1,y2-y1)*1.15);return '<path class="lk '+cls+'" style="--len:'+len+';animation-delay:'+d+'s" d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'"/>'}
+function draw(i){sel=i;$$('button',pick).forEach((b,k)=>b.classList.toggle('on',k===i));const g=G[i],H=400;let s='';
+  const hd=[['Goal','board-level direction'],['Objective','measurable KPI'],['Initiatives','what we fund'],['Projects','SAP and non-SAP'],['Evidence','from the work itself']];
+  hd.forEach((h,k)=>{s+='<text class="colh" x="'+COLX[k]+'" y="22">'+h[0]+'</text><text class="colh2" x="'+COLX[k]+'" y="42">'+h[1]+'</text>'});
+  const gy=ys(3,H),oy=ys(1,H)[0],iy=ys(2,H),py=ys(3,H),ey=ys(4,H);
+  let L='';const c=NH/2;
+  L+=link(COLX[0]+NW,gy[i]+c,COLX[1],oy+c,'',0);
+  iy.forEach(y=>L+=link(COLX[1]+NW,oy+c,COLX[2],y+c,'',.25));
+  py.forEach((y,k)=>L+=link(COLX[2]+NW,iy[k<2?0:1]+c,COLX[3],y+c,'',.5));
+  ey.forEach((y,k)=>py.forEach(p=>{if((k+py.indexOf(p))%2===0)L+=link(COLX[3]+NW,p+c,COLX[4],y+c,'ev',.8)}));
+  s+=L;
+  G.forEach((gg,k)=>{const [a1,a2]=gg.g.split('|');s+=node(COLX[0],gy[k],a1,a2,k===i?'goal sel':'goal',0)});
+  s+='<g class="fade" style="animation-delay:.15s">'+node(COLX[1],oy,g.o,'Sample KPI','',0)+'</g>';
+  g.i.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.35+k*.08)+'s">'+node(COLX[2],iy[k],t,'Initiative','',0)+'</g>');
+  g.p.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.6+k*.08)+'s">'+node(COLX[3],py[k],t[0],t[1],'',0)+'</g>');
+  g.e.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.95+k*.08)+'s">'+node(COLX[4],ey[k],t[0],t[1],'ev',0)+'</g>');
+  svg.innerHTML=s;
+  $$('.nd.goal',svg).forEach((n,k)=>{n.style.cursor='pointer';n.onclick=()=>{draw(k);stop()}})}
+function loop(){stop();if(anim)timer=setInterval(()=>draw((sel+1)%3),6000)}function stop(){clearInterval(timer)}
+draw(0);enter.model=()=>{draw(sel);loop()};leave.model=stop;
+}
+
+/* ---------- OFFICE ---------- */
+{
+const A=[
+ {v:'Align',n:'Strategy Alignment Agent',w:'Links every initiative to a goal. It flags spend with no objective behind it, and objectives with no work behind them.',r:'Initiatives, objectives, budgets',p:'A coverage view and a proposed mapping',d:'Confirm the mapping and act on unlinked spend'},
+ {v:'Prioritise',n:'Intake Agent',w:'Drafts the business case for new demand and scores it against goals, value, risk and capacity, using the same criteria every time.',r:'New requests, capacity plans, goal weights',p:'A scored request with a draft business case',d:'Pass or hold at the stage gate'},
+ {v:'Sense',n:'Portfolio Sentinel',w:'Computes health from delivery evidence and warns weeks before a milestone is likely to slip.',r:'Sign-offs, tests, defects, milestones, cost',p:'Evidence-based health and early warnings',d:'Where to intervene, and with whom'},
+ {v:'Resolve',n:'Dependency Agent',w:'Finds collisions between projects: shared systems, people, release windows, turnarounds and vendors, including ones nobody declared.',r:'System changes, rosters, release calendars',p:'Ranked collisions with a recommended fix',d:'Sequencing and ownership'},
+ {v:'Decide',n:'Scenario Agent',w:'Models "what if" trade-offs and shows the knock-on effects across the portfolio before you commit.',r:'Plans, capacity, benefits, hard dates',p:'Side-by-side options with consequences',d:'Which option goes to the SteerCo'},
+ {v:'Report',n:'SteerCo Agent',w:'Builds the SteerCo pack from live data in one click, then records the decisions and assigns the actions.',r:'Everything the other agents produce',p:'A decisions-first pack, minutes and an action log',d:'The calls in the room'},
+ {v:'Realise',n:'Value Agent',w:'Tracks benefits after go-live against the business case that funded them, and explains any shortfall.',r:'Benefit plans, operational and financial data',p:'Planned vs realised, with root causes',d:'Adoption pushes, and calibration of future cases'}];
+const svg=$('#orbit'),box=$('#agBox');const CX=300,CY=300,RR=220,C=2*Math.PI*RR;let a=0,playing=true,timer=0;
+let s='<circle class="ring" cx="300" cy="300" r="'+RR+'"/><circle class="ringp" id="ringp" cx="300" cy="300" r="'+RR+'" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" transform="rotate(-90 300 300)"/>';
+s+='<g class="core"><circle cx="300" cy="300" r="92"/><text x="300" y="292" font-size="22">Portfolio</text><text x="300" y="318" font-size="22">Copilot</text><text x="300" y="342" font-size="12" style="font-family:Inter;font-weight:500;opacity:.6">ask across all agents</text></g>';
+A.forEach((ag,i)=>{const t=-Math.PI/2+i*2*Math.PI/7,x=CX+RR*Math.cos(t),y=CY+RR*Math.sin(t);const lx=CX+(RR+58)*Math.cos(t),ly=CY+(RR+58)*Math.sin(t)+4;
+  s+='<g class="an" data-i="'+i+'"><circle cx="'+x+'" cy="'+y+'" r="28"/><text class="num" x="'+x+'" y="'+(y+5)+'">'+(i+1)+'</text><text class="v" x="'+lx+'" y="'+ly+'">'+ag.v+'</text></g>'});
+svg.innerHTML=s;
+function set(i){a=(i+7)%7;const ag=A[a];$$('.an',svg).forEach((g,k)=>{g.classList.toggle('on',k===a);g.classList.toggle('done',k<a)});
+  $('#ringp').style.strokeDashoffset=C*(1-(a)/7);
+  box.classList.add('swap');setTimeout(()=>{box.innerHTML='<div class="stage">Step '+(a+1)+' of the cycle · '+ag.v+'</div><h3>'+ag.n+'</h3><p class="what">'+ag.w+'</p><dl><dt>Reads</dt><dd>'+ag.r+'</dd><dt>Produces</dt><dd>'+ag.p+'</dd><dt>You decide</dt><dd>'+ag.d+'</dd></dl>';box.classList.remove('swap')},anim?220:0)}
+$$('.an',svg).forEach(g=>g.onclick=()=>{set(+g.dataset.i);pause()});
+function loop(){clearInterval(timer);if(playing&&anim)timer=setInterval(()=>set(a+1),4200)}
+function pause(){playing=false;clearInterval(timer);$('#agPlay').textContent='▶ Play'}
+function play(){playing=true;$('#agPlay').textContent='❚❚ Pause';loop()}
+$('#agPrev').onclick=()=>{set(a-1);pause()};$('#agNext').onclick=()=>{set(a+1);pause()};$('#agPlay').onclick=()=>playing?pause():play();
+set(0);enter.office=()=>{if(playing)loop()};leave.office=()=>clearInterval(timer);
+window.__office={toggle:()=>playing?pause():play(),next:()=>{set(a+1);pause()},prev:()=>{set(a-1);pause()}};
+}
+
+/* ---------- AGENTS ---------- */
+{
+const T=[['align','Align','Strategy Alignment + Intake'],['sense','Sense','Portfolio Sentinel'],['resolve','Resolve','Dependency Agent'],['decide','Decide','Scenario Agent'],['report','Report','SteerCo Agent'],['ask','Ask','Portfolio Copilot'],['realise','Realise','Value Agent']];
+const tabs=$('#atabs');let curT=0;const g=group();
+T.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML='<i>'+(i+1)+'</i>'+t[1]+'<span class="sb">· '+t[2]+'</span>';b.title=t[2];b.onclick=()=>open(i);tabs.appendChild(b)});
+function reset(p){$$('.show,.done,.ready,.drawn,.hot',p).forEach(e=>e.classList.remove('show','done','ready','drawn','hot'));$$('.grow',p).forEach(e=>e.style.width='0');$$('.capw .b',p).forEach(e=>e.style.height='0');$$('[data-count]',p).forEach(e=>e.textContent='0');$$('.ev',p).forEach(e=>e.innerHTML='<span class="calc"></span>');const tt=$('#typeTarget',p);if(tt)tt.textContent=''}
+function seqShow(els,start,step){els.forEach((e,k)=>g.at(start+k*step,()=>e.classList.add('show')))}
+const PLAY={
+ align(p){const gs=$$('.cov .g',p);seqShow(gs,100,140);g.at(500,()=>$$('.grow',p).forEach(e=>e.style.width=e.dataset.w));const [n,c]=$$('.duo>*',p);g.at(1200,()=>c.classList.add('show'));g.at(1300,()=>countTo($('[data-count]',c),78,1200));g.at(1900,()=>n.classList.add('show'))},
+ sense(p){const rows=$$('tbody tr',p);seqShow(rows,100,180);rows.forEach((r,k)=>{const ev=$('.ev',r);g.at(1000+k*420,()=>ev.innerHTML=ev.dataset.final)});g.at(1000+rows.length*420+200,()=>$('.note',p).classList.add('show'))},
+ resolve(p){const eds=$$('.ed',p);eds.forEach((e,k)=>g.at(150+k*220,()=>e.classList.add('drawn')));g.at(1800,()=>{$('#hotEdge',p).classList.add('hot');$('#hotA',p).classList.add('hot');$('#hotB',p).classList.add('hot')});g.at(2400,()=>$('.note',p).classList.add('show'))},
+ decide(p){const txt='Bring predictive maintenance forward one quarter. What does it cost us?';const el=$('#typeTarget',p);if(!anim){el.textContent=txt}else{for(let k=0;k<=txt.length;k++)g.at(200+k*28,()=>el.textContent=txt.slice(0,k))}const t0=anim?200+txt.length*28+300:0;
+   const op=$$('.opt',p);seqShow(op,t0,250);const cards=$$('.opts:last-child>*',p);g.at(t0+600,()=>cards[0].classList.add('show'));g.at(t0+800,()=>$$('.capw .b',p).forEach(b=>b.style.height=b.dataset.h));g.at(t0+1300,()=>cards[1].classList.add('show'))},
+ report(p){const st=$('#repStatus',p);st.textContent='Generating from live records…';const ck=$$('.ck',p);ck.forEach((c,k)=>g.at(300+k*550,()=>c.classList.add('done')));const th=$$('.th',p);seqShow(th,500,550);g.at(300+ck.length*550+200,()=>{$('.dl',p).classList.add('ready');st.textContent='Generated just now · 9 slides · ready to download'})},
+ ask(p){const m=$$('.msg',p);m.forEach((e,k)=>g.at([150,1000,2400,3200][k],()=>e.classList.add('show')));g.at(anim?600:0,()=>$('.brief',p).classList.add('show'))},
+ realise(p){g.at(200,()=>$$('.grow',p).forEach(e=>e.style.width=e.dataset.w));$$('[data-count]',p).forEach(e=>g.at(200,()=>countTo(e,+e.dataset.count,1300)));g.at(1500,()=>$('.note',p).classList.add('show'))}
+};
+function open(i,noplay){curT=(i+T.length)%T.length;$$('button',tabs).forEach((b,k)=>b.classList.toggle('on',k===curT));$$('.pane').forEach(p=>p.classList.remove('on'));const p=$('.pane[data-p="'+T[curT][0]+'"]');p.classList.add('on');g.clear();reset(p);if(!noplay)PLAY[T[curT][0]](p)}
+$$('[data-replay]').forEach(b=>b.onclick=()=>open(curT));
+open(0,true);let seen=false;enter.agents=()=>{if(!seen){seen=true;open(curT)}};
+window.__agents={next:()=>open(curT+1),prev:()=>open(curT-1),replay:()=>open(curT)};
+}
+
+/* ---------- TRUST ---------- */
+{
+const fsx=$$('#flow .fs'),tok=$('#tok');let k=0,timer=0;
+function set(i){k=i%5;tok.style.left=(10+k*20)+'%';fsx.forEach((f,j)=>f.classList.toggle('on',j<=k))}
+enter.trust=()=>{clearInterval(timer);set(0);if(anim)timer=setInterval(()=>set(k+1),1300);else set(4)};leave.trust=()=>clearInterval(timer);
+}
+
+/* ---------- PROOF counters ---------- */
+{let done=false;enter.proof=()=>{if(done)return;done=true;$$('#proof [data-count]').forEach(e=>countTo(e,+e.dataset.count,1600))}}
+
+/* ---------- PLAN ---------- */
+{
+const gg=$('#gg');const ROWS=[
+ ['Portfolio model',[[1,4,'Goals → evidence']]],
+ ['KTern programs + non-SAP',[[2,5,'Connect & map']]],
+ ['Portfolio Sentinel',[[5,6,'Back-test'],[7,13,'Live']]],
+ ['Dependency & Intake',[[6,13,'Live on portfolio']]],
+ ['Portfolio Copilot',[[7,13,'CIO leadership team']]],
+ ['SteerCo Agent',[[9,12,'Template → first pack']]],
+ ['Value Agent',[[10,13,'Baselines']]]];
+const MS=[[4,'Live portfolio view'],[6,'Back-test reviewed'],[8,'First early warnings'],[12,'First agent-built SteerCo'],[13,'Value baselines set']];
+let h='<div class="wk" style="border:0"></div><div class="wk ph">Model the portfolio</div><div class="wk ph">Switch on the agents</div><div class="wk ph" style="grid-column:span 5">Govern with it</div><div class="wk">Workstream</div>';
+for(let w=1;w<=13;w++)h+='<div class="wk">W'+w+'</div>';
+ROWS.forEach(r=>{h+='<div class="rl">'+r[0]+'</div>';for(let w=1;w<=13;w++)h+='<div class="cell" data-w="'+w+'"></div>'});
+h+='<div class="rl" style="color:var(--red)">Milestones</div>';for(let w=1;w<=13;w++)h+='<div class="cell ms-row" data-w="'+w+'" style="height:50px"></div>';
+gg.innerHTML=h+'<div id="cursor" data-w="Start"></div>';
+const bars=[];const rowsEl=$$('.rl',gg);
+function layout(){const cells=$$('.cell',gg);const first=cells[0];if(!first)return;const gr=gg.getBoundingClientRect(),cw=first.getBoundingClientRect().width;const x0=first.getBoundingClientRect().left-gr.left;
+  $$('.gbar,.ms',gg).forEach(e=>e.remove());bars.length=0;
+  ROWS.forEach((r,ri)=>{const rowTop=rowsEl[ri].getBoundingClientRect().top-gr.top;r[1].forEach(b=>{const el=document.createElement('div');el.className='gbar';el.style.left=(x0+(b[0]-1)*cw+3)+'px';el.style.width=((b[1]-b[0]+1)*cw-6)+'px';el.style.top=(rowTop+12)+'px';el.innerHTML='<i></i><span>'+b[2]+'</span>';gg.appendChild(el);bars.push({el,s:b[0],e:b[1]})})});
+  const mTop=rowsEl[rowsEl.length-1].getBoundingClientRect().top-gr.top;MS.forEach(m=>{const el=document.createElement('div');el.className='ms';el.title=m[1];el.dataset.w=m[0];el.style.left=(x0+m[0]*cw-cw/2)+'px';el.style.top=(mTop+17)+'px';gg.appendChild(el)});
+  geo={x0,cw};apply(week)}
+let geo={x0:200,cw:40},week=0,timer=0,playing=false;
+function apply(w){week=w;const cur=$('#cursor');cur.style.left=(geo.x0+w*geo.cw)+'px';cur.dataset.w=w===0?'Start':(w>=13?'Day 90':'Week '+Math.ceil(w));
+  bars.forEach(b=>{const f=Math.max(0,Math.min(1,(w-(b.s-1))/(b.e-b.s+1)));b.el.firstChild.style.width=(f*100)+'%';b.el.classList.toggle('lit',f>=1)});
+  $$('.ms',gg).forEach(m=>m.classList.toggle('lit',w>=+m.dataset.w));
+  const ph=w<=4?0:(w<=8?1:2);$$('.phc').forEach(p=>p.classList.toggle('on',w>0&&+p.dataset.ph===ph||w===0&&+p.dataset.ph===0))}
+function stop(){clearInterval(timer);playing=false;$('#planPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play the plan'}
+function play(){if(week>=13)apply(0);playing=true;$('#planPlay').innerHTML='❚❚ Pause';if(!anim){apply(13);stop();return}timer=setInterval(()=>{if(week>=13){stop();return}apply(+(week+.25).toFixed(2))},140)}
+$('#planPlay').onclick=()=>playing?stop():play();
+const ENDS=[4,8,13];
+$('#phNext').onclick=()=>{stop();const n=ENDS.find(e=>e>week+.01);apply(n||13)};
+$('#phPrev').onclick=()=>{stop();const p=[0,...ENDS].filter(e=>e<week-.01).pop();apply(p===undefined?0:p)};
+new ResizeObserver(layout).observe(gg);
+let seen=false;enter.plan=()=>{layout();if(!seen){seen=true;setTimeout(play,anim?700:0)}};leave.plan=stop;
+window.__plan={toggle:()=>playing?stop():play(),next:()=>$('#phNext').click(),prev:()=>$('#phPrev').click(),replay:()=>{stop();apply(0);play()}};
+}
+
+/* ---------- keyboard ---------- */
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const k=e.key;const id=chaps[cur].id;
+  if(['ArrowDown','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowUp','PageUp'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home'||k==='k'||k==='K'){go(0)}else if(k==='End'){go(chaps.length-1)}
+  else if(k==='t'||k==='T'){toggleTheme()}else if(k==='f'||k==='F'){fs()}
+  else if(k==='m'||k==='M'){anim=!anim;root.classList.toggle('noanim',!anim)}
+  else if(k==='?'){keys.classList.toggle('open')}else if(k==='Escape'){keys.classList.remove('open');menu.classList.remove('open')}
+  else if(k==='n'||k==='N'){const back=e.shiftKey;if(id==='agents')back?__agents.prev():__agents.next();else if(id==='office')back?__office.prev():__office.next();else if(id==='plan')back?__plan.prev():__plan.next()}
+  else if(k==='p'||k==='P'){if(id==='office')__office.toggle();else if(id==='plan')__plan.toggle()}
+  else if(k==='r'||k==='R'){if(id==='agents')__agents.replay();else if(id==='plan')__plan.replay();else if(enter[id])enter[id]()}
+});
+
+onScroll();
+const h0=location.hash.slice(1);if(h0&&$('#'+h0))setTimeout(()=>$('#'+h0).scrollIntoView(),60);
+}
 </script>
 </body>
 </html>
