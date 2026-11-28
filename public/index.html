@@ -431,6 +431,9 @@ table.t tr.hl td{background:var(--warn-t)}
 .gbar.lit{background:var(--ink)}.gbar.lit i{opacity:0}
 .gbar span{position:absolute;inset:0;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap;z-index:1;mix-blend-mode:normal}
 .gbar.lit span{color:var(--bg)}
+.gbar.lv{background:var(--bg2)}.gbar.lv i{display:none}.gbar.lv span{color:var(--mute);gap:6px}.gbar.lv em{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.gbar.lv.lit{background:rgba(237,28,36,.12);box-shadow:inset 0 0 0 1.5px var(--red)}.gbar.lv.lit span{color:var(--red)}.gbar.lv.lit em{animation:lvp 1.6s ease-in-out infinite}@keyframes lvp{50%{opacity:.35}}
+.glegend{display:flex;gap:18px;justify-content:flex-end;font-size:12.5px;color:var(--ink2);margin:0 4px 10px}.glegend span{display:flex;align-items:center;gap:7px}.glegend i{width:18px;height:10px;border-radius:3px;display:inline-block}.glegend .su{background:var(--ink)}.glegend .lvl{background:rgba(237,28,36,.12);box-shadow:inset 0 0 0 1.5px var(--red)}
 .ms{position:absolute;width:16px;height:16px;transform:translate(-50%,0) rotate(45deg);top:17px;background:var(--card);border:2px solid var(--line);z-index:2;transition:all .3s}
 .ms.lit{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px var(--red-t)}
 #cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:3;left:200px;transition:left .25s linear}
@@ -504,6 +507,7 @@ table.t tr.hl td{background:var(--warn-t)}
 .rlz h3{font-size:clamp(32px,3.4vw,52px);line-height:1.04;letter-spacing:-.03em;font-weight:700}
 .rlz h3 span,.rlz h3 em{display:block;text-wrap:balance}.rlz h3 em{font-style:normal;color:var(--mute)}
 .rlz .d{font-size:clamp(16px,1.25vw,18px);color:var(--ink2);margin-top:14px;max-width:520px}
+.lines span{display:block}@media(min-width:900px){#trust h2.lines{font-size:clamp(34px,3.6vw,56px);max-width:none}#trust h2.lines span{white-space:nowrap}}
 .repl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 .repl b{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:700}
 .repl span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:4px 10px 4px 7px;text-decoration:line-through;text-decoration-color:var(--red)}
@@ -762,7 +766,7 @@ table.t tr.hl td{background:var(--warn-t)}
 <!-- ============ TRUST ============ -->
 <section class="chap alt" id="trust" data-label="Governance by design">
   <div class="wrap">
-    <div class="head"><div><div class="kick rv"><i>05</i>Governance by design</div><h2 class="rv">Agents understand, accelerate and monitor. People decide and govern. Every step stays traceable.</h2></div></div>
+    <div class="head"><div><div class="kick rv"><i>05</i>Governance by design</div><h2 class="rv lines"><span>Agents understand, accelerate and monitor.</span><span>People decide and govern.</span><span>Every step stays traceable.</span></h2></div></div>
     <div class="flow rv" id="flow"><div class="tok" id="tok"></div>
       <div class="fs"><div class="c">1</div><b>Understand</b><span>reads plans, records and conversations</span></div>
       <div class="fs"><div class="c">2</div><b>Accelerate</b><span>drafts updates, plans and reports</span></div>
@@ -774,7 +778,7 @@ table.t tr.hl td{background:var(--warn-t)}
       <div class="tc rv"><div class="q">Who approves?</div><p>No agent approves a gate, changes a baseline or messages a stakeholder without its owner's confirmation.</p></div>
       <div class="tc rv"><div class="q">Can I trust the answer?</div><p>Every flag, forecast and figure links to the records behind it. If it can't be traced, it isn't shown.</p></div>
       <div class="tc rv"><div class="q">Who sees what?</div><p>Single sign-on and role-based views, from the CIO down to the project team, with a full audit trail.</p></div>
-      <div class="tc rv"><div class="q">Where does our data go?</div><p>Hosting region, AI model provider and data retention documented for your cyber and third-party risk review.</p></div>
+      <div class="tc rv"><div class="q">Where does our data go?</div><p>Hosting region, AI security controls and data retention documented for your cyber and third-party risk review.</p></div>
     </div>
     
   </div>
@@ -804,7 +808,7 @@ table.t tr.hl td{background:var(--warn-t)}
       <div><div class="kick rv"><i>07</i>Getting started · the first 90 days</div><h2 class="rv">From the delivery data already in KTern to a SteerCo run on evidence.</h2></div>
       <div class="planbar rv"><button class="pbtn" id="phPrev">← Previous phase</button><button class="pbtn red" id="planPlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play the plan</button><button class="pbtn" id="phNext">Next phase →</button></div>
     </div>
-    <div class="gantt rv"><div class="gg" id="gg"></div></div>
+    <div class="glegend rv"><span><i class="su"></i>Set up</span><span><i class="lvl"></i>Live</span></div><div class="gantt rv"><div class="gg" id="gg"></div></div>
     <div class="phases" id="phases">
       <div class="phc" data-ph="0"><div class="d">Weeks 1 – 4</div><h4>Model the portfolio</h4><ul><li>Goals, objectives and initiatives set out with leadership</li><li>Existing KTern programs brought into the portfolio view</li><li>First non-SAP delivery tool connected</li></ul><div class="out">→ A live view, from goals down to evidence</div></div>
       <div class="phc" data-ph="1"><div class="d">Weeks 5 – 8</div><h4>Switch on the agents</h4><ul><li>RAID agent back-tested on completed SAP waves, then run live</li><li>Capacity Estimator and Scope Monitoring on the live portfolio</li><li>Portfolio Intelligence for the leadership team</li></ul><div class="out">→ First early warnings and collisions found</div></div>
@@ -823,7 +827,7 @@ table.t tr.hl td{background:var(--warn-t)}
       <div class="ask rv"><div class="n">02</div><b>Agree three pilot measures</b><span>Hours saved building the SteerCo pack, early warnings that proved right, and decisions taken from evidence.</span></div>
       <div class="ask rv"><div class="n">03</div><b>Set the first agent-built SteerCo</b><span>Within 90 days of kick-off.</span></div>
     </div>
-    <div class="endfoot rv"><span>KaarTech · KTern.AI · Thank you</span><span>Product screens are illustrative and use sample data</span></div>
+    <div class="endfoot rv"><span>KaarTech · KTern.AI · Thank you</span></div>
   </div>
 </section>
 </main>
@@ -1057,19 +1061,19 @@ const I={
  xls:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  deck:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',note:'<path d="M5 3h14v12l-6 6H5z"/><path d="M13 21v-6h6"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>'};
 const T=[
- {tab:'Projects',h:'The real status of every project.',h2:'Every day, not every Friday.',d:'Plans, status and RAID kept current from task updates, meetings and sign-offs.',rp:[['xls','spreadsheet trackers'],['mail','status chasers'],['note','meeting notes']],
+ {tab:'Projects',h:'The real status of every project.',h2:'Every day, not every Friday.',d:'Plans, status and RAID kept current from task updates, meetings and sign-offs.',rp:[['xls','manual plan updates'],['mail','chasing status updates'],['note','typing up meeting minutes']],
   ck:['Plans built from your delivery methodology','Status updated from plain-language notes','Every meeting turned into owned actions'],
   ag:[['plan','Project Planning','builds and maintains the plan from your methodology'],['ask','Project Intelligence','answers questions on project health, risks and dependencies'],['act','Meeting','turns meetings into decisions, actions and RAID entries'],['upd','Progress Scribe','turns plain-language notes into task and status updates']]},
- {tab:'Programs',h:'Catch the slip',h2:'while there\'s still time to act.',d:'Risks, scope changes and capacity gaps surfaced across projects before milestones move.',rp:[['xls','RAID spreadsheets'],['call','coordination calls'],['deck','risk slides']],
+ {tab:'Programs',h:'Catch the slip',h2:'while there\'s still time to act.',d:'Risks, scope changes and capacity gaps surfaced across projects before milestones move.',rp:[['xls','spreadsheet RAID logs'],['deck','hand-collated risk slides'],['note','manual impact assessments']],
   ck:['Risks and issues raised before milestones slip','Scope changes caught as they happen','Capacity balanced around fixed dates'],
   ag:[['risk','RAID','identifies risks, issues and dependencies before milestones slip'],['dep','Scope Monitoring','tracks scope changes and creep across projects'],['cap','Capacity Estimator','estimates and balances team and partner capacity'],['chg','Change Impact','assesses each change request against scope, schedule and other projects']]},
- {tab:'Portfolio & PMO',h:'Decide every gate on evidence,',h2:'not on slides.',d:'Gate readiness, sign-offs, standards and reports kept current, with a full audit trail.',rp:[['deck','SteerCo slide decks'],['mail','approval chasers'],['xls','compliance checklists']],
+ {tab:'Portfolio & PMO',h:'Decide every gate on evidence,',h2:'not on slides.',d:'Gate readiness, sign-offs, standards and reports kept current, with a full audit trail.',rp:[['deck','hand-built SteerCo decks'],['mail','chasing sign-offs'],['xls','manual compliance audits']],
   ck:['Gate readiness scored before every review','Every sign-off routed and followed up','Status and SteerCo reports drafted from live records'],
   ag:[['gate','Q-Gate','scores gate readiness before every review'],['sign','Sign-off','routes approvals and follows up until every sign-off is in'],['aud','PMO Audit','checks projects against your governance standards'],['rep','Reporting','drafts status, SteerCo and leadership reports, and follows up decisions']]},
- {tab:'Leadership',h:'Ask the portfolio anything.',h2:'Answers in seconds, with sources.',d:'Test trade-offs before you commit, and see which programs move which objectives.',rp:[['deck','monthly packs'],['call','status calls'],['mail','update requests']],
+ {tab:'Leadership',h:'Ask the portfolio anything.',h2:'Answers in seconds, with sources.',d:'Test trade-offs before you commit, and see which programs move which objectives.',rp:[['deck','waiting for the monthly pack'],['mail','chasing teams for answers'],['xls','spreadsheet what-if models']],
   ck:['Answers in plain language, with sources','Trade-offs simulated before you commit','Every program traced to an objective'],
   ag:[['ask','Portfolio Intelligence','answers any question across the portfolio, with sources'],['scn','Scenario Simulator','simulates what-if trade-offs across programs'],['goal','Line of Sight','traces every program and milestone to the objective it serves']]},
- {tab:'Change & adoption',h:'Go live with people ready,',h2:'not just systems.',d:'Change, stakeholders, training and cutover run as one plan to go-live.',rp:[['xls','stakeholder registers'],['mail','reminder emails'],['note','cutover checklists']],
+ {tab:'Change & adoption',h:'Go live with people ready,',h2:'not just systems.',d:'Change, stakeholders, training and cutover run as one plan to go-live.',rp:[['xls','offline stakeholder registers'],['note','training material built by hand'],['xls','cutover checklist spreadsheets']],
   ck:['Change managed from design to go-live','Training material built for every role','Cutover tracked step by step'],
   ag:[['stk','OCM','plans and runs change management across the program'],['brf','Stakeholder Engagement','keeps sponsors and users informed and engaged'],['trn','Training Content Generator','builds role-based training material'],['rdy','Cutover','plans and tracks cutover activities to go-live']]}];
 const tabs=$('#rtabs'),pane=$('#rpane');let cur=0,g=group(),timer=0,auto=true;
@@ -1105,13 +1109,13 @@ enter.trust=()=>{clearInterval(timer);set(0);if(anim)timer=setInterval(()=>set(k
 /* ---------- PLAN ---------- */
 {
 const gg=$('#gg');const ROWS=[
- ['Portfolio model',[[1,4,'Goals → evidence']]],
- ['KTern programs + non-SAP',[[2,5,'Connect & map']]],
- ['RAID',[[5,6,'Back-test'],[7,13,'Live']]],
- ['Capacity Estimator',[[6,13,'Live on portfolio']]],
- ['Portfolio Intelligence',[[7,13,'Leadership team']]],
- ['Reporting',[[9,12,'Template → first pack']]],
- ['Line of Sight',[[10,13,'Objectives linked']]]];
+ ['Portfolio model',[[1,3,'Goals → evidence'],[4,13,'Live',1]]],
+ ['KTern programs + non-SAP',[[2,4,'Connect & map'],[5,13,'Live',1]]],
+ ['RAID',[[5,6,'Back-test'],[7,13,'Live',1]]],
+ ['Capacity Estimator',[[6,7,'Calibrate'],[8,13,'Live',1]]],
+ ['Portfolio Intelligence',[[7,7,'Set up'],[8,13,'Live',1]]],
+ ['Reporting',[[9,11,'Pack template'],[12,13,'Live',1]]],
+ ['Line of Sight',[[10,12,'Link objectives'],[13,13,'Live',1]]]];
 const MS=[[4,'Live portfolio view'],[6,'Back-test reviewed'],[8,'First early warnings'],[12,'First agent-built SteerCo'],[13,'Objectives linked']];
 let h='<div class="wk" style="border:0"></div><div class="wk ph">Model the portfolio</div><div class="wk ph">Switch on the agents</div><div class="wk ph" style="grid-column:span 5">Govern with it</div><div class="wk">Workstream</div>';
 for(let w=1;w<=13;w++)h+='<div class="wk">W'+w+'</div>';
@@ -1121,12 +1125,12 @@ gg.innerHTML=h+'<div id="cursor" data-w="Start"></div>';
 const bars=[];const rowsEl=$$('.rl',gg);
 function layout(){const cells=$$('.cell',gg);const first=cells[0];if(!first)return;const gr=gg.getBoundingClientRect(),cw=first.getBoundingClientRect().width;const x0=first.getBoundingClientRect().left-gr.left;
   $$('.gbar,.ms',gg).forEach(e=>e.remove());bars.length=0;
-  ROWS.forEach((r,ri)=>{const rowTop=rowsEl[ri].getBoundingClientRect().top-gr.top;r[1].forEach(b=>{const el=document.createElement('div');el.className='gbar';el.style.left=(x0+(b[0]-1)*cw+3)+'px';el.style.width=((b[1]-b[0]+1)*cw-6)+'px';el.style.top=(rowTop+12)+'px';el.innerHTML='<i></i><span>'+b[2]+'</span>';gg.appendChild(el);bars.push({el,s:b[0],e:b[1]})})});
+  ROWS.forEach((r,ri)=>{const rowTop=rowsEl[ri].getBoundingClientRect().top-gr.top;r[1].forEach(b=>{const el=document.createElement('div');el.className='gbar'+(b[3]?' lv':'');el.style.left=(x0+(b[0]-1)*cw+3)+'px';el.style.width=((b[1]-b[0]+1)*cw-6)+'px';el.style.top=(rowTop+12)+'px';el.innerHTML='<i></i><span>'+(b[3]?'<em></em>':'')+b[2]+'</span>';gg.appendChild(el);bars.push({el,s:b[0],e:b[1]})})});
   const mTop=rowsEl[rowsEl.length-1].getBoundingClientRect().top-gr.top;MS.forEach(m=>{const el=document.createElement('div');el.className='ms';el.title=m[1];el.dataset.w=m[0];el.style.left=(x0+m[0]*cw-cw/2)+'px';el.style.top=(mTop+17)+'px';gg.appendChild(el)});
   geo={x0,cw};apply(week)}
 let geo={x0:200,cw:40},week=0,timer=0,playing=false;
 function apply(w){week=w;const cur=$('#cursor');cur.style.left=(geo.x0+w*geo.cw)+'px';cur.dataset.w=w===0?'Start':(w>=13?'Day 90':'Week '+Math.ceil(w));
-  bars.forEach(b=>{const f=Math.max(0,Math.min(1,(w-(b.s-1))/(b.e-b.s+1)));b.el.firstChild.style.width=(f*100)+'%';b.el.classList.toggle('lit',f>=1)});
+  bars.forEach(b=>{const f=Math.max(0,Math.min(1,(w-(b.s-1))/(b.e-b.s+1)));b.el.firstChild.style.width=(f*100)+'%';b.el.classList.toggle('lit',b.el.classList.contains('lv')?f>0:f>=1)});
   $$('.ms',gg).forEach(m=>m.classList.toggle('lit',w>=+m.dataset.w));
   const ph=w<=4?0:(w<=8?1:2);$$('.phc').forEach(p=>p.classList.toggle('on',w>0&&+p.dataset.ph===ph||w===0&&+p.dataset.ph===0))}
 function stop(){clearInterval(timer);playing=false;$('#planPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play the plan'}
