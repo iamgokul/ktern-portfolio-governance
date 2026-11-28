@@ -491,67 +491,41 @@ table.t tr.hl td{background:var(--warn-t)}
 .av.pp{background:var(--steel-t);color:var(--ink2)}
 .av.ag{background:linear-gradient(135deg,var(--red),#F5A524);color:#fff;font-size:0}
 .av.ag::after{content:"";width:11px;height:11px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-/* ---------- AGENTS BY ROLE ---------- */
-.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.rtabs button{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--ink2);transition:all .25s}
-.rtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rpane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
-.alist{display:grid;gap:10px}
-.arow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;align-items:start;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
-.arow.show{opacity:1;transform:none}
-.arow .av{width:40px;height:40px;border-radius:12px}.arow .av.ag::after{width:16px;height:16px}
-.arow h4{font-family:var(--hf);font-size:17px;line-height:1.2}
-.arow p{font-size:14px;color:var(--ink2);margin-top:3px;line-height:1.45}
-.rmock{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
-.rmock .bar{height:44px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg2);font-size:13px;color:var(--mute)}
-.rmock .bar b{color:var(--ink)}
-.rmock .dots{display:flex;gap:6px}.rmock .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.rmock .bd{padding:18px;display:grid;gap:12px}
-.rmock h5{font-family:var(--hf);font-size:18px;line-height:1.2}
-.rmock .sub{font-size:12.5px;color:var(--mute)}
-.pillst{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
-.pillst.warn{background:var(--warn-t);color:#8a6100}.pillst.ok{background:var(--ok-t);color:var(--ok)}.pillst.risk{background:var(--risk-t);color:var(--risk)}
-[data-theme=dark] .pillst.warn{color:var(--warn)}
-.flds{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}.flds b{color:var(--ink);font-weight:600}
-.act{display:grid;gap:10px}
-.act .e{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:13.5px;line-height:1.45;color:var(--ink2);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
-.act .e.show{opacity:1;transform:none}
-.act .e b{color:var(--ink);font-weight:600}
-.act .e .ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
-.act .e .ch span{font-size:11.5px;font-weight:600;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
-.drv{display:grid;gap:7px}
-.drv div{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:8px 10px;border-radius:9px;background:var(--bg2)}
-.drv b{white-space:nowrap}
-.opts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opts2 div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
-.opts2 div b{display:block;font-size:13.5px;margin-bottom:2px}
-.opts2 div.pick{border:2px solid var(--red)}
-.gate{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
-.ring{width:120px;height:120px;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .bg{fill:none;stroke:var(--bg3);stroke-width:10}.ring .fg{fill:none;stroke:var(--ok);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
-.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--hf);font-size:28px;font-weight:800}
-.crit{display:grid;gap:6px}
-.crit div{display:flex;gap:9px;align-items:center;font-size:13.5px}
-.crit i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;flex:none}
-.crit .y{background:var(--ok)}.crit .n{background:var(--warn)}
-.qa{display:grid;gap:10px}
-.qa .q{justify-self:end;max-width:85%;background:var(--ink);color:var(--bg);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:14px}
-.qa .a{max-width:92%;background:var(--bg2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--ink2)}
-.qa .a b{color:var(--ink)}
-.cite{display:inline-flex;font-size:11px;font-weight:600;background:var(--steel-t);color:var(--ink2);border-radius:5px;padding:1px 7px;margin-left:4px;white-space:nowrap}
-.brief2{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.brief2 .h{font-family:var(--hf);font-weight:700;font-size:14px;margin-bottom:6px}
-.brief2 div.l{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:4px 0;color:var(--ink2)}
-.brief2 .dot{margin-top:6px}
-.mfoot{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:10px}
+/* ---------- AGENTS BY TEAM ---------- */
+.tcen{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:22px}
+.tcen .lede{margin-top:8px}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.rtabs button{padding:9px 18px;border-radius:30px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--ink2);transition:all .25s}
+.rtabs button.on{border-color:var(--red);color:var(--red);background:var(--red-t)}
+.rpane{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;box-shadow:var(--shadow);min-height:420px}
+.rpane.swap{animation:fin .45s}
+.rlz h3{font-size:clamp(32px,3.4vw,52px);line-height:1.04;letter-spacing:-.03em;font-weight:700}
+.rlz h3 em{font-style:normal;color:var(--mute)}
+.rlz .d{font-size:clamp(16px,1.25vw,18px);color:var(--ink2);margin-top:14px;max-width:520px}
+.repl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.repl b{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:700}
+.repl span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:4px 10px 4px 7px;text-decoration:line-through;text-decoration-color:var(--red)}
+.repl span svg{width:15px;height:15px;stroke:var(--mute);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chk{list-style:none;margin-top:18px;display:grid;gap:10px}
+.chk li{display:flex;gap:12px;align-items:center;font-size:clamp(15px,1.15vw,17px);color:var(--ink)}
+.chk li::before{content:"";width:18px;height:10px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg) translateY(-3px);flex:none}
+.rrz{display:grid;gap:12px}
+.agp{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 10px 30px -22px rgba(15,18,23,.35);opacity:0;transform:translateX(12px);transition:opacity .45s,transform .45s}
+.agp.show{opacity:1;transform:none}
+.agp .avt{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.agp .avt svg.face{width:48px;height:48px;border-radius:50%;display:block}
+.agp .avt::after{content:"";position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z'/%3E%3C/svg%3E") center/10px no-repeat;border:2px solid var(--card)}
+.agp .t{font-size:clamp(15px,1.2vw,17px);color:var(--ink2);line-height:1.35}
+.agp .t b{color:var(--ink);font-weight:700}
+.c1{background:#FDE7E8}.c1 svg{stroke:#C8141B}.c2{background:#E7ECF3}.c2 svg{stroke:#3B4A60}.c3{background:#FBF0D9}.c3 svg{stroke:#9A6B00}.c4{background:#E2F3EB}.c4 svg{stroke:#0E7A4D}
+[data-theme=dark] .c1,[data-theme=dark] .c2,[data-theme=dark] .c3,[data-theme=dark] .c4{background:var(--bg3)}
 /* ---------- KPI PROOF ---------- */
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(24px,4vh,40px);background:var(--bg2);border-radius:24px;padding:clamp(10px,2vw,20px) clamp(14px,2.4vw,28px)}
 .kpis>div{padding:clamp(18px,3vh,30px) clamp(10px,1.6vw,22px)}
 .kpis>div:nth-child(-n+3){border-bottom:1px solid var(--line)}
 .kpis>div:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
 .kpis b{display:block;font-family:var(--hf);font-weight:800;font-size:clamp(44px,5vw,76px);letter-spacing:-.03em;line-height:1;color:var(--red)}
-.kpis>div>span{display:block;font-size:clamp(15px,1.25vw,18px);color:var(--ink2);margin-top:12px;line-height:1.4;max-width:300px}
+.kpis>div>span{display:block;font-size:clamp(15px,1.25vw,18px);color:var(--ink2);margin-top:12px;line-height:1.4;max-width:320px;hyphens:none}
 /* ---------- GOVERNED (overrides) ---------- */
 .tc .q{font-family:var(--hf);font-size:21px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .tc .q::before{content:"?";width:30px;height:30px;border-radius:9px;background:var(--red-t);color:var(--red);display:grid;place-items:center;font-size:15px;flex:none}
@@ -598,7 +572,7 @@ table.t tr.hl td{background:var(--warn-t)}
   :root{--hdr:58px}
   .chips,.shift3{grid-template-columns:minmax(0,1fr)}
   .kpis{grid-template-columns:minmax(0,1fr)}.kpis>div{border-left:0!important;border-bottom:1px solid var(--line)}.kpis>div:last-child{border-bottom:0}
-  .rtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rtabs button{flex:none}.opts2,.gate{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.case .cn{grid-column:1;grid-row:auto;margin-top:8px}
+  .rtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start!important}.rtabs button{flex:none}.case{grid-template-columns:minmax(0,1fr)}.case .cn{grid-column:1;grid-row:auto;margin-top:8px}
   .heat{grid-template-columns:90px repeat(12,minmax(0,1fr));font-size:10px}.heat .hc{height:30px}.heat .hl{font-size:11px}
   .road{grid-template-columns:110px minmax(0,1fr)}.rr{font-size:12px}.rr small{display:none}.rbar{font-size:0}
   .legend{gap:8px;font-size:11px}
@@ -670,7 +644,7 @@ table.t tr.hl td{background:var(--warn-t)}
   <div class="wrap">
     <div class="kick rv"><i>01</i>Governance, redesigned</div>
     <h2 class="rv">Status from the work itself.</h2>
-    <div class="shiftcap rv">Same project, same day: Finance &amp; supply chain release</div>
+    <div class="shiftcap rv">Same project, same day: Plant maintenance release</div>
     <div class="cmp rv">
       <div class="cc rp">
         <div class="cl">Reported</div>
@@ -744,38 +718,38 @@ table.t tr.hl td{background:var(--warn-t)}
     <div class="ai3">
       <div class="aip rv">
         <div class="vis"><svg id="graphVis" viewBox="0 0 360 220"></svg></div>
-        <div class="n">01</div><h3>It knows the program</h3>
-        <p>A delivery graph links every plan, task, sign-off, test, defect, RAID item, decision and conversation, across SAP and non-SAP tools.</p>
+        <div class="n">01</div><h3>Understands every program</h3>
+        <p>Plans, tasks, sign-offs, tests, defects, RAID items and decisions, connected in one delivery graph across SAP and non-SAP work.</p>
       </div>
       <div class="aip rv">
         <div class="vis"><div class="asg" id="asg">
-          <div class="asg-t">Draft weekly status · Finance stream</div>
+          <div class="asg-t">Draft weekly status · Maintenance stream</div>
           <div class="asg-f"><span>Assignee</span><div class="asg-sel" id="asgSel"><span class="av ag">SP</span><b>Choose…</b></div></div>
           <div class="asg-dd" id="asgDd">
-            <div class="o" data-n="Priya S."><span class="av pp">PS</span>Priya S. <i>Finance lead</i></div>
+            <div class="o" data-n="Priya S."><span class="av pp">PS</span>Priya S. <i>Maintenance lead</i></div>
             <div class="o" data-n="Report Agent"><span class="av ag">SP</span>Report Agent <i>Agent</i></div>
-            <div class="o" data-n="Update Agent"><span class="av ag">SP</span>Update Agent <i>Agent</i></div>
+            <div class="o" data-n="Progress Agent"><span class="av ag">SP</span>Progress Agent <i>Agent</i></div>
           </div>
           <div class="asg-s" id="asgS"></div>
         </div></div>
-        <div class="n">02</div><h3>It works beside your teams</h3>
-        <p>Assign work to an agent like a teammate. It drafts the updates, minutes, plans and reports, and asks before anything is sent.</p>
+        <div class="n">02</div><h3>Works alongside your teams</h3>
+        <p>Assign work to an agent the way you would to a colleague. It drafts updates, plans and reports, and waits for approval before anything goes out.</p>
       </div>
       <div class="aip rv">
         <div class="vis"><svg id="fcVis" viewBox="0 0 360 220"></svg></div>
-        <div class="n">03</div><h3>It sees what's coming</h3>
-        <p>Forecasts slips weeks ahead, spots clashes between projects and checks gate readiness days before a review.</p>
+        <div class="n">03</div><h3>Flags risk before it lands</h3>
+        <p>Compares progress with the plan and warns weeks in advance when a milestone is unlikely to be met, with the reasons why.</p>
       </div>
     </div>
-    <div class="surf rv"><span class="lbl">Ask, write, automate and forecast, wherever people work:</span><span class="pill">KTern workspace</span><span class="pill">Microsoft Teams</span><span class="pill">Email</span><span class="pill">SAP and non-SAP tools</span></div>
+    
   </div>
 </section>
 
 <!-- ============ AGENTS ============ -->
 <section class="chap alt" id="agents" data-label="Agents">
   <div class="wrap">
-    <div class="head"><div><div class="kick rv"><i>04</i>Agents for every role</div><h2 class="rv">Agents for every role, working on the same program.</h2></div><div class="illus rv">Illustrative screens with sample data</div></div>
-    <div class="rtabs rv" id="rtabs"></div>
+    <div class="tcen"><div class="kick rv"><i>04</i>Agents for every team</div><h2 class="rv">Agents for every team</h2><p class="lede rv">Your key delivery workflows, run with KTern agents.</p></div>
+    <div class="rtabs rv" id="rtabs" style="justify-content:center"></div>
     <div class="rpane rv" id="rpane"></div>
   </div>
 </section>
@@ -797,7 +771,7 @@ table.t tr.hl td{background:var(--warn-t)}
       <div class="tc rv"><div class="q">Who sees what?</div><p>Single sign-on and role-based views, from the CIO down to the project team, with a full audit trail.</p></div>
       <div class="tc rv"><div class="q">Where does our data go?</div><p>Hosting region, AI model provider and data retention documented for your cyber and third-party risk review.</p></div>
     </div>
-    <div class="tools2 rv"><span class="lbl">Reads from the tools teams already use:</span><span class="pill">SAP S/4HANA &amp; ECC</span><span class="pill">SAP Cloud ALM</span><span class="pill">Jira</span><span class="pill">Azure DevOps</span><span class="pill">ServiceNow</span><span class="pill">Microsoft Project</span><span class="pill">Smartsheet</span></div>
+    
   </div>
 </section>
 
@@ -809,11 +783,11 @@ table.t tr.hl td{background:var(--warn-t)}
     <p class="lede rv">Program teams across industries run their delivery on KTern, from single-wave projects to multi-entity, multi-vendor transformations.</p>
     <div class="kpis rv">
       <div><b><span data-count="100">0</span>+</b><span>transformations governed on KTern</span></div>
-      <div><b><span data-count="50">0</span>+</b><span>portfolios managed end to end</span></div>
-      <div><b><span data-count="250">0</span>+</b><span>projects delivered on one platform</span></div>
-      <div><b><span data-count="3000" data-fmt="k">0</span>+</b><span>users working across programs</span></div>
+      <div><b><span data-count="8000" data-fmt="k">0</span>+</b><span>users working across programs</span></div>
       <div><b><span data-count="600">0</span>K+</b><span>work items tracked from plan to closure</span></div>
-      <div><b><span data-count="4000" data-fmt="k">0</span>+</b><span>sign-offs completed through workflow</span></div>
+      <div><b><span data-count="10">0</span>K+</b><span>sign-offs completed through workflow</span></div>
+      <div><b><span data-count="50">0</span>%</b><span>shorter approval cycles with digital sign-off</span></div>
+      <div><b><span data-count="60">0</span>%</b><span>faster change-management execution</span></div>
     </div>
   </div>
 </section>
@@ -919,9 +893,9 @@ enter.shift=()=>{g.clear();st.classList.add('calc');st.innerHTML='<span class="c
 {
 /* --- tree --- */
 const G=[
- {g:'Safe & reliable|operations',o:'Reduce unplanned downtime',i:['Predictive maintenance','OT cyber uplift'],p:[['EAM release','SAP · S/4HANA'],['Sensor data platform','Non-SAP · Azure DevOps'],['OT network segmentation','Non-SAP · ServiceNow']],e:[['412','sign-offs'],['1,980','test runs'],['146','open defects'],['38','milestones']]},
- {g:'Digital core|modernisation',o:'Retire the legacy ERP',i:['S/4HANA program','Data platform'],p:[['Finance & SC release','SAP · S/4HANA'],['Pricing engine','Non-SAP · Jira'],['Data platform phase 2','Non-SAP · Azure DevOps']],e:[['655','sign-offs'],['3,410','test runs'],['212','open defects'],['51','milestones']]},
- {g:'Customer &|market growth',o:'Faster wholesaler ordering',i:['Wholesaler portal','Terminal automation'],p:[['Portal v2','Non-SAP · Jira'],['Terminal scheduling','Non-SAP · Jira'],['Order-to-cash on S/4','SAP · S/4HANA']],e:[['128','sign-offs'],['760','test runs'],['41','open defects'],['17','milestones']]}];
+ {g:'Safe & reliable|operations',o:'Reduce unplanned downtime',i:['Predictive maintenance','OT cyber uplift'],p:[['EAM release','SAP · S/4HANA'],['Sensor data platform','Non-SAP'],['OT network segmentation','Non-SAP']],e:[['412','sign-offs'],['1,980','test runs'],['146','open defects'],['38','milestones']]},
+ {g:'Digital core|modernisation',o:'Retire the legacy ERP',i:['S/4HANA program','Data platform'],p:[['Supply chain release','SAP · S/4HANA'],['Pricing engine','Non-SAP'],['Data platform phase 2','Non-SAP']],e:[['655','sign-offs'],['3,410','test runs'],['212','open defects'],['51','milestones']]},
+ {g:'Customer &|market growth',o:'Faster wholesaler ordering',i:['Wholesaler portal','Terminal automation'],p:[['Portal v2','Non-SAP'],['Terminal scheduling','Non-SAP'],['Order-to-cash on S/4','SAP · S/4HANA']],e:[['128','sign-offs'],['760','test runs'],['41','open defects'],['17','milestones']]}];
 const svg=$('#modelsvg'),pick=$('#goalPick');let sel=0,timer=0;
 G.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.g.replace('|',' ');b.onclick=()=>{draw(i);stop()};pick.appendChild(b)});
 const COLX=[0,258,516,774,1032],NW=208,NH=58,TOP=64;
@@ -947,14 +921,14 @@ function loop(){stop();if(anim)timer=setInterval(()=>draw((sel+1)%3),6500)}funct
 /* --- roadmap --- */
 const RM=[
  {g:'Safe & reliable operations',rows:[
-   {n:'Predictive maintenance',t:'SAP + Azure',c:'sap',s:.6,e:3.6,m:[[3.4,'']]},
-   {n:'OT cyber uplift',t:'ServiceNow',c:'ns',s:.2,e:2.9,m:[[2.6,'flag']]}]},
+   {n:'Predictive maintenance',t:'SAP + non-SAP',c:'sap',s:.6,e:3.6,m:[[3.4,'']]},
+   {n:'OT cyber uplift',t:'Non-SAP',c:'ns',s:.2,e:2.9,m:[[2.6,'flag']]}]},
  {g:'Digital core modernisation',rows:[
-   {n:'Finance & SC release',t:'SAP S/4HANA',c:'sap',s:0,e:3.2,m:[[3.1,'']]},
-   {n:'Pricing engine',t:'Jira',c:'ns',s:1.2,e:3.55,m:[[3.45,'']]},
-   {n:'Data platform',t:'Azure DevOps',c:'ns',s:.3,e:4.8,m:[[1.9,'']]}]},
+   {n:'Supply chain release',t:'SAP S/4HANA',c:'sap',s:0,e:3.2,m:[[3.1,'']]},
+   {n:'Pricing engine',t:'Non-SAP',c:'ns',s:1.2,e:3.55,m:[[3.45,'']]},
+   {n:'Data platform',t:'Non-SAP',c:'ns',s:.3,e:4.8,m:[[1.9,'']]}]},
  {g:'Customer & market growth',rows:[
-   {n:'Wholesaler portal v2',t:'Jira',c:'ns',s:1.5,e:4.3,m:[[4.2,'']]},
+   {n:'Wholesaler portal v2',t:'Non-SAP',c:'ns',s:1.5,e:4.3,m:[[4.2,'']]},
    {n:'Terminal scheduling',t:'Proposed',c:'prop',s:2.9,e:5.6,m:[]}]}];
 const DEPS=[[2,3.1,3,3.45],[4,1.9,0,2.0]]; // [fromRowIdx, x, toRowIdx, x]
 const BANDS=[['ta',2.35,2.85,'Turnaround'],['fz',3.75,4.08,'Freeze']],TODAY=1.55,SPAN=6;
@@ -975,7 +949,7 @@ function playRoad(){rg.clear();buildRoad();deps();const bars=$$('.rbar',road),ms
 new ResizeObserver(()=>{if($('#rtcol')){deps();$$('#rdep path,#rdep circle').forEach(e=>e.classList.add('on'))}}).observe(road);
 
 /* --- capacity --- */
-const TEAMS=['SAP finance','SAP supply chain','ABAP & integration','Data engineering','Cloud & infrastructure','OT & cyber','Testing & QA'];
+const TEAMS=['SAP maintenance','SAP supply chain','ABAP & integration','Data engineering','Cloud & infrastructure','OT & cyber','Testing & QA'];
 const BEFORE=[[70,78,85,96,108,118,112,92,80,74,70,66],[62,70,80,88,104,110,98,86,78,72,68,64],[80,88,96,112,124,128,116,98,90,84,80,76],[55,60,72,84,90,96,102,108,96,88,80,74],[60,62,66,70,74,80,86,92,104,98,82,70],[50,54,58,70,88,112,106,72,60,58,56,54],[40,44,52,66,92,120,126,104,74,60,52,48]];
 const AFTER=[[74,80,88,96,99,98,97,94,90,82,74,68],[66,74,82,90,96,95,93,90,84,76,70,66],[86,92,98,100,101,99,98,97,96,92,88,82],[58,66,78,88,92,95,96,97,94,90,84,78],[62,66,70,76,80,86,90,94,96,94,88,80],[56,62,70,82,92,96,90,80,70,62,58,56],[48,56,66,80,94,98,97,96,88,74,62,54]];
 const MON=['J','F','M','A','M','J','J','A','S','O','N','D'];
@@ -1027,10 +1001,10 @@ window.__views={next:()=>openView(V[(V.indexOf(curV)+1)%4]),prev:()=>openView(V[
 /* ---------- KTERN AI ---------- */
 {
 /* graph */
-const gv=$('#graphVis');const S=['Plans','Tasks','Sign-offs','Tests','Defects','RAID','Decisions','Chats'];let h='';const cx=180,cy=110;
+const gv=$('#graphVis');const S=['Plans','Tasks','Sign-offs','Tests','Defects','RAID','Decisions','Milestones'];let h='';const cx=180,cy=110;
 S.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/S.length,x=cx+Math.cos(a)*128,y=cy+Math.sin(a)*82;h+='<line class="gl" x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'"/><circle class="gp" r="3"><animateMotion dur="'+(1.8+i*.17)+'s" repeatCount="indefinite" path="M'+x+' '+y+' L'+cx+' '+cy+'"/></circle>'});
 S.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/S.length,x=cx+Math.cos(a)*128,y=cy+Math.sin(a)*82,w=t.length*7+18;h+='<g class="gs"><rect x="'+(x-w/2)+'" y="'+(y-12)+'" width="'+w+'" height="24" rx="12"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle">'+t+'</text></g>'});
-h+='<circle class="gc" cx="'+cx+'" cy="'+cy+'" r="34"/><text class="gct" x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle">Finance</text><text class="gct" x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle">release</text>';
+h+='<circle class="gc" cx="'+cx+'" cy="'+cy+'" r="34"/><text class="gct" x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle">Your</text><text class="gct" x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle">program</text>';
 gv.innerHTML=h;
 /* forecast */
 const fv=$('#fcVis');
@@ -1039,7 +1013,7 @@ fv.innerHTML='<line class="ax" x1="30" y1="185" x2="340" y2="185"/><line class="
  '<path class="ac draw" d="M30 182 C70 178 110 170 150 160"/>'+
  '<path class="fc draw" d="M150 160 C200 146 250 120 330 70"/>'+
  '<line class="wl late" x1="270" y1="20" x2="270" y2="185"/><text class="lb late" x="274" y="180">cutover</text>'+
- '<g class="tag late"><rect x="196" y="98" width="128" height="24" rx="6"/><text x="260" y="114" text-anchor="middle">likely slip ≈ 3 weeks</text></g>'+
+ '<g class="tag late"><rect x="150" y="94" width="186" height="28" rx="7"/><text x="243" y="112" text-anchor="middle">Cutover at risk · ~3 weeks late</text></g>'+
  '<text class="lb" x="36" y="32">tests executed</text><text class="lb" x="240" y="34" style="fill:var(--steel)">plan</text><text class="lb" x="152" y="152">today</text>';
 /* assign loop */
 const dd=$('#asgDd'),sel=$('#asgSel'),st=$('#asgS');let at=[],running=false;
@@ -1048,46 +1022,61 @@ function cycle(){clr();dd.classList.remove('open');$$('.o',dd).forEach(o=>o.clas
   const T=(ms,f)=>at.push(setTimeout(f,ms));
   T(700,()=>dd.classList.add('open'));T(1300,()=>$$('.o',dd)[0].classList.add('hl'));T(1800,()=>{$$('.o',dd)[0].classList.remove('hl');$$('.o',dd)[1].classList.add('hl')});
   T(2500,()=>{dd.classList.remove('open');sel.innerHTML='<span class="av ag"></span><b>Report Agent</b>'});
-  T(3300,()=>st.textContent='Drafting from 42 updates, 6 RAID changes and 2 meetings…');T(5000,()=>st.textContent='✓ Draft ready for Priya to review');
+  T(3300,()=>st.textContent='Drafting from 42 task updates, 6 RAID changes and 2 meeting notes…');T(5000,()=>st.textContent='✓ Draft ready for Priya to review');
   T(8000,()=>{if(running)cycle()})}
 enter.ai=()=>{fv.classList.add('on');if(anim){running=true;cycle()}else{sel.innerHTML='<span class="av ag"></span><b>Report Agent</b>';st.textContent='✓ Draft ready for Priya to review'}};
 leave.ai=()=>{running=false;clr()};
 }
 
-/* ---------- AGENTS BY ROLE ---------- */
+/* ---------- AGENTS BY TEAM ---------- */
 {
-const AV='<span class="av ag"></span>';
-const R=[
- {t:'Project managers',ag:[['Update Agent','Turns a chat message or voice note into task, status and RAID updates.'],['Meeting Actions Agent','Turns meeting transcripts into decisions and actions, each with an owner and a date.'],['Plan Breakdown Agent','Breaks scope into a plan from your methodology, with tasks, owners and dates.'],['Readiness Check Agent','Checks that work is complete and approved before the next step starts.']],
-  mock:'<div class="bar"><div class="dots"><i></i><i></i><i></i></div>KTern · Finance stream / <b>PRJ-482</b></div><div class="bd"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h5>Pricing condition mapping</h5><div class="flds" style="margin-top:6px"><span>Owner <b>Ravi K.</b></span><span>Stream <b>Finance</b></span><span>Due <b>Thursday</b></span></div></div><span class="pillst warn">Blocked</span></div><div class="act">'+
-   '<div class="e"><span class="av pp">RK</span><div><b>Ravi K.</b> · in Teams<br>Mapping is done. Blocked on customer master data until Thursday.</div></div>'+
-   '<div class="e">'+AV+'<div><b>Update Agent</b><br>Closed the mapping task, set the build task to Blocked and raised issue I-112 for the Finance lead.<div class="ch"><span>Status → Blocked</span><span>RAID +1 issue</span><span>Owner notified</span></div></div></div>'+
-   '<div class="e">'+AV+'<div><b>Meeting Actions Agent</b><br>Added from this morning\'s stand-up: Finance lead to confirm the master data load date.</div></div>'+
-   '<div class="e">'+AV+'<div><b>Readiness Check Agent</b><br>Unit test can\'t start yet: test data set is still awaiting approval.</div></div></div></div>'},
- {t:'Program managers',ag:[['Risk Forecast Agent','Forecasts slips weeks ahead from sign-off aging, test progress and defect trends.'],['Dependency Agent','Finds clashes across projects: shared systems, people and release windows.'],['Capacity Agent','Levels teams and partners across projects around dates that can\'t move.'],['Change Impact Agent','Assesses each change request\'s effect on scope, schedule and other projects before review.']],
-  mock:'<div class="bar"><div class="dots"><i></i><i></i><i></i></div>KTern · Program / <b>Risk forecast</b></div><div class="bd"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h5>Finance &amp; supply chain release</h5><div class="sub">Forecast by Risk Forecast Agent · updated this morning</div></div><span class="pillst risk">Likely slip ≈ 3 weeks</span></div>'+
-   '<div class="drv"><div><span>Test cases executed, against a 70% plan</span><b style="color:var(--warn)">22%</b></div><div><span>Business sign-offs waiting 10+ days</span><b style="color:var(--risk)">14</b></div><div><span>Defects closed per new defect this week</span><b style="color:var(--warn)">0.6</b></div></div>'+
-   '<div class="act"><div class="e">'+AV+'<div><b>Dependency Agent</b><br>The pricing engine release shares the March window and the same pricing logic.</div></div>'+
-   '<div class="e">'+AV+'<div><b>Capacity Agent</b><br>QA can lend three testers from the second week of March without moving another go-live.</div></div></div>'+
-   '<div class="opts2"><div class="pick"><b>Add three testers</b>Cutover holds; pricing release follows a week later</div><div><b>Move cutover three weeks</b>Pricing release moves with it</div></div></div>'},
- {t:'PMO',ag:[['Gate Readiness Agent','Scores each project against gate criteria days before the review.'],['Sign-off Agent','Routes approvals to the right people and follows up until every sign-off is in.'],['Compliance Audit Agent','Checks every project against your governance standards, continuously.'],['Report Agent','Drafts weekly status and SteerCo reports in your template, from live records.']],
-  mock:'<div class="bar"><div class="dots"><i></i><i></i><i></i></div>KTern · Governance / <b>Gate 2 readiness</b></div><div class="bd"><div><h5>Gate 2 · Finance &amp; supply chain release</h5><div class="sub">Review in 10 days · scored by Gate Readiness Agent</div></div>'+
-   '<div class="gate"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="ringFg" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/></svg><b><span data-count="92">0</span>%</b></div>'+
-   '<div class="crit"><div><i class="y">✓</i>Solution design signed off</div><div><i class="y">✓</i>Test plan approved</div><div><i class="n">!</i>2 business sign-offs pending</div><div><i class="y">✓</i>Cutover plan drafted</div><div><i class="n">!</i>Test evidence 80% complete</div></div></div>'+
-   '<div class="act"><div class="e">'+AV+'<div><b>Sign-off Agent</b><br>Followed up with both approvers, with the documents and the date needed.</div></div>'+
-   '<div class="e">'+AV+'<div><b>Report Agent</b><br>Added the readiness summary to Thursday\'s SteerCo pack.</div></div></div></div>'},
- {t:'CIO & leadership',ag:[['Ask KTern','Answers questions across the portfolio in plain language, with sources.'],['Executive Brief Agent','Writes a Monday brief: decisions due, risks rising, milestones met.'],['Scenario Agent','Models what-if trade-offs across programs before you commit.'],['Goal Alignment Agent','Shows which programs move which objectives, and which move none.']],
-  mock:'<div class="bar"><div class="dots"><i></i><i></i><i></i></div>KTern · <b>Ask KTern</b></div><div class="bd"><div class="qa"><div class="q e">Which programs put our Q3 go-lives at risk, and what is being done?</div>'+
-   '<div class="a e"><b>Two of seven programs.</b> The finance release, where testing is behind plan <span class="cite">Risk Forecast</span>, and terminal automation, which depends on a vendor interface <span class="cite">Dependency</span>. Both have mitigations in flight, with owners and dates.</div></div>'+
-   '<div class="brief2 e"><div class="h">Monday brief · written by Executive Brief Agent</div><div class="l"><span class="dot d-risk"></span>1 decision this week: pricing release sequencing</div><div class="l"><span class="dot d-warn"></span>Finance release testing up 9 points, still behind plan</div><div class="l"><span class="dot d-ok"></span>Predictive maintenance back on plan after 3 weeks</div></div></div>'}];
-const tabs=$('#rtabs'),pane=$('#rpane');let cur=0,g=group();
-R.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r.t;b.onclick=()=>open(i);tabs.appendChild(b)});
-function open(i){cur=(i+R.length)%R.length;g.clear();const r=R[cur];$$('button',tabs).forEach((b,k)=>b.classList.toggle('on',k===cur));
-  pane.innerHTML='<div class="alist">'+r.ag.map(a=>'<div class="arow"><span class="av ag"></span><div><h4>'+a[0]+'</h4><p>'+a[1]+'</p></div></div>').join('')+'</div><div class="rmock">'+r.mock+'</div>';
-  const rows=$$('.arow',pane),es=$$('.e',pane);rows.forEach((x,k)=>g.at(80+k*90,()=>x.classList.add('show')));es.forEach((x,k)=>g.at(400+k*550,()=>x.classList.add('show')));
-  const fg=$('#ringFg',pane);if(fg)g.at(300,()=>fg.style.strokeDashoffset=314*(1-.92));$$('[data-count]',pane).forEach(e=>g.at(300,()=>countTo(e,+e.dataset.count,1200)))}
-open(0);let seen=false;enter.agents=()=>{if(!seen){seen=true;open(cur)}};
-window.__roles={next:()=>open(cur+1),prev:()=>open(cur-1),replay:()=>open(cur)};
+const I={
+ plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4"/>',upd:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ act:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>',qa:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/>',
+ risk:'<path d="M12 3l9 17H3z"/><path d="M12 10v4M12 17h.01"/>',dep:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+ cap:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',chg:'<path d="M4 7h11l-3-3M20 17H9l3 3"/>',
+ gate:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',sign:'<path d="M3 17c3-1 4-6 6-6s1 5 3 5 3-3 4-3 2 2 5 2"/><path d="M3 21h18"/>',
+ aud:'<path d="M9 5h6M9 3h6v4H9z"/><path d="M5 5h2v16h10V5h2"/><path d="M9 12l2 2 4-4"/>',rep:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/>',
+ ask:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',brf:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/>',
+ scn:'<path d="M4 19l5-6 4 3 7-9"/><path d="M14 7h6v6"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ stk:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 20a5 5 0 017-4.6"/>',rdy:'<path d="M4 12a8 8 0 1016 0 8 8 0 00-16 0"/><path d="M12 8v4l3 2"/>',
+ trn:'<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/>',adp:'<path d="M3 20V10M9 20V4M15 20v-7M21 20v-11"/>',
+ xls:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ deck:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',note:'<path d="M5 3h14v12l-6 6H5z"/><path d="M13 21v-6h6"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>'};
+const T=[
+ {tab:'Projects',h:'Deliver every project',h2:'on plan, every week',d:'Keep plans, status and RAID current without chasing anyone for an update.',rp:[['xls','spreadsheet trackers'],['mail','status chasers'],['note','meeting notes']],
+  ck:['Plans built from your delivery methodology','Status updated from plain-language notes','Every meeting turned into owned actions'],
+  ag:[['plan','Planning Agent','builds and repairs the project plan'],['upd','Progress Agent','turns plain-language notes into task updates'],['act','Scribe Agent','captures decisions and actions from meetings'],['qa','Audit Agent','checks work is complete before handoff']]},
+ {tab:'Programs',h:'Run many projects',h2:'as one program',d:'See risks and dependencies across projects before they turn into delays.',rp:[['xls','dependency spreadsheets'],['call','coordination calls'],['deck','risk slides']],
+  ck:['Milestones at risk flagged weeks ahead','Cross-project dependencies mapped automatically','Teams and partners balanced around fixed dates'],
+  ag:[['risk','RAID Agent','spots risks and issues before milestones slip'],['dep','Dependency Agent','maps links across projects'],['cap','Capacity Agent','balances teams and partners'],['chg','Change Agent','assesses every change request']]},
+ {tab:'Portfolio & PMO',h:'Govern the portfolio',h2:'without the overhead',d:'Standards, gates and reporting that keep themselves current, with a full audit trail.',rp:[['deck','SteerCo slide decks'],['mail','approval chasers'],['xls','compliance checklists']],
+  ck:['Gate readiness scored before every review','Every sign-off routed and followed up','SteerCo packs drafted from live records'],
+  ag:[['gate','Gate Agent','scores readiness before every gate'],['sign','Sign-off Agent','routes and follows up every approval'],['aud','Compliance Agent','checks projects against your standards'],['rep','Report Agent','drafts SteerCo and status reports']]},
+ {tab:'Leadership',h:'Close the gap between',h2:'strategy and delivery',d:'Ask the portfolio anything, and see which programs move which goals.',rp:[['deck','monthly packs'],['call','status calls'],['mail','update requests']],
+  ck:['Answers in plain language, with sources','A weekly brief of what needs a decision','Trade-offs modelled before you commit'],
+  ag:[['ask','Ask KTern','answers any question about the portfolio'],['brf','Brief Agent','writes the weekly leadership brief'],['scn','Scenario Agent','models trade-offs across programs'],['goal','Goal Agent','links every program to an objective']]},
+ {tab:'Change & adoption',h:'Bring people along',h2:'from design to go-live',d:'Engage stakeholders, track business readiness and close adoption gaps after go-live.',rp:[['xls','stakeholder registers'],['mail','reminder emails'],['note','readiness surveys']],
+  ck:['Stakeholders mapped and kept informed','Business readiness tracked by site and team','Adoption gaps spotted after go-live'],
+  ag:[['stk','Stakeholder Agent','keeps sponsors and users informed'],['rdy','Readiness Agent','tracks business readiness by team'],['trn','Training Agent','tracks training completion'],['adp','Adoption Agent','spots usage gaps after go-live']]}];
+const tabs=$('#rtabs'),pane=$('#rpane');let cur=0,g=group(),timer=0,auto=true;
+const svg=k=>'<svg viewBox="0 0 24 24">'+I[k]+'</svg>';
+const BG=['#FDE2E3','#E3E9F2','#FBEFD6','#DDF1E7','#ECE3F7','#E1F0F7'],SK=['#F2C7A5','#D9A07A','#A86F4C','#7A4E33','#F5D3B8','#C68A64'],HR=['#2B2A33','#5A3A22','#1B1B1F','#8C5A2B','#3D2B1F','#B9752F'],SH=['#ED1C24','#3B4A60','#D99A00','#14965F','#6B4FA3','#2A7FA8'];
+function face(n){const b=BG[n%6],k=SK[(n*5+1)%6],h=HR[(n*3+2)%6],c=SH[n%6],st=n%4,id='fc'+n;let hair='';
+  if(st===0)hair='<path d="M14.5 21c0-7 19-7 19 0-2-3.6-6-4.6-9.5-4.6S16.5 17.4 14.5 21z" fill="'+h+'"/>';
+  if(st===1)hair='<path d="M13.5 22c-.5-9 21.5-9 21 0v9c-1.5 1-3 1-4 .5V20c-3-2-10-2-13 0v11.5c-1 .5-2.5.5-4-.5z" fill="'+h+'"/>';
+  if(st===2)hair='<circle cx="24" cy="9.5" r="4" fill="'+h+'"/><path d="M14.5 21c0-7.5 19-7.5 19 0-3-3-6-3.8-9.5-3.8S17.5 18 14.5 21z" fill="'+h+'"/>';
+  if(st===3)hair='<g fill="'+h+'"><circle cx="17" cy="16" r="3.4"/><circle cx="21" cy="13" r="3.6"/><circle cx="26" cy="12.8" r="3.6"/><circle cx="30.5" cy="15.5" r="3.4"/><circle cx="15.6" cy="20" r="2.6"/><circle cx="32.4" cy="20" r="2.6"/></g>';
+  return '<svg class="face" viewBox="0 0 48 48"><defs><clipPath id="'+id+'"><circle cx="24" cy="24" r="24"/></clipPath></defs><g clip-path="url(#'+id+')"><rect width="48" height="48" fill="'+b+'"/><path d="M7 50c0-11 7.5-16 17-16s17 5 17 16z" fill="'+c+'"/><rect x="21" y="28" width="6" height="7" rx="3" fill="'+k+'"/><circle cx="24" cy="22" r="8.6" fill="'+k+'"/>'+hair+'<circle cx="21" cy="22.5" r=".9" fill="#2B2A33"/><circle cx="27" cy="22.5" r=".9" fill="#2B2A33"/><path d="M21.6 25.8c1.4 1.1 3.4 1.1 4.8 0" stroke="#2B2A33" stroke-width=".9" fill="none" stroke-linecap="round"/></g></svg>'}
+T.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.tab;b.onclick=()=>{auto=false;clearInterval(timer);open(i)};tabs.appendChild(b)});
+function open(i){cur=(i+T.length)%T.length;g.clear();const t=T[cur];$$('button',tabs).forEach((b,k)=>b.classList.toggle('on',k===cur));
+  pane.classList.remove('swap');void pane.offsetWidth;pane.classList.add('swap');
+  pane.innerHTML='<div class="rlz"><h3>'+t.h+'<br><em>'+t.h2+'</em></h3><p class="d">'+t.d+'</p><div class="repl"><b>REPLACES</b>'+t.rp.map(r=>'<span>'+svg(r[0])+r[1]+'</span>').join('')+'</div><ul class="chk">'+t.ck.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>'+
+   '<div class="rrz">'+t.ag.map((a,k)=>'<div class="agp"><span class="avt">'+face(cur*4+k)+'</span><span class="t"><b>'+a[1]+'</b> '+a[2]+'</span></div>').join('')+'</div>';
+  $$('.agp',pane).forEach((x,k)=>g.at(120+k*120,()=>x.classList.add('show')))}
+function loop(){clearInterval(timer);if(auto&&anim)timer=setInterval(()=>open(cur+1),7000)}
+open(0);enter.agents=()=>{open(cur);loop()};leave.agents=()=>clearInterval(timer);
+window.__roles={next:()=>{auto=false;clearInterval(timer);open(cur+1)},prev:()=>{auto=false;clearInterval(timer);open(cur-1)},replay:()=>open(cur)};
 }
 
 /* ---------- TRUST ---------- */
