@@ -455,84 +455,58 @@ table.t tr.hl td{background:var(--warn-t)}
 .endfoot{margin-top:clamp(30px,6vh,64px);padding-top:20px;border-top:1px solid #1E242E;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#7D8695;flex-wrap:wrap}
 
 
-/* ---------- ECOSYSTEM ---------- */
-.ecogrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);margin-top:clamp(20px,3.5vh,34px);align-items:stretch}
-.ecomap{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(14px,1.8vw,22px);display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,230px);grid-template-rows:auto 1fr auto;gap:12px}
-.ebar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:12.5px;border-radius:12px;padding:10px 14px}
-.ebar b{font-family:var(--hf);font-size:13.5px;margin-right:6px}
-.ebar span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--ink2);white-space:nowrap}
-.ebar.top{background:var(--ink);color:var(--bg)}.ebar.top span{background:transparent;border-color:rgba(255,255,255,.22);color:inherit}
-[data-theme=dark] .ebar.top span{border-color:rgba(0,0,0,.2)}
-.ebar.bot{background:var(--bg2)}
-.elevels{position:relative;display:grid;gap:10px;padding-left:22px}
-.flowline{position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line);border-radius:2px}
-.flowline i{position:absolute;left:-3px;width:8px;height:8px;border-radius:50%}
-.flowline .up{background:var(--red);animation:fup 2.6s linear infinite}
-.flowline .dn{background:var(--ink);animation:fdn 2.6s linear infinite 1.3s}
-@keyframes fup{0%{top:100%;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:0;opacity:0}}
-@keyframes fdn{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
-.lvl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.lnm b{display:block;font-family:var(--hf);font-size:17px}
-.lnm span{font-size:12px;color:var(--mute)}
-.ags{display:flex;flex-wrap:wrap;gap:8px}
-.ag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--ink);transition:all .25s;text-align:left;line-height:1.25}
-.ag i{width:8px;height:8px;border-radius:50%;flex:none}
-.ag.pf i{background:var(--red)}.ag.pg i{background:var(--ink)}.ag.pj i{background:var(--steel)}.ag.xc i{background:transparent;border:2px solid var(--red);width:9px;height:9px}
-.ag:hover{border-color:var(--ink)}
-.ag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ag.on i{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-.ag.lit{border-color:var(--red);box-shadow:0 0 0 3px var(--red-t)}
-.xcut{border:1.5px dashed var(--red);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--red-t)}
-.xcut .xh{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
-.xcut .ags{flex-direction:column}
-.xcut .ag{width:100%}
-.agd{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(18px,2vw,28px);display:flex;flex-direction:column}
-.agd .lv{font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
-.agd h3{font-size:clamp(22px,2vw,30px);margin:8px 0 10px;line-height:1.1}
-.agd p.what{font-size:16px;color:var(--ink2);line-height:1.55}
-.agd .ex{margin-top:14px;background:var(--bg2);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink2);font-style:italic}
-.agd .ww{margin-top:16px;font-size:12.5px;color:var(--mute);font-weight:600}
-.agd .wwc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.agd .wwc span{font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:3px 10px}
-.agd .ctl{display:flex;gap:8px;margin-top:auto;padding-top:18px}
-.fadebox{transition:opacity .3s,transform .3s}.fadebox.swap{opacity:0;transform:translateY(6px)}
-
-/* ---------- USE CASES ---------- */
-.ucgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(18px,2.4vw,32px);align-items:start}
-.uclist{display:grid;gap:8px}
-.uc{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;transition:all .25s;align-items:center}
-.uc i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--bg3);display:grid;place-items:center;font-family:var(--hf);font-weight:800;color:var(--mute);transition:all .25s}
-.uc b{display:block;font-family:var(--hf);font-size:16px;line-height:1.2}
-.uc span{font-size:12.5px;color:var(--mute)}
-.uc:hover{border-color:var(--ink)}
-.uc.on{border-color:var(--ink);box-shadow:var(--shadow)}
-.uc.on i{background:var(--red);color:#fff}
-.ucstage{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(18px,2.2vw,30px);min-height:520px}
-.ucv{font-family:var(--hf);font-weight:700;font-size:clamp(22px,2vw,30px);line-height:1.15;letter-spacing:-.01em}
-.ucv em{font-style:normal;color:var(--red)}
-.ucwho{font-size:13px;color:var(--mute);margin-top:6px}
-.trig{margin-top:18px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 16px;font-size:15px;display:flex;gap:12px;align-items:flex-start}
-.trig .by{font-size:11.5px;font-weight:700;color:var(--mute);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding-top:3px}
-.trig .tx{min-height:22px}
-.trig .caret{display:inline-block;width:2px;height:17px;background:var(--red);margin-left:2px;animation:blink 1s steps(1) infinite;vertical-align:middle}
-@keyframes blink{50%{opacity:0}}
-.steps{position:relative;margin-top:14px;display:grid;gap:8px;padding-left:22px}
-.steps::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.stp{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;opacity:0;transform:translateX(-8px);transition:opacity .45s,transform .45s}
-.stp.show{opacity:1;transform:none}
-.stp::before{content:"";position:absolute;left:-19px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--card);border:2px solid var(--red)}
-.stp .ag{pointer-events:none;white-space:nowrap}
-.stp .txt{font-size:14px;color:var(--ink2);line-height:1.45}
-.outc{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--ink);color:var(--bg);display:flex;gap:14px;align-items:center;flex-wrap:wrap;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
-.outc.show{opacity:1;transform:none}
-.outc .who{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
-.outc .t{font-size:15px;flex:1;min-width:200px}
-.outc .b{display:flex;gap:8px}
-.outc .b span{font-size:13px;font-weight:600;border-radius:8px;padding:7px 12px;background:var(--red);color:#fff}
-.outc .b span+span{background:transparent;border:1px solid rgba(255,255,255,.3);color:inherit}
-[data-theme=dark] .outc .b span+span{border-color:rgba(0,0,0,.25)}
-.ucctl{display:flex;gap:8px;margin-top:16px;align-items:center}
-
+/* ---------- CREW ---------- */
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(14px,2.5vh,24px)}
+.ccol{background:var(--bg2);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ccol .ch{display:flex;justify-content:space-between;align-items:baseline;padding:4px 6px 6px}
+.ccol .ch b{font-family:var(--hf);font-size:20px}
+.ccol .ch span{font-size:12.5px;color:var(--mute)}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;transition:opacity .25s,border-color .25s,box-shadow .25s,transform .25s;cursor:default}
+.acard .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--red-t)}
+.acard .ic svg{width:19px;height:19px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acard .tg{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.acard h4{font-family:var(--hf);font-size:16.5px;margin:2px 0 4px;line-height:1.2}
+.acard p{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.crew.hov .acard{opacity:.35}
+.crew.hov .acard.focus{opacity:1;border-color:var(--ink);box-shadow:var(--shadow);transform:translateY(-2px)}
+.crew.hov .acard.mate{opacity:1;border-color:var(--red)}
+.crewfoot{font-size:12.5px;color:var(--mute);margin-top:12px}
+/* ---------- CONCERT ---------- */
+.scen{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.scen button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--ink2);transition:all .25s;text-align:left}
+.scen button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.concert{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.meshbox{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:10px;display:flex;align-items:center}
+#mesh{width:100%;height:auto;display:block}
+#mesh .band{fill:var(--bg2)}
+#mesh .bl{font-size:14px;font-weight:700;letter-spacing:.1em;fill:var(--mute);text-transform:uppercase}
+#mesh .bl2{font-size:13px;fill:var(--mute)}
+#mesh .bar{fill:var(--ink)}#mesh .bart{fill:var(--bg);font-size:16px;font-weight:600}
+#mesh .barb{fill:var(--bg3)}#mesh .barbt{fill:var(--ink2);font-size:16px;font-weight:600}
+#mesh .web{fill:none;stroke:var(--line);stroke-width:1.3}
+#mesh .mn rect{fill:var(--card);stroke:var(--line);stroke-width:1.4;transition:all .35s}
+#mesh .mn text{font-size:17px;font-weight:600;fill:var(--ink);transition:fill .35s}
+#mesh .mn.done rect{stroke:var(--red);stroke-width:2}
+#mesh .mn.act rect{fill:var(--red);stroke:var(--red)}
+#mesh .mn.act text{fill:#fff}
+#mesh .hop{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;opacity:.9}
+#mesh .pk{fill:var(--red);filter:drop-shadow(0 0 6px rgba(237,28,36,.8))}
+#mesh .endl{font-size:15px;font-weight:700;fill:var(--red)}
+.feed{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;min-height:0}
+.feed .fh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:10px}
+.feed .fh b{font-family:var(--hf);font-size:16px;color:var(--ink)}
+#feedList{list-style:none;display:grid;gap:8px;align-content:start;flex:1;min-height:392px}
+#feedList li{border-left:2px solid var(--red);padding:4px 0 4px 12px;font-size:13.5px;line-height:1.45;color:var(--ink2);animation:fin .4s}
+#feedList li .rt{display:block;font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
+#feedList li .rt em{font-style:normal;color:var(--red)}
+#feedList li.dec{border-left-color:var(--ink);background:var(--bg2);border-radius:0 10px 10px 0;padding:8px 12px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ba div{border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4}
+.ba .bf{background:var(--bg2);color:var(--mute)}
+.ba .af{background:var(--red-t);color:var(--ink)}
+.ba b{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.ba .af b{color:var(--red)}
+.fctl{display:flex;gap:8px;margin-top:12px}
 /* ---------- GOVERNED (overrides) ---------- */
 .tc .q{font-family:var(--hf);font-size:21px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .tc .q::before{content:"?";width:30px;height:30px;border-radius:9px;background:var(--red-t);color:var(--red);display:grid;place-items:center;font-size:15px;flex:none}
@@ -565,7 +539,8 @@ table.t tr.hl td{background:var(--warn-t)}
 
 /* ---------- responsive ---------- */
 @media(max-width:1100px){
-  #home .wrap,.shiftgrid,.officegrid,.pane,.proof,.capgrid,.ecogrid,.ucgrid{grid-template-columns:minmax(0,1fr)}
+  #home .wrap,.shiftgrid,.officegrid,.pane,.proof,.capgrid,.concert{grid-template-columns:minmax(0,1fr)}
+  .crew{grid-template-columns:minmax(0,1fr)}
   .cases4{grid-template-columns:minmax(0,1fr)}.cases4 .feat{grid-row:auto}
   .statrow{grid-template-columns:repeat(2,minmax(0,1fr))}.statrow .lb{grid-column:1/-1}
   .cmp{grid-template-columns:minmax(0,1fr)}.varr{transform:rotate(90deg);height:44px}
@@ -577,8 +552,8 @@ table.t tr.hl td{background:var(--warn-t)}
 @media(max-width:700px){
   :root{--hdr:58px}
   .chips,.shift3{grid-template-columns:minmax(0,1fr)}
-  .ecomap{grid-template-columns:minmax(0,1fr)}.lvl{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.case .cn{grid-column:1;grid-row:auto;margin-top:8px}
-  .uclist{grid-template-columns:minmax(0,1fr)}.stp{grid-template-columns:minmax(0,1fr)}.stp .ag{justify-self:start}
+  .ba{grid-template-columns:minmax(0,1fr)}
+  .scen{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.scen button{flex:none}.case{grid-template-columns:minmax(0,1fr)}.case .cn{grid-column:1;grid-row:auto;margin-top:8px}
   .heat{grid-template-columns:90px repeat(12,minmax(0,1fr));font-size:10px}.heat .hc{height:30px}.heat .hl{font-size:11px}
   .road{grid-template-columns:110px minmax(0,1fr)}.rr{font-size:12px}.rr small{display:none}.rbar{font-size:0}
   .legend{gap:8px;font-size:11px}
@@ -632,7 +607,7 @@ table.t tr.hl td{background:var(--warn-t)}
       <div class="eyebrow rv"><b>KTern.AI Portfolio</b>&nbsp; · &nbsp;Governance with AI agents</div>
       <h1 class="rv">Every initiative.<em>One line of sight.</em></h1>
       <p class="lede rv">From strategic goals to the evidence on the ground, across SAP and non-SAP work. Monitored continuously by AI agents, so every portfolio call rests on facts, not status reports.</p>
-      <div class="cta rv"><button class="pbtn red" data-go="shift">See how it works <span aria-hidden="true">→</span></button><button class="pbtn" data-go="eco">Meet the agents</button></div>
+      <div class="cta rv"><button class="pbtn red" data-go="shift">See how it works <span aria-hidden="true">→</span></button><button class="pbtn" data-go="crew">Meet the agents</button></div>
     </div>
     <div class="netbox rv" aria-label="Evidence from projects rolling up through initiatives to goals">
       <canvas id="net"></canvas>
@@ -716,39 +691,28 @@ table.t tr.hl td{background:var(--warn-t)}
   </div>
 </section>
 
-<!-- ============ ECOSYSTEM ============ -->
-<section class="chap" id="eco" data-label="AI ecosystem">
+<!-- ============ CREW ============ -->
+<section class="chap" id="crew" data-label="Agent crew">
   <div class="wrap">
-    <div class="kick rv"><i>03</i>The AI ecosystem</div>
-    <h2 class="rv">Agents behind every project, program and portfolio.</h2>
-    <p class="lede rv">They read the work, keep plans and RAID current, and prepare the reporting, so people spend their time on delivery and decisions.</p>
-    <div class="ecogrid">
-      <div class="ecomap rv" id="ecoMap">
-        <div class="ebar top"><b>People</b><span>CIO &amp; leadership</span><span>PMO</span><span>Program managers</span><span>Project teams</span><span>Business owners</span></div>
-        <div class="elevels">
-          <div class="flowline" aria-hidden="true"><i class="up"></i><i class="dn"></i></div>
-          <div class="lvl" data-l="pf"><div class="lnm"><b>Portfolio</b><span>for CIO &amp; leadership</span></div><div class="ags"></div></div>
-          <div class="lvl" data-l="pg"><div class="lnm"><b>Program</b><span>for program managers</span></div><div class="ags"></div></div>
-          <div class="lvl" data-l="pj"><div class="lnm"><b>Project</b><span>for project teams</span></div><div class="ags"></div></div>
-        </div>
-        <div class="xcut"><div class="xh">Across every level</div><div class="ags"></div></div>
-        <div class="ebar bot"><b>Delivery records</b><span>SAP and non-SAP</span><span>plans &amp; tasks</span><span>sign-offs</span><span>tests &amp; defects</span><span>RAID</span><span>cost</span></div>
-      </div>
-      <div class="agd rv">
-        <div class="fadebox" id="agd"></div>
-        <div class="ctl"><button class="pbtn" id="agPrev">←</button><button class="pbtn" id="agNext">→</button><button class="pbtn" id="agPlay" style="margin-left:auto">❚❚ Pause</button></div>
-      </div>
+    <div class="head">
+      <div><div class="kick rv"><i>03</i>The agent crew</div><h2 class="rv">Twelve agents, organised the way delivery is organised.</h2>
+      <p class="lede rv">Each agent does one job well, mapped to PMI's project and program performance domains. Together they handle the work around the work, so teams stay on delivery.</p></div>
     </div>
+    <div class="crew rv" id="crewGrid"></div>
+    <div class="crewfoot rv">Domains from PMI's <i>PMBOK® Guide</i>, 7th edition, and <i>The Standard for Program Management</i>, 5th edition · Hover an agent to see who it works with</div>
   </div>
 </section>
 
-<!-- ============ CASES ============ -->
-<section class="chap alt" id="cases" data-label="Use cases">
+<!-- ============ CONCERT ============ -->
+<section class="chap alt" id="concert" data-label="In concert">
   <div class="wrap">
-    <div class="head"><div><div class="kick rv"><i>04</i>Agents working together</div><h2 class="rv">The value is in what the agents do together.</h2></div><div class="illus rv">Illustrative scenarios with sample data</div></div>
-    <div class="ucgrid">
-      <div class="uclist rv" id="uclist"></div>
-      <div class="ucstage rv" id="ucstage"></div>
+    <div class="head"><div><div class="kick rv"><i>04</i>Agents in concert</div><h2 class="rv">Watch the agents hand work to each other.</h2></div><div class="illus rv">Illustrative scenarios with sample data</div></div>
+    <div class="scen rv" id="scen"></div>
+    <div class="concert rv">
+      <div class="meshbox"><svg id="mesh" viewBox="0 0 1000 560" role="img" aria-label="Agents passing work to each other"></svg></div>
+      <div class="feed"><div class="fh"><b>Live handoffs</b><span id="feedStep"></span></div><ol id="feedList"></ol>
+        <div class="ba" id="ba"></div>
+        <div class="fctl"><button class="pbtn" id="scRe">↻ Replay</button><button class="pbtn" id="scNx">Next moment →</button></div></div>
     </div>
   </div>
 </section>
@@ -756,7 +720,7 @@ table.t tr.hl td{background:var(--warn-t)}
 <!-- ============ TRUST ============ -->
 <section class="chap" id="trust" data-label="Governed AI">
   <div class="wrap">
-    <div class="head"><div><div class="kick rv"><i>05</i>Governed by design</div><h2 class="rv">Agents do the legwork. People make the calls. Everything stays traceable.</h2></div></div>
+    <div class="head"><div><div class="kick rv"><i>05</i>Governed by design</div><h2 class="rv">Agents understand, accelerate and govern. People decide. Every step stays traceable.</h2></div></div>
     <div class="flow rv" id="flow"><div class="tok" id="tok"></div>
       <div class="fs"><div class="c">1</div><b>Understand</b><span>reads plans, records and conversations</span></div>
       <div class="fs"><div class="c">2</div><b>Accelerate</b><span>drafts updates, plans and reports</span></div>
@@ -777,7 +741,7 @@ table.t tr.hl td{background:var(--warn-t)}
 <!-- ============ PROOF ============ -->
 <section class="chap alt" id="proof" data-label="Proof">
   <div class="wrap">
-    <div class="head"><div><div class="kick rv"><i>06</i>Proof</div><h2 class="rv">Already governing complex, multi-wave and multi-vendor transformations.</h2></div><div class="illus rv">Customer names withheld</div></div>
+    <div class="head"><div><div class="kick rv"><i>06</i>Track record</div><h2 class="rv">Proven where programs are hardest: many waves, many entities, many vendors.</h2></div><div class="illus rv">Customer names withheld</div></div>
     <div class="cases4">
       <div class="feat rv">
         <div class="lb">Multi-wave SAP transformation</div>
@@ -1004,70 +968,94 @@ enter.model=()=>openView(curV);leave.model=()=>{stop();rg.clear();cg.clear()};
 window.__views={next:()=>openView(V[(V.indexOf(curV)+1)%4]),prev:()=>openView(V[(V.indexOf(curV)+3)%4]),replay:()=>openView(curV)};
 }
 
-/* ---------- ECOSYSTEM ---------- */
+/* ---------- CREW + CONCERT ---------- */
 {
-const AG=[
- ['pf','Portfolio Intelligence Agent','Answers any question about the portfolio and monitors health across every program, with the evidence behind each answer.','"Which programs put Q3 go-lives at risk, and why?"',['Program Intelligence','RAID','Reporting']],
- ['pf','Portfolio Planning Agent','Models scenarios and levels capacity across programs, keeping turnarounds, freezes and regulatory dates fixed.','"What happens if we bring predictive maintenance forward a quarter?"',['Program Planning','Value Realisation']],
- ['pf','Value Realisation Agent','Tracks benefits after go-live against the business case, and finds the cause when value lags.','"Procurement automation is at 64% of plan. Adoption is the gap."',['Portfolio Intelligence','Reporting']],
- ['pg','Program Intelligence Agent','Rolls up health across a program\'s projects and shows where the program is really heading.','"Wave 3 is on plan; wave 4 testing is falling behind."',['Project Intelligence','Dependency','RAID']],
- ['pg','Dependency Agent','Finds interdependencies across projects and programs: shared systems, people, release windows and vendors.','"Two projects change pricing logic in the same release window."',['Program Planning','Stakeholder']],
- ['pg','Program Planning Agent','Keeps the integrated plan, milestones and release windows consistent across projects.','"Sequencing pricing after cutover keeps both milestones."',['Project Planning','Dependency']],
- ['pj','Project Intelligence Agent','Talk to your project: health, risks, dependencies and what changed since yesterday.','"What is blocking the finance stream this week?"',['Task Update','RAID','Program Intelligence']],
- ['pj','Project Planning Agent','Drafts plans from your methodology and scope, then re-plans when reality moves.','"Draft the explore-phase plan for the EAM release."',['Program Planning','Task Update']],
- ['pj','Task Update Agent','Turns plain-language updates into task, status and RAID changes. No forms, no chasing.','"Mapping done. Blocked on master data until Thursday."',['RAID','Project Intelligence','Stakeholder']],
- ['xc','RAID Agent','Identifies and forecasts risks, assumptions, issues and dependencies from the work itself, and suggests the next action.','"Sign-off aging and test lag point to a 3-week cutover slip."',['Project Intelligence','Program Intelligence','Stakeholder']],
- ['xc','Reporting Agent','Builds SteerCo and leadership reports from live data in your template, as PowerPoint or PDF.','"Prepare the December SteerCo pack."',['Portfolio Intelligence','RAID','Value Realisation']],
- ['xc','PMO Audit Agent','Checks every project against your governance rules: gates, sign-offs, artefacts and overdue actions.','"3 projects are missing gate-2 sign-offs."',['Stakeholder','Reporting']],
- ['xc','Stakeholder Agent','Collaborates with people: follow-ups, nudges, meeting minutes and decision capture.','"Sent the Finance lead the context and the date needed."',['RAID','Task Update','Reporting']]];
-const LV={pf:'Portfolio level',pg:'Program level',pj:'Project level',xc:'Across every level'};
-const map=$('#ecoMap'),box=$('#agd');let a=0,playing=true,timer=0;
-AG.forEach((g,i)=>{const b=document.createElement('button');b.className='ag '+g[0];b.innerHTML='<i></i>'+g[1].replace(' Agent','');b.onclick=()=>{set(i);pause()};
-  (g[0]==='xc'?$('.xcut .ags',map):$('.lvl[data-l="'+g[0]+'"] .ags',map)).appendChild(b);g.el=b});
-function set(i){a=(i+AG.length)%AG.length;const g=AG[a];AG.forEach((x,k)=>x.el.classList.toggle('on',k===a));
-  AG.forEach(x=>x.el.classList.toggle('lit',g[4].some(w=>x[1].startsWith(w))));
-  box.classList.add('swap');setTimeout(()=>{box.innerHTML='<div class="lv">'+LV[g[0]]+'</div><h3>'+g[1]+'</h3><p class="what">'+g[2]+'</p><div class="ex">'+g[3]+'</div><div class="ww">Works with</div><div class="wwc">'+g[4].map(w=>'<span>'+w+'</span>').join('')+'</div>';box.classList.remove('swap')},anim?200:0)}
-function loop(){clearInterval(timer);if(playing&&anim)timer=setInterval(()=>set(a+1),4000)}
-function pause(){playing=false;clearInterval(timer);$('#agPlay').textContent='▶ Play'}
-function play(){playing=true;$('#agPlay').textContent='❚❚ Pause';loop()}
-$('#agPrev').onclick=()=>{set(a-1);pause()};$('#agNext').onclick=()=>{set(a+1);pause()};$('#agPlay').onclick=()=>playing?pause():play();
-set(0);enter.eco=()=>{if(playing)loop()};leave.eco=()=>clearInterval(timer);
-window.__eco={toggle:()=>playing?pause():play(),next:()=>{set(a+1);pause()},prev:()=>{set(a-1);pause()}};
-}
-
-/* ---------- USE CASES ---------- */
-{
-const CL={'Portfolio Intelligence':'pf','Portfolio Planning':'pf','Value Realisation':'pf','Program Intelligence':'pg','Dependency':'pg','Program Planning':'pg','Project Intelligence':'pj','Project Planning':'pj','Task Update':'pj','RAID':'xc','Reporting':'xc','PMO Audit':'xc','Stakeholder':'xc'};
-const UC=[
- {t:'Updates in plain language',who:'Project teams',v:'The plan updates itself from <em>one sentence</em>. Nobody chases status.',by:'Team member',tx:'Pricing mapping is done. Blocked on customer master data from Finance until Thursday.',
-  st:[['Task Update','Closes the mapping task and marks the next one blocked.'],['RAID','Raises an issue: customer master data, owner Finance lead, due Thursday.'],['Project Intelligence','Recomputes health: the blocker is on the critical path, with 2 days of float left.'],['Stakeholder','Sends the Finance lead the context and the date needed.']],
-  oc:['Project manager','Confirms the issue and the new date.'],ob:['Confirm','Edit']},
- {t:'Risks forecast, not discovered',who:'Program managers',v:'<em>Weeks of warning</em> instead of a red status at the SteerCo.',by:'Nightly scan',tx:'Reading sign-offs, test runs, defects and meeting notes across the program.',
-  st:[['RAID','Spots a pattern: sign-offs aging, test execution at 22% against a 70% plan.'],['Project Intelligence','Forecasts the finance release cutover slipping about 3 weeks.'],['Program Intelligence','Checks the knock-on: the pricing release in the same window is exposed.'],['Project Planning','Proposes two recovery options, with what each costs.']],
-  oc:['Program manager','Picks a recovery option; owners are notified.'],ob:['Choose option','Discuss']},
- {t:'Interdependencies resolved early',who:'Program managers',v:'Collisions resolved <em>in planning</em>, not in production.',by:'Dependency check',tx:'Comparing changes, rosters and release windows across all programs.',
-  st:[['Dependency','Finds two projects changing pricing condition logic, both going live Mar 9–20.'],['Program Planning','Proposes sequencing pricing after cutover; both milestones still hold.'],['Stakeholder','Sets up a joint review with both owners and drafts the agenda.']],
-  oc:['Both project owners','Agree the sequence in a 20-minute review.'],ob:['Accept','Reschedule']},
- {t:'SteerCo reporting in minutes',who:'CIO & PMO',v:'SteerCo packs in <em>minutes, not days</em>, with decisions tracked to closure.',by:'PMO lead',tx:'Prepare the December SteerCo pack for the executive committee.',
-  st:[['Portfolio Intelligence','Compiles health across programs from live records.'],['RAID','Ranks the top risks and drafts the decisions needed, with options.'],['Value Realisation','Adds benefits realised against plan.'],['Reporting','Builds the pack in your template as PowerPoint and PDF.'],['Stakeholder','After the meeting, captures decisions and assigns the actions.']],
-  oc:['PMO lead','Reviews the pack and sends it to SteerCo members.'],ob:['Download PPTX','Send']},
- {t:'Governance that checks itself',who:'PMO',v:'<em>Audit-ready</em> at any moment, without a PMO fire drill.',by:'Weekly audit',tx:'Checking every project against stage-gate rules and governance standards.',
-  st:[['PMO Audit','Finds 3 projects missing gate-2 sign-offs and 5 overdue RAID actions.'],['Stakeholder','Nudges each owner with exactly what is missing and by when.'],['Reporting','Updates the compliance view for the PMO and the audit trail.']],
-  oc:['PMO lead','Sees compliance recover before the gate review.'],ob:['Open report','Escalate']},
- {t:'Ask the portfolio',who:'CIO & leadership',v:'Answers <em>in seconds</em>, each one linked to its evidence.',by:'CIO',tx:'Which programs put our Q3 go-lives at risk, and what are we doing about it?',
-  st:[['Portfolio Intelligence','Finds 2 programs at risk out of the Q3 go-lives.'],['Program Intelligence','Explains each: test lag in one, a vendor dependency in the other.'],['RAID','Lists the mitigations already in flight, with owners and dates.']],
-  oc:['CIO','Asks for a joint recovery review this week.'],ob:['Request review','Drill down']}];
-const list=$('#uclist'),stage=$('#ucstage');let cur=0,g=group(),auto=0;
-UC.forEach((u,i)=>{const b=document.createElement('button');b.className='uc';b.innerHTML='<i>'+(i+1)+'</i><div><b>'+u.t+'</b><span>'+u.who+'</span></div>';b.onclick=()=>{clearTimeout(auto);open(i)};list.appendChild(b)});
-function open(i,noplay){cur=(i+UC.length)%UC.length;const u=UC[cur];g.clear();$$('.uc',list).forEach((b,k)=>b.classList.toggle('on',k===cur));
-  stage.innerHTML='<div class="ucv">'+u.v+'</div><div class="ucwho">Helps: '+u.who+'</div><div class="trig"><span class="by">'+u.by+'</span><span class="tx"><span class="tt"></span><span class="caret"></span></span></div><div class="steps">'+u.st.map(s=>'<div class="stp"><span class="ag '+CL[s[0]]+'"><i></i>'+s[0]+'</span><span class="txt">'+s[1]+'</span></div>').join('')+'</div><div class="outc"><span class="who">'+u.oc[0]+' decides</span><span class="t">'+u.oc[1]+'</span><span class="b"><span>'+u.ob[0]+'</span><span>'+u.ob[1]+'</span></span></div><div class="ucctl"><button class="pbtn" id="ucRe">↻ Replay</button><button class="pbtn" id="ucNx">Next use case →</button></div>';
-  $('#ucRe').onclick=()=>open(cur);$('#ucNx').onclick=()=>open(cur+1);
-  const tt=$('.tt',stage),stp=$$('.stp',stage),oc=$('.outc',stage);
-  if(noplay||!anim){tt.textContent=u.tx;stp.forEach(x=>x.classList.add('show'));oc.classList.add('show');return}
-  const ty=Math.min(18,1400/u.tx.length);for(let k=0;k<=u.tx.length;k++)g.at(k*ty,()=>tt.textContent=u.tx.slice(0,k));
-  const t0=u.tx.length*ty+350;stp.forEach((x,k)=>g.at(t0+k*700,()=>x.classList.add('show')));g.at(t0+stp.length*700+200,()=>oc.classList.add('show'))}
-open(0,true);let seen=false;enter.cases=()=>{if(!seen){seen=true;open(cur)}};
-window.__cases={next:()=>open(cur+1),prev:()=>open(cur-1),replay:()=>open(cur)};
+const IC={
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4"/>',sign:'<path d="M4 12l5 5L20 6"/>',
+ radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+ scale:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',delta:'<path d="M12 3l9 17H3z"/><path d="M12 10v4M12 17h.01"/>',
+ ask:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',gate:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
+ ledger:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/>',deck:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/>'};
+const A={
+ ss:['ex','Status Scribe','Project work','chat','Turns a sentence, voice note or chat message into task, status and RAID updates.'],
+ mk:['ex','Minutes Keeper','Stakeholders','mic','Turns meetings into decisions, actions and RAID entries, with owners and dates.'],
+ pb:['ex','Plan Builder','Planning','cal','Drafts and repairs schedules from your methodology; flags missing links, owners and unrealistic dates.'],
+ so:['ex','Sign-off Orchestrator','Delivery','sign','Routes approvals to the right people and chases them until the gate is clean.'],
+ rf:['mg','Risk Foresight','Uncertainty','radar','Forecasts risks before they surface, from sign-off aging, test burn, defect trends and meeting signals.'],
+ il:['mg','Interlock','Collaboration','link','Maps interdependencies across projects and programs: shared systems, people, releases and vendors.'],
+ cb:['mg','Capacity Balancer','Planning','scale','Levels people and partners across programs, keeping turnarounds and freezes fixed.'],
+ ci:['mg','Change Impact','Governance framework','delta','Costs every change request before the board meets: scope, schedule, capacity and benefits.'],
+ pi:['gv','Portfolio Intelligence','Strategic alignment','ask','Ask anything about the portfolio and get a sourced answer, from goal down to evidence.'],
+ gk:['gv','Gatekeeper','Governance framework','gate','Audits every project against your stage-gate and governance rules, continuously.'],
+ bl:['gv','Benefits Ledger','Benefits management','ledger','Tracks every promised benefit from business case to realisation, and flags the gaps.'],
+ sc:['gv','SteerCo Composer','Measurement','deck','Composes SteerCo and leadership packs from live data, then records the decisions.']};
+const CREWS=[['ex','Execute','for project teams'],['mg','Manage','for program managers & PMO'],['gv','Govern','for CIO & leadership']];
+const SC=[
+ {t:'A blocker becomes a decision',who:'Project manager',
+  h:[['work','ss','Team member: “Pricing mapping is done. Blocked on customer master data until Thursday.”'],['ss','rf','Blocker logged on a critical-path task. Two days of float left.'],['rf','il','Raised as an issue. Which other projects depend on this data?'],['il','pb','The pricing engine shares the dependency. Re-sequence both plans.'],['pb','people','Two options costed: add a data steward, or slip the build by two days.']],
+  bf:'Discovered at the weekly status meeting.',af:'A costed decision the same afternoon.'},
+ {t:'A slip forecast three weeks out',who:'Program manager',
+  h:[['work','rf','Sign-offs aging, tests at 22% of a 70% plan, defects outpacing fixes.'],['rf','cb','Cutover likely to slip about three weeks. Is there test capacity to recover?'],['cb','il','QA can lend three testers in March. Any knock-on?'],['il','sc','The pricing release in the same window is exposed. Escalate with options.'],['sc','people','Decision item drafted: add testers, or move cutover by three weeks.']],
+  bf:'A red status at the SteerCo, too late to recover.',af:'Three weeks of runway, with costed options.'},
+ {t:'A change request, costed before the board',who:'Change board',
+  h:[['work','ci','CR-214: add a pricing condition for wholesale contracts.'],['ci','il','Touches pricing logic. Who else is changing it?'],['il','cb','The S/4 release and the pricing engine are both affected. What effort?'],['cb','bl','Eighteen days across two teams; fits after cutover.'],['bl','people','Benefit outweighs cost. Recommend: approve, scheduled after cutover.']],
+  bf:'Impact guessed in the meeting.',af:'Scope, schedule, capacity and benefit on one page.'},
+ {t:'The SteerCo pack, assembled overnight',who:'CIO & SteerCo',
+  h:[['work','pi','Health compiled across programs from live records.'],['pi','rf','Which risks and forecasts matter this period?'],['rf','bl','Three risks need decisions. Add the benefits at stake.'],['bl','sc','Benefits at 84% of plan; one program lagging on adoption.'],['sc','people','Pack ready in your template, decisions first. Actions tracked after the meeting.']],
+  bf:'Days of chasing updates and building slides.',af:'Ready by morning, every number linked to its source.'},
+ {t:'A gate review with no surprises',who:'Program sponsor',
+  h:[['work','gk','Gate 2 for the finance release is in ten days.'],['gk','so','Four criteria open: two sign-offs missing, test evidence incomplete.'],['so','mk','Approvers chased. Any workshop decisions to attach?'],['mk','gk','Design decision D-17 recorded with owner and date. Attached.'],['gk','people','Readiness 92%. One open item, with a dated owner. Ready for go/no-go.']],
+  bf:'Gaps discovered in the gate meeting itself.',af:'A readiness score and nothing hidden.'}];
+/* collaborators from scenarios */
+const MATES={};Object.keys(A).forEach(k=>MATES[k]=new Set());SC.forEach(x=>x.h.forEach(([f,t])=>{if(A[f]&&A[t]){MATES[f].add(t);MATES[t].add(f)}}));
+/* crew grid */
+const grid=$('#crewGrid');
+grid.innerHTML=CREWS.map(c=>'<div class="ccol"><div class="ch"><b>'+c[1]+'</b><span>'+c[2]+'</span></div>'+Object.entries(A).filter(([k,v])=>v[0]===c[0]).map(([k,v])=>'<div class="acard" data-k="'+k+'"><div class="ic"><svg viewBox="0 0 24 24">'+IC[v[3]]+'</svg></div><div><div class="tg">PMI · '+v[2]+'</div><h4>'+v[1]+'</h4><p>'+v[4]+'</p></div></div>').join('')+'</div>').join('');
+$$('.acard',grid).forEach(c=>{c.onmouseenter=()=>{const k=c.dataset.k;grid.classList.add('hov');$$('.acard',grid).forEach(o=>{o.classList.toggle('focus',o===c);o.classList.toggle('mate',MATES[k].has(o.dataset.k))})};
+  c.onmouseleave=()=>{grid.classList.remove('hov');$$('.acard',grid).forEach(o=>o.classList.remove('focus','mate'))}});
+/* mesh */
+const svg=$('#mesh'),BY={gv:150,mg:290,ex:430},XS=[235,435,635,835],W=188,H=50;const POS={};
+['gv','mg','ex'].forEach(c=>Object.entries(A).filter(([k,v])=>v[0]===c).forEach(([k,v],i)=>POS[k]=[XS[i],BY[c]]));
+function pt(k,other){if(k==='work')return [POS[other][0],506];if(k==='people')return [POS[other][0],54];return POS[k]}
+function pathD(f,t){const [x1,y1]=pt(f,t),[x2,y2]=pt(t,f);
+  if(f==='work')return 'M'+x1+' '+y1+' L'+x2+' '+(y2+H/2);
+  if(t==='people')return 'M'+x1+' '+(y1-H/2)+' L'+x2+' '+y2;
+  if(y1===y2){const mx=(x1+x2)/2;return 'M'+x1+' '+(y1-H/2)+' Q'+mx+' '+(y1-H/2-60)+' '+x2+' '+(y2-H/2)}
+  const up=y2<y1,sy=up?y1-H/2:y1+H/2,ey=up?y2+H/2:y2-H/2,my=(sy+ey)/2;return 'M'+x1+' '+sy+' C'+x1+' '+my+' '+x2+' '+my+' '+x2+' '+ey}
+let base='';
+[['gv','Govern','CIO & leadership'],['mg','Manage','Programs & PMO'],['ex','Execute','Project teams']].forEach(([c,l,l2])=>{base+='<rect class="band" x="0" y="'+(BY[c]-50)+'" width="1000" height="100" rx="14"/><text class="bl" x="14" y="'+(BY[c]-4)+'">'+l+'</text><text class="bl2" x="14" y="'+(BY[c]+16)+'">'+l2+'</text>'});
+base+='<rect class="bar" x="20" y="8" width="960" height="46" rx="12"/><text class="bart" x="500" y="37" text-anchor="middle">People decide · CIO · SteerCo · sponsors · program and project managers</text>';
+base+='<rect class="barb" x="20" y="506" width="960" height="46" rx="12"/><text class="barbt" x="500" y="535" text-anchor="middle">The work · tasks, chats, meetings, sign-offs, tests, defects · SAP and non-SAP</text>';
+const seen=new Set();SC.forEach(x=>x.h.forEach(([f,t])=>{if(A[f]&&A[t]){const key=[f,t].sort().join();if(!seen.has(key)){seen.add(key);base+='<path class="web" d="'+pathD(f,t)+'"/>'}}}));
+base+='<g id="hops"></g>';
+Object.entries(POS).forEach(([k,[x,y]])=>base+='<g class="mn" id="n-'+k+'"><rect x="'+(x-W/2)+'" y="'+(y-H/2)+'" width="'+W+'" height="'+H+'" rx="12"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle">'+A[k][1]+'</text></g>');
+base+='<circle class="pk" id="pk" r="7" cx="-20" cy="-20"/><text class="endl" id="endl" x="-100" y="-100"></text>';
+svg.innerHTML=base;
+const hops=$('#hops',svg),pk=$('#pk',svg),endl=$('#endl',svg),list=$('#feedList'),ba=$('#ba'),stepEl=$('#feedStep'),scen=$('#scen');
+const NM=k=>k==='work'?'The work':k==='people'?'Decision':A[k][1];
+let cur=0,run=0,timers=[],raf=0,autoT=0;
+SC.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.t;b.onclick=()=>{clearTimeout(autoT);play(i)};scen.appendChild(b)});
+function clearAll(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);hops.innerHTML='';list.innerHTML='';$$('.mn',svg).forEach(n=>n.classList.remove('act','done'));pk.setAttribute('cx',-20);pk.setAttribute('cy',-20);endl.textContent=''}
+function move(path,dur,done){const L=path.getTotalLength(),t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/dur),q=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,P=path.getPointAtLength(L*q);pk.setAttribute('cx',P.x);pk.setAttribute('cy',P.y);if(p<1)raf=requestAnimationFrame(f);else done()};raf=requestAnimationFrame(f)}
+function addFeed(f,t,msg,dec,who){const li=document.createElement('li');if(dec)li.className='dec';li.innerHTML='<span class="rt">'+(dec?'<em>'+who+' decides</em>':NM(f)+' <em>→</em> '+NM(t))+'</span>'+msg;list.appendChild(li)}
+function play(i){cur=(i+SC.length)%SC.length;const x=SC[cur];run++;const my=run;clearAll();$$('button',scen).forEach((b,k)=>b.classList.toggle('on',k===cur));
+  ba.innerHTML='<div class="bf"><b>Before</b>'+x.bf+'</div><div class="af"><b>With the crew</b>'+x.af+'</div>';
+  const step=k=>{if(my!==run)return;if(k>=x.h.length){stepEl.textContent='complete';if(anim)autoT=setTimeout(()=>{if(my===run&&inView)play(cur+1)},5200);return}
+    const [f,t,msg]=x.h[k];stepEl.textContent='handoff '+(k+1)+' of '+x.h.length;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',pathD(f,t));p.setAttribute('class','hop');hops.appendChild(p);
+    const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset '+(anim?.75:0)+'s ease';requestAnimationFrame(()=>p.style.strokeDashoffset=0);
+    if(A[f]){$('#n-'+f,svg).classList.remove('act');$('#n-'+f,svg).classList.add('done')}
+    const fin=()=>{if(my!==run)return;if(A[t])$('#n-'+t,svg).classList.add('act');
+      if(t==='people'){const [ex]=pt('people',f);endl.setAttribute('x',ex+10);endl.setAttribute('y',76);endl.textContent='→ '+x.who;addFeed(f,t,msg,true,x.who)}else addFeed(f,t,msg);
+      timers.push(setTimeout(()=>step(k+1),anim?1250:0))};
+    if(anim)move(p,750,fin);else fin()};
+  step(0)}
+function show(i){cur=i;const x=SC[cur];run++;clearAll();$$('button',scen).forEach((b,k)=>b.classList.toggle('on',k===cur));ba.innerHTML='<div class="bf"><b>Before</b>'+x.bf+'</div><div class="af"><b>With the crew</b>'+x.af+'</div>';stepEl.textContent='press play'}
+$('#scRe').onclick=()=>{clearTimeout(autoT);play(cur)};$('#scNx').onclick=()=>{clearTimeout(autoT);play(cur+1)};
+let inView=false;show(0);
+enter.concert=()=>{inView=true;play(cur)};leave.concert=()=>{inView=false;clearTimeout(autoT);run++;timers.forEach(clearTimeout);cancelAnimationFrame(raf)};
+window.__concert={next:()=>{clearTimeout(autoT);play(cur+1)},prev:()=>{clearTimeout(autoT);play(cur-1)},replay:()=>{clearTimeout(autoT);play(cur)}};
 }
 
 /* ---------- TRUST ---------- */
@@ -1126,9 +1114,9 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;cons
   else if(k==='t'||k==='T'){toggleTheme()}else if(k==='f'||k==='F'){fs()}
   else if(k==='m'||k==='M'){anim=!anim;root.classList.toggle('noanim',!anim)}
   else if(k==='?'){keys.classList.toggle('open')}else if(k==='Escape'){keys.classList.remove('open');menu.classList.remove('open')}
-  else if(k==='n'||k==='N'){const back=e.shiftKey;if(id==='model')back?__views.prev():__views.next();else if(id==='cases')back?__cases.prev():__cases.next();else if(id==='eco')back?__eco.prev():__eco.next();else if(id==='plan')back?__plan.prev():__plan.next()}
-  else if(k==='p'||k==='P'){if(id==='eco')__eco.toggle();else if(id==='plan')__plan.toggle()}
-  else if(k==='r'||k==='R'){if(id==='model')__views.replay();else if(id==='cases')__cases.replay();else if(id==='plan')__plan.replay();else if(enter[id])enter[id]()}
+  else if(k==='n'||k==='N'){const back=e.shiftKey;if(id==='model')back?__views.prev():__views.next();else if(id==='concert')back?__concert.prev():__concert.next();else if(id==='plan')back?__plan.prev():__plan.next()}
+  else if(k==='p'||k==='P'){if(false){}else if(id==='plan')__plan.toggle()}
+  else if(k==='r'||k==='R'){if(id==='model')__views.replay();else if(id==='concert')__concert.replay();else if(id==='plan')__plan.replay();else if(enter[id])enter[id]()}
 });
 
 onScroll();
