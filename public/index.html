@@ -501,7 +501,7 @@ table.t tr.hl td{background:var(--warn-t)}
 .rpane{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;box-shadow:var(--shadow);min-height:420px}
 .rpane.swap{animation:fin .45s}
 .rlz h3{font-size:clamp(32px,3.4vw,52px);line-height:1.04;letter-spacing:-.03em;font-weight:700}
-.rlz h3 em{font-style:normal;color:var(--mute)}
+.rlz h3 span,.rlz h3 em{display:block;text-wrap:balance}.rlz h3 em{font-style:normal;color:var(--mute)}
 .rlz .d{font-size:clamp(16px,1.25vw,18px);color:var(--ink2);margin-top:14px;max-width:520px}
 .repl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 .repl b{font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:700}
@@ -831,7 +831,7 @@ table.t tr.hl td{background:var(--warn-t)}
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement;
-let anim=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let anim=true;
 const SPARK='<span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>';
 function group(){let t=[];return{at(ms,fn){t.push(setTimeout(fn,anim?ms:0))},clear(){t.forEach(clearTimeout);t=[]}}}
 function countTo(el,to,dur){const fmt=el.dataset.fmt,dec=+(el.dataset.dec||0);const f=v=>fmt==='k'?Math.round(v).toLocaleString('en-US'):(dec?v.toFixed(dec):Math.round(v));if(!anim){el.textContent=f(to);return}const s=performance.now();const step=n=>{const p=Math.min(1,(n-s)/dur),e=1-Math.pow(1-p,3);el.textContent=f(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
@@ -865,30 +865,25 @@ chaps.forEach(c=>io.observe(c));
 
 /* ---------- HOME network ---------- */
 {
-const c=$('#net'),x=c.getContext('2d');let W=0,H=0,N=[],P=[],run=false,raf=0,last=0;const T0=performance.now();
+const c=$('#net'),x=c.getContext('2d');let W=0,H=0,N=[],E=[],run=false,raf=0,last=0;const T0=performance.now();
 const COLS=[3,5,8,13],XS=[.08,.36,.64,.92],R=[10,7,5,3.5];
 function build(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);N=[];
   COLS.forEach((n,ci)=>{for(let i=0;i<n;i++)N.push({c:ci,i,n,bx:W*XS[ci],by:H*(.16+(i+.5)*(.8/n)),r:R[ci],glow:0,ph:Math.random()*6.283})});
-  N.forEach(m=>{m.x=m.bx;m.y=m.by;if(m.c===0)return;const prev=N.filter(p=>p.c===m.c-1);m.p=prev[Math.min(prev.length-1,Math.floor((m.i+.5)/m.n*prev.length))]})}
-function spawn(){const ev=N.filter(n=>n.c===3);const s0=ev[Math.floor(Math.random()*ev.length)];const path=[s0];let k=s0;while(k.p){path.push(k.p);k=k.p}
-  P.push({path,seg:0,t:0,sp:.32+Math.random()*.2,col:Math.random()<.16?'245,165,36':'237,28,36',trail:[]})}
+  N.forEach(m=>{m.x=m.bx;m.y=m.by;if(m.c===0)return;const prev=N.filter(p=>p.c===m.c-1);m.p=prev[Math.min(prev.length-1,Math.floor((m.i+.5)/m.n*prev.length))]});
+  E=N.filter(m=>m.p).map(m=>({a:m,b:m.p,t:Math.random(),dur:1.9+Math.random()*1.5}))}
 const bz=(t,a,b,c2,d)=>Math.pow(1-t,3)*a+3*Math.pow(1-t,2)*t*b+3*(1-t)*t*t*c2+t*t*t*d;
 function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=(now-T0)/1000,dk=root.dataset.theme==='dark';x.clearRect(0,0,W,H);
-  /* slow ribbons */
-  for(let k=0;k<3;k++){x.beginPath();const amp=H*(.045+k*.018),yb=H*(.32+k*.2);for(let px=-20;px<=W+20;px+=14){const py=yb+Math.sin(px/W*Math.PI*(1.6+k*.5)+t*(.22+k*.06)+k*1.7)*amp+Math.sin(px/W*Math.PI*4+t*.13)*amp*.25;px<=-20?x.moveTo(px,py):x.lineTo(px,py)}
-    x.strokeStyle='rgba(237,28,36,'+(dk?.07:.055)+')';x.lineWidth=22-k*6;x.lineCap='round';x.stroke()}
-  /* gentle drift */
-  N.forEach(m=>{m.x=m.bx+Math.cos(t*.3+m.ph)*2.2;m.y=m.by+Math.sin(t*.45+m.ph)*4.2});
-  x.lineWidth=1.2;N.forEach(m=>{if(!m.p)return;x.strokeStyle=dk?'rgba(140,149,163,.22)':'rgba(91,107,124,.24)';x.beginPath();x.moveTo(m.x,m.y);const mx=(m.x+m.p.x)/2;x.bezierCurveTo(mx,m.y,mx,m.p.y,m.p.x,m.p.y);x.stroke()});
-  if(Math.random()<dt*4.5)spawn();
-  P=P.filter(p=>{p.t+=dt*p.sp;if(p.t>=1){p.t=0;p.seg++;p.path[p.seg]&&(p.path[p.seg].glow=1);if(p.seg>=p.path.length-1)return false}
-    const a=p.path[p.seg],b=p.path[p.seg+1],mx=(a.x+b.x)/2,px=bz(p.t,a.x,mx,mx,b.x),py=bz(p.t,a.y,a.y,b.y,b.y);
-    p.trail.push([px,py]);if(p.trail.length>14)p.trail.shift();
-    for(let i=1;i<p.trail.length;i++){x.strokeStyle='rgba('+p.col+','+(i/p.trail.length*.55)+')';x.lineWidth=2.4*i/p.trail.length;x.beginPath();x.moveTo(p.trail[i-1][0],p.trail[i-1][1]);x.lineTo(p.trail[i][0],p.trail[i][1]);x.stroke()}
-    x.fillStyle='rgb('+p.col+')';x.shadowColor='rgb('+p.col+')';x.shadowBlur=dk?12:7;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0;return true});
-  N.forEach(m=>{m.glow=Math.max(0,m.glow-dt*1.1);
+  N.forEach(m=>{m.x=m.bx+Math.cos(t*.3+m.ph)*1.5;m.y=m.by+Math.sin(t*.4+m.ph)*2.5});
+  x.lineWidth=1.2;x.strokeStyle=dk?'rgba(140,149,163,.26)':'rgba(91,107,124,.28)';
+  E.forEach(e=>{const a=e.a,b=e.b,mx=(a.x+b.x)/2;x.beginPath();x.moveTo(a.x,a.y);x.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y);x.stroke()});
+  x.fillStyle='#ED1C24';
+  E.forEach(e=>{e.t+=dt/e.dur;if(e.t>=1){e.t-=1;e.b.glow=Math.min(1,e.b.glow+.7)}
+    const a=e.a,b=e.b,mx=(a.x+b.x)/2,px=bz(e.t,a.x,mx,mx,b.x),py=bz(e.t,a.y,a.y,b.y,b.y),al=Math.min(1,e.t*6,(1-e.t)*6);
+    x.globalAlpha=al;x.beginPath();x.arc(px,py,3,0,7);x.fill()});
+  x.globalAlpha=1;
+  N.forEach(m=>{m.glow=Math.max(0,m.glow-dt*1.4);
     if(m.c===0){x.beginPath();x.arc(m.x,m.y,m.r+6+Math.sin(t*1.1+m.ph)*2.5,0,7);x.fillStyle='rgba(237,28,36,.12)';x.fill()}
-    x.beginPath();x.arc(m.x,m.y,m.r+m.glow*4,0,7);x.fillStyle=m.c===0?'#ED1C24':(m.glow>.05?'rgba(237,28,36,'+(.3+m.glow*.6)+')':(dk?'#1B212B':'#FFFFFF'));x.fill();x.lineWidth=1.5;x.strokeStyle=m.c===0?'#ED1C24':(dk?'#3A4352':'#B4BECB');x.stroke()});
+    x.beginPath();x.arc(m.x,m.y,m.r+m.glow*3,0,7);x.fillStyle=m.c===0?'#ED1C24':(m.glow>.05?'rgba(237,28,36,'+(.25+m.glow*.6)+')':(dk?'#1B212B':'#FFFFFF'));x.fill();x.lineWidth=1.5;x.strokeStyle=m.c===0?'#ED1C24':(dk?'#3A4352':'#B4BECB');x.stroke()});
   if(run)raf=requestAnimationFrame(frame)}
 const ro=new ResizeObserver(()=>{build();if(!run)frame(performance.now())});ro.observe(c);
 enter.home=()=>{if(!anim){build();frame(performance.now());return}if(!run){run=true;last=performance.now();raf=requestAnimationFrame(frame)}};
@@ -1058,19 +1053,19 @@ const I={
  xls:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  deck:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',note:'<path d="M5 3h14v12l-6 6H5z"/><path d="M13 21v-6h6"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>'};
 const T=[
- {tab:'Projects',h:'Deliver every project',h2:'on plan, every week',d:'Keep plans, status and RAID current without chasing anyone for an update.',rp:[['xls','spreadsheet trackers'],['mail','status chasers'],['note','meeting notes']],
+ {tab:'Projects',h:'The real status of every project.',h2:'Every day, not every Friday.',d:'Plans, status and RAID kept current from task updates, meetings and sign-offs.',rp:[['xls','spreadsheet trackers'],['mail','status chasers'],['note','meeting notes']],
   ck:['Plans built from your delivery methodology','Status updated from plain-language notes','Every meeting turned into owned actions'],
   ag:[['plan','Project Planning','builds and maintains the plan from your methodology'],['ask','Project Intelligence','answers questions on project health, risks and dependencies'],['act','Meeting','turns meetings into decisions, actions and RAID entries'],['upd','Progress Scribe','turns plain-language notes into task and status updates']]},
- {tab:'Programs',h:'Run many projects',h2:'as one program',d:'See risks, scope and capacity across projects before they turn into delays.',rp:[['xls','RAID spreadsheets'],['call','coordination calls'],['deck','risk slides']],
+ {tab:'Programs',h:'Catch the slip',h2:'while there\'s still time to act.',d:'Risks, scope changes and capacity gaps surfaced across projects before milestones move.',rp:[['xls','RAID spreadsheets'],['call','coordination calls'],['deck','risk slides']],
   ck:['Risks and issues raised before milestones slip','Scope changes caught as they happen','Capacity balanced around fixed dates'],
   ag:[['risk','RAID','identifies risks, issues and dependencies before milestones slip'],['dep','Scope Monitoring','tracks scope changes and creep across projects'],['cap','Capacity Estimator','estimates and balances team and partner capacity'],['chg','Change Impact','assesses each change request against scope, schedule and other projects']]},
- {tab:'Portfolio & PMO',h:'Govern the portfolio',h2:'without the overhead',d:'Gates, sign-offs, standards and reporting that keep themselves current, with a full audit trail.',rp:[['deck','SteerCo slide decks'],['mail','approval chasers'],['xls','compliance checklists']],
+ {tab:'Portfolio & PMO',h:'Decide every gate on evidence,',h2:'not on slides.',d:'Gate readiness, sign-offs, standards and reports kept current, with a full audit trail.',rp:[['deck','SteerCo slide decks'],['mail','approval chasers'],['xls','compliance checklists']],
   ck:['Gate readiness scored before every review','Every sign-off routed and followed up','Status and SteerCo reports drafted from live records'],
   ag:[['gate','Q-Gate','scores gate readiness before every review'],['sign','Sign-off','routes approvals and follows up until every sign-off is in'],['aud','PMO Audit','checks projects against your governance standards'],['rep','Reporting','drafts status, SteerCo and leadership reports, and follows up decisions']]},
- {tab:'Leadership',h:'Close the gap between',h2:'strategy and delivery',d:'Ask the portfolio anything, test trade-offs, and see which programs move which objectives.',rp:[['deck','monthly packs'],['call','status calls'],['mail','update requests']],
+ {tab:'Leadership',h:'Ask the portfolio anything.',h2:'Answers in seconds, with sources.',d:'Test trade-offs before you commit, and see which programs move which objectives.',rp:[['deck','monthly packs'],['call','status calls'],['mail','update requests']],
   ck:['Answers in plain language, with sources','Trade-offs simulated before you commit','Every program traced to an objective'],
   ag:[['ask','Portfolio Intelligence','answers any question across the portfolio, with sources'],['scn','Scenario Simulator','simulates what-if trade-offs across programs'],['goal','Line of Sight','traces every program and milestone to the objective it serves']]},
- {tab:'Change & adoption',h:'Bring people along',h2:'from design to go-live',d:'Plan the change, engage stakeholders, prepare every role and land the cutover.',rp:[['xls','stakeholder registers'],['mail','reminder emails'],['note','cutover checklists']],
+ {tab:'Change & adoption',h:'Go live with people ready,',h2:'not just systems.',d:'Change, stakeholders, training and cutover run as one plan to go-live.',rp:[['xls','stakeholder registers'],['mail','reminder emails'],['note','cutover checklists']],
   ck:['Change managed from design to go-live','Training material built for every role','Cutover tracked step by step'],
   ag:[['stk','OCM','plans and runs change management across the program'],['brf','Stakeholder Engagement','keeps sponsors and users informed and engaged'],['trn','Training Content Generator','builds role-based training material'],['rdy','Cutover','plans and tracks cutover activities to go-live']]}];
 const tabs=$('#rtabs'),pane=$('#rpane');let cur=0,g=group(),timer=0,auto=true;
@@ -1085,7 +1080,7 @@ function face(n){const b=BG[n%6],k=SK[(n*5+1)%6],h=HR[(n*3+2)%6],c=SH[n%6],st=n%
 T.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.tab;b.onclick=()=>{auto=false;clearInterval(timer);open(i)};tabs.appendChild(b)});
 function open(i){cur=(i+T.length)%T.length;g.clear();const t=T[cur];$$('button',tabs).forEach((b,k)=>b.classList.toggle('on',k===cur));
   pane.classList.remove('swap');void pane.offsetWidth;pane.classList.add('swap');
-  pane.innerHTML='<div class="rlz"><h3>'+t.h+'<br><em>'+t.h2+'</em></h3><p class="d">'+t.d+'</p><div class="repl"><b>REPLACES</b>'+t.rp.map(r=>'<span>'+svg(r[0])+r[1]+'</span>').join('')+'</div><ul class="chk">'+t.ck.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>'+
+  pane.innerHTML='<div class="rlz"><h3><span>'+t.h+'</span><em>'+t.h2+'</em></h3><p class="d">'+t.d+'</p><div class="repl"><b>REPLACES</b>'+t.rp.map(r=>'<span>'+svg(r[0])+r[1]+'</span>').join('')+'</div><ul class="chk">'+t.ck.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>'+
    '<div class="rrz">'+t.ag.map((a,k)=>'<div class="agp"><span class="avt">'+face(cur*4+k)+'</span><span class="t"><span class="nm"><b>'+a[1]+'</b><i>Agent</i></span>'+a[2].charAt(0).toUpperCase()+a[2].slice(1)+'</span></div>').join('')+'</div>';
   $$('.agp',pane).forEach((x,k)=>g.at(120+k*120,()=>x.classList.add('show')))}
 function loop(){clearInterval(timer);if(auto&&anim)timer=setInterval(()=>open(cur+1),7000)}
