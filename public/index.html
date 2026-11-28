@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>KTern.AI Portfolio · CIO briefing</title>
+<title>KTern.AI Portfolio · Portfolio governance with AI agents</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,74 +84,145 @@ h2{font-size:clamp(30px,3.4vw,52px);line-height:1.06;font-weight:700;max-width:1
 .spark svg{width:12px;height:12px;fill:#fff}
 
 /* ---------- HOME ---------- */
-#home{background:#0B0E13;color:#F2F4F7;overflow:hidden;padding-bottom:0}
-#home .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;flex:1}
-#home .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9AA3B0;font-weight:600}
+#home{background:radial-gradient(900px 520px at 82% 38%,rgba(237,28,36,.07),transparent 62%),linear-gradient(180deg,#FFFFFF 0%,#EEF2F6 100%);overflow:hidden;padding-bottom:0}
+[data-theme=dark] #home{background:radial-gradient(900px 520px at 82% 38%,rgba(237,28,36,.12),transparent 62%),linear-gradient(180deg,#10141B 0%,#0B0E13 100%)}
+#home::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 45%,#000 0%,transparent 70%);opacity:.55;pointer-events:none}
+#home .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;flex:1;position:relative;z-index:1}
+#home .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
 #home .eyebrow b{color:var(--red)}
-#home h1{font-size:clamp(46px,6.4vw,104px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin-top:22px}
+#home h1{font-size:clamp(46px,6.4vw,104px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin-top:22px;color:var(--ink)}
 #home h1 em{font-style:normal;color:var(--red);display:block}
-#home .lede{color:#B4BCC8;font-size:clamp(17px,1.4vw,21px);margin-top:26px;max-width:620px}
+#home .lede{font-size:clamp(17px,1.4vw,21px);margin-top:26px;max-width:600px}
 #home .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
-#home .pbtn{background:transparent;border-color:#323A47;color:#fff}
-#home .pbtn.red{background:var(--red);border-color:var(--red)}
 .netbox{position:relative;height:min(64vh,600px);min-height:340px}
 #net{position:absolute;inset:0;width:100%;height:100%}
-.netlbl{position:absolute;top:0;transform:translateX(-50%);font-family:var(--hf);font-weight:700;font-size:clamp(13px,1vw,16px);color:#fff;white-space:nowrap;text-align:center}
-.netlbl small{display:block;font-family:var(--bf);font-weight:400;font-size:12px;color:#8C95A3;margin-top:2px}
-.homefoot{display:flex!important;flex:none!important;justify-content:space-between;gap:20px;border-top:1px solid #1E242E;padding:18px 0;margin-top:clamp(20px,4vh,40px);font-size:13px;color:#7D8695;flex-wrap:wrap}
-.homefoot kbd{font-family:var(--bf);border:1px solid #323A47;border-radius:5px;padding:1px 7px;color:#B4BCC8;font-size:12px}
+.netlbl{position:absolute;top:0;transform:translateX(-50%);font-family:var(--hf);font-weight:700;font-size:clamp(13px,1vw,16px);color:var(--ink);white-space:nowrap;text-align:center}
+.netlbl small{display:block;font-family:var(--bf);font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
+#home .homefoot{display:flex!important;flex:none!important;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line);padding:18px 0;margin-top:clamp(20px,4vh,40px);font-size:13px;color:var(--mute);flex-wrap:wrap}
+.trustline{display:flex;gap:22px}.trustline span{display:flex;align-items:center;gap:8px}.trustline span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.scrollcue{font-size:13px;color:var(--ink);font-weight:600;display:flex;gap:8px;align-items:center}
+.scrollcue span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
 
 /* ---------- SHIFT ---------- */
-.shiftgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.seg{display:inline-flex;background:var(--bg3);border-radius:12px;padding:4px;gap:4px}
-.seg button{padding:9px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mute);transition:all .25s}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.flip{position:relative;margin-top:18px;min-height:380px}
-.face{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.face.off{opacity:0;transform:translateY(14px) scale(.98);pointer-events:none}
-.face .ttl{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.face h4{font-size:21px}
-.face .src{font-size:13px;color:var(--mute);margin-top:4px}
-.bigstat{display:flex;align-items:center;gap:12px;margin:22px 0 18px;font-family:var(--hf);font-size:clamp(24px,2vw,30px);font-weight:700}
-.bigstat .dot{width:14px;height:14px}
-.today .bigstat{color:var(--ink2)}
-.quote{background:var(--bg2);border-radius:12px;padding:16px 18px;font-size:15px;color:var(--ink2);font-style:italic}
-.sigrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line2);font-size:14.5px}
-.sigrow .meter{grid-column:1/-1;height:7px;background:var(--bg3);border-radius:4px;position:relative;overflow:hidden}
-.sigrow .meter i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-.sigrow .meter s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
-.sigrow b{font-weight:700;white-space:nowrap}
-.shifts{display:grid;gap:14px}
-.sh{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
-.sh .n{font-family:var(--hf);font-weight:800;font-size:34px;color:var(--red);line-height:1}
-.sh h3{font-size:clamp(20px,1.6vw,24px);line-height:1.2}
-.sh p{color:var(--ink2);margin-top:6px;font-size:15.5px}
-.sh .fr{margin-top:10px;font-size:13.5px;color:var(--mute)}.sh .fr s{opacity:.8}.sh .fr b{color:var(--ink);font-weight:600}
+.shiftcap{font-size:13.5px;color:var(--mute);font-weight:600;margin:clamp(18px,3vh,30px) 0 12px}
+.cmp{display:grid;grid-template-columns:minmax(0,.75fr) 64px minmax(0,1.7fr);align-items:stretch}
+.cc{border-radius:18px;padding:clamp(18px,2vw,28px);border:1px solid var(--line);background:var(--card)}
+.cc.rp{background:var(--bg2);border:1.5px dashed var(--line)}
+.cc.evi{box-shadow:var(--shadow);border-color:var(--ink)}
+.cl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
+.cc.evi .cl{color:var(--red)}
+.cs{display:flex;align-items:center;gap:12px;font-family:var(--hf);font-weight:700;font-size:clamp(24px,2.4vw,38px);margin:14px 0 8px;letter-spacing:-.02em;line-height:1.1;min-height:42px}
+.cs .dot{width:14px;height:14px}
+.cc.rp .cs{color:var(--ink2)}
+.cm{font-size:14px;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.chip2{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.chip2 b{font-family:var(--hf);font-size:clamp(24px,2.2vw,34px);font-weight:800;display:block;line-height:1.1}
+.chip2>span{font-size:13px;color:var(--ink2);display:block;margin-top:2px}
+.varr{display:grid;place-items:center;font-size:26px;color:var(--red);font-weight:700}
+.shift3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);margin-top:clamp(26px,5vh,52px)}
+.s3{border-top:2px solid var(--ink);padding-top:16px}
+.s3 .ft{display:flex;flex-direction:column;gap:2px}
+.s3 .ft s{font-size:15px;color:var(--mute)}
+.s3 .ft b{font-family:var(--hf);font-size:clamp(22px,1.9vw,28px);font-weight:700;letter-spacing:-.01em}
+.s3 .ft b::before{content:"→ ";color:var(--red)}
+.s3 p{font-size:15px;color:var(--ink2);margin-top:6px}
 
-/* ---------- MODEL ---------- */
-.goalpick{display:flex;gap:8px;flex-wrap:wrap}
-.goalpick button{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink2);transition:all .25s}
-.goalpick button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.modelbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2vw,26px);box-shadow:var(--shadow)}
-#modelsvg{width:100%;height:auto;display:block}
+/* ---------- PORTFOLIO VIEWS ---------- */
+.vtabs{display:flex;gap:6px;flex-wrap:wrap;margin:clamp(18px,3vh,28px) 0 14px}
+.vtabs button{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--ink2);transition:all .25s}
+.vtabs button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.vtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.view.on .vbox{animation:fin .45s}
+.vbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2vw,24px);box-shadow:var(--shadow)}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.vhead h5{font-family:var(--hf);font-size:18px}
+.vhead .sub{font-size:13px;color:var(--mute)}
+.vfoot{font-size:12.5px;color:var(--mute);margin-top:6px}
+.goalpick{display:flex;gap:6px;flex-wrap:wrap}
+.goalpick button{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink2);transition:all .25s}
+.goalpick button.on{background:var(--red);color:#fff;border-color:var(--red)}
+#modelsvg{width:100%;height:auto;display:block;max-height:52vh}
 #modelsvg .colh{font-family:var(--hf);font-size:15px;font-weight:700;fill:var(--ink)}
 #modelsvg .colh2{font-size:12px;fill:var(--mute)}
 #modelsvg .nd rect{fill:var(--card);stroke:var(--line);stroke-width:1.4}
 #modelsvg .nd text{font-family:var(--bf);font-size:14.5px;font-weight:600;fill:var(--ink)}
 #modelsvg .nd text.t2{font-size:11.5px;font-weight:500;fill:var(--mute)}
-#modelsvg .nd.goal rect{fill:var(--bg2)}#modelsvg .nd.goal text.t2{font-size:14.5px;font-weight:600;fill:var(--ink)}#modelsvg .nd.goal.sel text.t2{fill:var(--bg)}
-#modelsvg .nd.sel rect{fill:var(--ink);stroke:var(--ink)}#modelsvg .nd.sel text{fill:var(--bg)}#modelsvg .nd.sel text.t2{fill:var(--steel)}
+#modelsvg .nd.goal rect{fill:var(--bg2)}
+#modelsvg .nd.goal text.t2{font-size:14.5px;font-weight:600;fill:var(--ink)}
+#modelsvg .nd.sel rect{fill:var(--ink);stroke:var(--ink)}#modelsvg .nd.sel text,#modelsvg .nd.goal.sel text.t2{fill:var(--bg)}
 #modelsvg .nd.ev rect{fill:var(--red-t);stroke:transparent}
-#modelsvg .nd.ev text{fill:var(--ink)}
 #modelsvg .nd.ev text.num{font-family:var(--hf);font-size:17px;font-weight:800;fill:var(--red)}
 #modelsvg .lk{fill:none;stroke:var(--steel);stroke-width:1.5;opacity:.55;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drawln .9s cubic-bezier(.2,.7,.2,1) forwards}
 #modelsvg .lk.ev{stroke:var(--red);opacity:.6}
 #modelsvg .fade{opacity:0;animation:fin .5s forwards}
-#modelsvg .tag rect{rx:5}
 @keyframes drawln{to{stroke-dashoffset:0}}
 @keyframes fin{to{opacity:1}}
-.carried{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
-.carried span.lbl{font-size:14px;color:var(--mute);margin-right:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lg{width:16px;height:10px;border-radius:3px;display:inline-block}
+.lg.sap{background:var(--ink)}.lg.ns{background:var(--steel-t);border:1px solid var(--line)}.lg.prop{border:1.5px dashed var(--steel)}
+.lg.ta{background:repeating-linear-gradient(45deg,rgba(217,154,0,.45) 0 3px,transparent 3px 6px)}.lg.fz{background:repeating-linear-gradient(45deg,rgba(138,148,166,.5) 0 3px,transparent 3px 6px)}
+.lg.g1,.lg.g2,.lg.g3,.lg.un{border-radius:50%;width:11px;height:11px}.lg.g1{background:var(--red)}.lg.g2{background:var(--ink)}.lg.g3{background:var(--steel)}.lg.un{border:1.5px dashed var(--steel)}
+.rnote{margin-top:14px}
+/* roadmap */
+.road{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);position:relative}
+.rl,.rt{position:relative}
+.rhdr{height:46px;border-bottom:1px solid var(--line)}
+.rt .rhdr{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:22px 24px}
+.rt .rhdr .yr{font-size:12px;font-weight:700;color:var(--ink);padding:3px 8px}
+.rt .rhdr .q{font-size:11.5px;font-weight:600;color:var(--mute);padding:3px 8px;border-left:1px dashed var(--line)}
+.rg{height:30px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;align-items:flex-end;padding-bottom:4px;white-space:nowrap}
+.rr{height:40px;display:flex;align-items:center;font-size:13.5px;font-weight:600;padding-right:10px;line-height:1.2}
+.rr small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.rt .rg,.rt .rr{border-bottom:1px solid var(--line2)}
+.rt .rr{position:relative;display:block}
+.rbar{position:absolute;top:8px;height:24px;border-radius:7px;font-size:11.5px;font-weight:600;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden;transform-origin:left center;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1);z-index:2}
+.rbar.sap{background:var(--ink);color:var(--bg)}
+.rbar.ns{background:var(--steel-t);color:var(--ink)}
+.rbar.prop{background:var(--card);border:1.5px dashed var(--steel);color:var(--ink2)}
+.rbar.grow{transform:none}
+.rms{position:absolute;top:13px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg) scale(0);background:var(--red);border:2px solid var(--card);z-index:3;transition:transform .4s}
+.rms.flag{background:var(--warn);box-shadow:0 0 0 5px var(--warn-t)}
+.rms.on{transform:rotate(45deg) scale(1)}
+.band{position:absolute;top:46px;bottom:0;z-index:1;pointer-events:none}
+.band.ta{background:repeating-linear-gradient(45deg,rgba(217,154,0,.18) 0 6px,transparent 6px 12px);border-left:1.5px solid rgba(217,154,0,.6);border-right:1.5px solid rgba(217,154,0,.6)}
+.band.fz{background:repeating-linear-gradient(45deg,rgba(138,148,166,.2) 0 6px,transparent 6px 12px)}
+.band b{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;white-space:nowrap;color:var(--ink2);background:var(--card);padding:1px 6px;border-radius:4px}
+.today{position:absolute;top:24px;bottom:0;width:0;border-left:2px solid var(--red);z-index:4}
+.today::before{content:"Today";position:absolute;top:-2px;left:4px;font-size:11px;font-weight:700;color:var(--red)}
+.rdep{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+.rdep path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:5 4;opacity:0;transition:opacity .5s}
+.rdep path.on{opacity:.9}
+.rdep circle{fill:var(--red);opacity:0;transition:opacity .5s}.rdep circle.on{opacity:1}
+/* capacity */
+.capgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+.heat{display:grid;grid-template-columns:minmax(120px,170px) repeat(12,minmax(0,1fr));gap:3px;font-size:12px}
+.heat .hh{font-weight:600;color:var(--mute);text-align:center;padding:4px 0;font-size:11.5px}
+.heat .hl{font-weight:600;font-size:13px;display:flex;align-items:center;padding-right:8px;line-height:1.2}
+.heat .hc{height:38px;border-radius:6px;display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums;transition:background .6s,color .6s}
+.capsum{display:grid;gap:8px}
+.cs2{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cs2 .k{font-size:12.5px;color:var(--mute)}
+.cs2 .v{font-family:var(--hf);font-weight:800;font-size:24px;line-height:1.15;display:flex;align-items:baseline;gap:8px}
+.cs2 .v s{font-size:15px;color:var(--mute);font-weight:600}
+.cs2 .d{font-size:12.5px;color:var(--ink2)}
+.capbtn{width:100%;justify-content:center}
+.seg{display:inline-flex;background:var(--bg3);border-radius:12px;padding:4px;gap:4px}
+.seg button{padding:8px 14px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--mute);transition:all .25s}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* value */
+#valsvg{width:100%;height:auto;display:block;max-height:50vh}
+#valsvg .ql{font-family:var(--hf);font-weight:700;font-size:16px;fill:var(--ink)}
+#valsvg .qs{font-size:12px;fill:var(--mute)}
+#valsvg .ax{stroke:var(--line);stroke-width:1.5}
+#valsvg .axl{font-size:12.5px;font-weight:600;fill:var(--mute)}
+#valsvg .bub{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+#valsvg .bub circle{stroke:var(--card);stroke-width:2;fill-opacity:.88}
+#valsvg .bub.un circle{fill:var(--card);stroke:var(--steel);stroke-dasharray:4 3;stroke-width:1.6}
+#valsvg .bub text{font-size:12.5px;font-weight:600;fill:var(--ink)}
 
 /* ---------- OFFICE ---------- */
 .officegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -392,14 +463,19 @@ table.t tr.hl td{background:var(--warn-t)}
 
 /* ---------- responsive ---------- */
 @media(max-width:1100px){
-  #home .wrap,.shiftgrid,.officegrid,.pane,.proof{grid-template-columns:minmax(0,1fr)}
+  #home .wrap,.shiftgrid,.officegrid,.pane,.proof,.capgrid{grid-template-columns:minmax(0,1fr)}
+  .cmp{grid-template-columns:minmax(0,1fr)}.varr{transform:rotate(90deg);height:44px}
+  .trustline{display:none}
   .netbox{height:46vh}
   .tcards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .orbitbox{max-width:560px}
 }
 @media(max-width:700px){
   :root{--hdr:58px}
-  .flip{min-height:470px}
+  .chips,.shift3{grid-template-columns:minmax(0,1fr)}
+  .heat{grid-template-columns:90px repeat(12,minmax(0,1fr));font-size:10px}.heat .hc{height:30px}.heat .hl{font-size:11px}
+  .road{grid-template-columns:110px minmax(0,1fr)}.rr{font-size:12px}.rr small{display:none}.rbar{font-size:0}
+  .legend{gap:8px;font-size:11px}
   .netlbl small{display:none}.netlbl{font-size:12px}.netlbl:nth-of-type(1){transform:translateX(-25%)}.netlbl:nth-of-type(4){transform:translateX(-80%)}
   .cov{grid-template-columns:repeat(2,minmax(0,1fr))}
   .duo,.opts,.rep,.askgrid,.asks,.phases,.tcards{grid-template-columns:minmax(0,1fr)}
@@ -417,7 +493,7 @@ table.t tr.hl td{background:var(--warn-t)}
 <body>
 
 <header id="hdr">
-  <div class="logo"><span class="lk">KTern<b>.</b>AI</span><span class="sub">Portfolio · CIO briefing</span></div>
+  <div class="logo"><span class="lk">KTern<b>.</b>AI</span><span class="sub">Portfolio</span></div>
   <nav id="nav"></nav>
   <div class="tools">
     <button class="ib" id="burger" aria-label="Sections"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -449,8 +525,8 @@ table.t tr.hl td{background:var(--warn-t)}
     <div>
       <div class="eyebrow rv"><b>KTern.AI Portfolio</b>&nbsp; · &nbsp;Governance with AI agents</div>
       <h1 class="rv">Every initiative.<em>One line of sight.</em></h1>
-      <p class="lede rv">From strategic goals to the evidence on the ground, across SAP and non-SAP work. Assembled and watched by AI agents. Decided by your leadership.</p>
-      <div class="cta rv"><button class="pbtn red" data-go="shift"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Start the briefing</button><button class="pbtn" data-go="office">Meet the AI portfolio office</button></div>
+      <p class="lede rv">From strategic goals to the evidence on the ground, across SAP and non-SAP work. Monitored continuously by AI agents, so every portfolio call rests on facts, not status reports.</p>
+      <div class="cta rv"><button class="pbtn red" data-go="shift">See how it works <span aria-hidden="true">→</span></button><button class="pbtn" data-go="office">Meet the agents</button></div>
     </div>
     <div class="netbox rv" aria-label="Evidence from projects rolling up through initiatives to goals">
       <canvas id="net"></canvas>
@@ -460,54 +536,77 @@ table.t tr.hl td{background:var(--warn-t)}
       <div class="netlbl" style="left:92%">Evidence<small>what the work shows</small></div>
     </div>
   </div>
-  <div class="wrap homefoot"><span>KaarTech · KTern.AI · CIO briefing · Confidential</span><span>Scroll, or press <kbd>Space</kbd> · <kbd>?</kbd> for shortcuts</span></div>
+  <div class="wrap homefoot"><span>KTern.AI by KaarTech</span><span class="trustline"><span>SAP and non-SAP</span><span>Evidence-linked</span><span>Human-gated AI</span></span><button class="scrollcue" data-go="shift">Scroll to explore <span aria-hidden="true">↓</span></button></div>
 </section>
 
 <!-- ============ SHIFT ============ -->
 <section class="chap" id="shift" data-label="The shift">
   <div class="wrap">
-    <div class="shiftgrid">
-      <div>
-        <div class="kick rv"><i>01</i>Governance, redesigned</div>
-        <h2 class="rv">The status you see becomes the status of the work.</h2>
-        <p class="lede rv">Same project, two views. One is typed in by a project manager once a week. The other is computed continuously from the records the team already works in.</p>
-        <div class="rv" style="margin-top:24px"><div class="seg" id="shiftSeg"><button data-v="0">Reported today</button><button data-v="1" class="on">With KTern</button></div></div>
-        <div class="flip rv">
-          <div class="face today off" data-f="0">
-            <div class="ttl"><div><h4>Finance &amp; supply chain release</h4><div class="src">Status entered by the project manager · 6 days ago</div></div><span class="pill">Weekly report</span></div>
-            <div class="bigstat"><span class="dot d-ok"></span>On track</div>
-            <div class="quote">"Testing is progressing well. A few sign-offs are pending with the business, but we expect to close them this week."</div>
-            <div class="sigrow" style="margin-top:14px"><span style="color:var(--mute)">Evidence attached</span><b style="color:var(--mute)">None</b></div>
-            <div class="sigrow"><span style="color:var(--mute)">Next update</span><b style="color:var(--mute)">In 1 week</b></div>
-          </div>
-          <div class="face" data-f="1">
-            <div class="ttl"><div><h4>Finance &amp; supply chain release</h4><div class="src">Computed by Portfolio Sentinel from test runs, sign-offs and defects</div></div><span class="pill"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Evidence</span></div>
-            <div class="bigstat"><span class="dot d-warn"></span>Cutover likely to slip about 3 weeks</div>
-            <div class="sigrow"><span>Test cases executed, against a 70% plan to date</span><b>22%</b><div class="meter"><i data-w="22%" style="background:var(--warn)"></i><s style="left:70%"></s></div></div>
-            <div class="sigrow"><span>Business sign-offs waiting more than 10 days</span><b>14</b><div class="meter"><i data-w="58%" style="background:var(--risk)"></i></div></div>
-            <div class="sigrow"><span>Defects closed for every one raised this week</span><b>0.6</b><div class="meter"><i data-w="60%" style="background:var(--warn)"></i><s style="left:100%"></s></div></div>
-          </div>
+    <div class="kick rv"><i>01</i>Governance, redesigned</div>
+    <h2 class="rv">Status from the work itself.</h2>
+    <div class="shiftcap rv">Same project, same day: Finance &amp; supply chain release</div>
+    <div class="cmp rv">
+      <div class="cc rp">
+        <div class="cl">Reported</div>
+        <div class="cs"><span class="dot d-ok"></span>On track</div>
+        <div class="cm">Typed in by the PM · 6 days ago</div>
+      </div>
+      <div class="varr" aria-hidden="true">→</div>
+      <div class="cc evi">
+        <div class="cl">Evidence <span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span></div>
+        <div class="cs" id="evStatus"><span class="dot d-warn"></span>Slipping about 3 weeks</div>
+        <div class="chips">
+          <div class="chip2"><b style="color:var(--warn)"><span data-count="22">0</span>%</b><span>of tests run, against a 70% plan</span></div>
+          <div class="chip2"><b style="color:var(--risk)"><span data-count="14">0</span></b><span>sign-offs waiting 10+ days</span></div>
+          <div class="chip2"><b style="color:var(--warn)"><span data-count="0.6" data-dec="1">0</span></b><span>defects closed per new one</span></div>
         </div>
-        <div class="illus rv" style="margin-top:10px">Illustrative sample data</div>
       </div>
-      <div class="shifts">
-        <div class="sh rv"><div class="n">1</div><div><h3>Status that reports itself</h3><p>Health comes from sign-offs, test runs, defects, milestones and cost actuals. Nobody re-types a colour on Friday.</p><div class="fr"><s>Weekly status decks</s> → <b>live evidence</b></div></div></div>
-        <div class="sh rv"><div class="n">2</div><div><h3>Trade-offs visible before you commit</h3><p>Every "speed up, pause or stop" shows what it frees, what it consumes and what slips across the portfolio.</p><div class="fr"><s>Quarterly re-plans</s> → <b>continuous rebalancing</b></div></div></div>
-        <div class="sh rv"><div class="n">3</div><div><h3>Governance without the overhead</h3><p>Agents draft the SteerCo pack, the weekly brief and the follow-ups. Teams keep delivering; leaders keep deciding.</p><div class="fr"><s>Chasing updates</s> → <b>acting on them</b></div></div></div>
-      </div>
+    </div>
+    <div class="shift3">
+      <div class="s3 rv"><div class="ft"><s>Weekly status</s><b>Live evidence</b></div><p>Health from sign-offs, tests, defects and cost.</p></div>
+      <div class="s3 rv"><div class="ft"><s>Quarterly re-plans</s><b>Continuous rebalancing</b></div><p>See what moves before you commit.</p></div>
+      <div class="s3 rv"><div class="ft"><s>Chasing updates</s><b>Making decisions</b></div><p>Packs and follow-ups drafted by agents.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ MODEL ============ -->
-<section class="chap alt" id="model" data-label="The model">
+<section class="chap alt" id="model" data-label="The portfolio">
   <div class="wrap">
-    <div class="head">
-      <div><div class="kick rv"><i>02</i>The portfolio model</div><h2 class="rv">Every project rolls up to a goal. Every goal drills down to evidence.</h2></div>
-      <div class="goalpick rv" id="goalPick"></div>
+    <div class="kick rv"><i>02</i>The portfolio</div>
+    <h2 class="rv">One portfolio, seen by goal, by time, by capacity and by value.</h2>
+    <div class="vtabs rv" id="vtabs">
+      <button data-v="tree" class="on"><svg viewBox="0 0 24 24"><path d="M4 6h5M15 6h5M4 18h5M15 12h5M15 18h5M9 6c3 0 3 6 6 6M9 18c3 0 3-6 6-6M9 6h6"/></svg>Goals to evidence</button>
+      <button data-v="road"><svg viewBox="0 0 24 24"><path d="M3 6h9M7 12h12M5 18h8"/></svg>Roadmap</button>
+      <button data-v="cap"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>Capacity &amp; levelling</button>
+      <button data-v="val"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><circle cx="10" cy="10" r="2.5"/><circle cx="16" cy="14" r="1.8"/><circle cx="15" cy="7" r="1.4"/></svg>Value vs risk</button>
     </div>
-    <div class="modelbox rv"><svg id="modelsvg" viewBox="0 0 1240 470" role="img" aria-label="Goal to evidence hierarchy"></svg></div>
-    <div class="carried rv"><span class="lbl">Carried at every level, rolling up:</span><span class="pill">Owners &amp; sponsors</span><span class="pill">Budget, forecast &amp; actuals</span><span class="pill">People &amp; capacity</span><span class="pill">Risks &amp; dependencies</span><span class="pill">Benefits, planned vs realised</span><span class="illus" style="margin-left:auto">Illustrative example</span></div>
+
+    <div class="view on rv" data-view="tree"><div class="vbox">
+      <div class="vhead"><div><h5>Goals to evidence</h5><div class="sub">Every project rolls up to a goal; every goal drills down to the work</div></div><div class="goalpick" id="goalPick"></div></div>
+      <svg id="modelsvg" viewBox="0 0 1240 470" role="img" aria-label="Goal to evidence hierarchy"></svg>
+      <div class="vfoot">Owners, budget and actuals, capacity, risks and benefits roll up at every level · illustrative</div>
+    </div></div>
+
+    <div class="view" data-view="road"><div class="vbox">
+      <div class="vhead"><div><h5>Roadmap</h5><div class="sub">Initiatives by goal, against the dates that can't move</div></div><div class="legend"><span><i class="lg sap"></i>SAP</span><span><i class="lg ns"></i>Non-SAP</span><span><i class="lg prop"></i>Proposed</span><span><i class="lg ta"></i>Turnaround</span><span><i class="lg fz"></i>Change freeze</span></div></div>
+      <div class="road" id="road"></div>
+      <div class="note rnote"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Flagged on the roadmap</div><b>OT network cutover lands inside the planned turnaround window.</b> Moving it four weeks later clears the window, and nothing downstream moves.</div>
+    </div></div>
+
+    <div class="view" data-view="cap"><div class="vbox">
+      <div class="vhead"><div><h5>Capacity &amp; resource levelling</h5><div class="sub" id="capSub">Planned load by team, as % of capacity</div></div><div class="seg" id="capSeg"><button data-l="0" class="on">As planned</button><button data-l="1">Levelled</button></div></div>
+      <div class="capgrid">
+        <div class="heat" id="heat"></div>
+        <div class="capsum" id="capsum"></div>
+      </div>
+    </div></div>
+
+    <div class="view" data-view="val"><div class="vbox">
+      <div class="vhead"><div><h5>Value vs risk</h5><div class="sub">Bubble size is share of spend</div></div><div class="legend"><span><i class="lg g1"></i>Safe &amp; reliable operations</span><span><i class="lg g2"></i>Digital core</span><span><i class="lg g3"></i>Customer &amp; growth</span><span><i class="lg un"></i>Not linked to a goal</span></div></div>
+      <svg id="valsvg" viewBox="0 0 980 420" role="img" aria-label="Initiatives plotted by strategic value and delivery risk"></svg>
+      <div class="note rnote"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Worth a conversation</div><b>The S/4HANA program carries the most value and the most delivery risk.</b> Two initiatives in "Rethink" take 5% of spend, and neither is linked to a goal.</div>
+    </div></div>
   </div>
 </section>
 
@@ -772,7 +871,7 @@ const root=document.documentElement;
 let anim=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPARK='<span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>';
 function group(){let t=[];return{at(ms,fn){t.push(setTimeout(fn,anim?ms:0))},clear(){t.forEach(clearTimeout);t=[]}}}
-function countTo(el,to,dur){const fmt=el.dataset.fmt;const f=v=>fmt==='k'?Math.round(v).toLocaleString('en-US'):Math.round(v);if(!anim){el.textContent=f(to);return}const s=performance.now();const step=n=>{const p=Math.min(1,(n-s)/dur),e=1-Math.pow(1-p,3);el.textContent=f(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function countTo(el,to,dur){const fmt=el.dataset.fmt,dec=+(el.dataset.dec||0);const f=v=>fmt==='k'?Math.round(v).toLocaleString('en-US'):(dec?v.toFixed(dec):Math.round(v));if(!anim){el.textContent=f(to);return}const s=performance.now();const step=n=>{const p=Math.min(1,(n-s)/dur),e=1-Math.pow(1-p,3);el.textContent=f(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
 /* ---------- theme ---------- */
 try{const t=localStorage.getItem('kt-theme');if(t)root.dataset.theme=t}catch(e){}
@@ -791,7 +890,7 @@ $$('[data-go]').forEach(b=>b.onclick=()=>$('#'+b.dataset.go).scrollIntoView({beh
 let cur=0;
 function onScroll(){const y=innerHeight*.42;let idx=0;chaps.forEach((c,i)=>{if(c.getBoundingClientRect().top<=y)idx=i});
   if(idx!==cur){cur=idx;try{history.replaceState(null,'','#'+chaps[cur].id)}catch(e){}}
-  document.body.classList.toggle('ondark',['home','next'].includes(chaps[cur].id));$$('a',nav).forEach((a,i)=>a.classList.toggle('on',i===cur));$$('a',menu).forEach((a,i)=>a.style.fontWeight=i===cur?'700':'500');
+  document.body.classList.toggle('ondark',chaps[cur].id==='next');$$('a',nav).forEach((a,i)=>a.classList.toggle('on',i===cur));$$('a',menu).forEach((a,i)=>a.style.fontWeight=i===cur?'700':'500');
   const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(h>0?scrollY/h*100:0)+'%'}
 addEventListener('scroll',onScroll,{passive:true});
 function go(i){i=Math.max(0,Math.min(chaps.length-1,i));chaps[i].scrollIntoView({behavior:anim?'smooth':'auto'})}
@@ -811,12 +910,12 @@ function build(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.
 function spawn(){const ev=N.filter(n=>n.c===3);const s=ev[Math.floor(Math.random()*ev.length)];const path=[s];let k=s;while(k.p){path.push(k.p);k=k.p}
   const bad=Math.random()<.18;P.push({path,seg:0,t:0,sp:.5+Math.random()*.5,col:bad?'#F5A524':'#ED1C24'})}
 function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;x.clearRect(0,0,W,H);
-  x.lineWidth=1;N.forEach(m=>{if(!m.p)return;x.strokeStyle='rgba(140,149,163,.22)';x.beginPath();x.moveTo(m.x,m.y);const mx=(m.x+m.p.x)/2;x.bezierCurveTo(mx,m.y,mx,m.p.y,m.p.x,m.p.y);x.stroke()});
+  const dk=root.dataset.theme==='dark';x.lineWidth=1.2;N.forEach(m=>{if(!m.p)return;x.strokeStyle=dk?'rgba(140,149,163,.22)':'rgba(91,107,124,.26)';x.beginPath();x.moveTo(m.x,m.y);const mx=(m.x+m.p.x)/2;x.bezierCurveTo(mx,m.y,mx,m.p.y,m.p.x,m.p.y);x.stroke()});
   if(Math.random()<dt*6)spawn();
   P=P.filter(p=>{p.t+=dt*p.sp*1.4;if(p.t>=1){p.t=0;p.seg++;p.path[p.seg]&&(p.path[p.seg].glow=1);if(p.seg>=p.path.length-1)return false}
     const a=p.path[p.seg],b=p.path[p.seg+1],t=p.t,mx=(a.x+b.x)/2;const bz=(p0,p1,p2,p3)=>Math.pow(1-t,3)*p0+3*Math.pow(1-t,2)*t*p1+3*(1-t)*t*t*p2+t*t*t*p3;
-    const px=bz(a.x,mx,mx,b.x),py=bz(a.y,a.y,b.y,b.y);x.fillStyle=p.col;x.shadowColor=p.col;x.shadowBlur=12;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0;return true});
-  N.forEach(m=>{m.glow=Math.max(0,m.glow-dt*1.5);x.beginPath();x.arc(m.x,m.y,m.r+m.glow*4,0,7);x.fillStyle=m.c===0?'#ED1C24':(m.glow>.05?'rgba(237,28,36,'+(.35+m.glow*.6)+')':'#1B212B');x.fill();x.lineWidth=1.5;x.strokeStyle=m.c===0?'#ED1C24':'#3A4352';x.stroke()});
+    const px=bz(a.x,mx,mx,b.x),py=bz(a.y,a.y,b.y,b.y);x.fillStyle=p.col;x.shadowColor=p.col;x.shadowBlur=dk?12:6;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0;return true});
+  N.forEach(m=>{m.glow=Math.max(0,m.glow-dt*1.5);x.beginPath();x.arc(m.x,m.y,m.r+m.glow*4,0,7);x.fillStyle=m.c===0?'#ED1C24':(m.glow>.05?'rgba(237,28,36,'+(.3+m.glow*.6)+')':(dk?'#1B212B':'#FFFFFF'));x.fill();x.lineWidth=1.5;x.strokeStyle=m.c===0?'#ED1C24':(dk?'#3A4352':'#B4BECB');x.stroke()});
   if(run)raf=requestAnimationFrame(frame)}
 const ro=new ResizeObserver(()=>{build();if(!run)frame(performance.now())});ro.observe(c);
 enter.home=()=>{if(!anim){build();frame(performance.now());return}if(!run){run=true;last=performance.now();raf=requestAnimationFrame(frame)}};
@@ -825,16 +924,15 @@ leave.home=()=>{run=false;cancelAnimationFrame(raf)};
 
 /* ---------- SHIFT ---------- */
 {
-let v=1,timer=0;const seg=$('#shiftSeg');
-function show(n,user){v=n;$$('button',seg).forEach(b=>b.classList.toggle('on',+b.dataset.v===n));$$('.face').forEach(f=>f.classList.toggle('off',+f.dataset.f!==n));
-  $$('.face[data-f="1"] .meter i').forEach(i=>{i.style.width='0';if(n===1)setTimeout(()=>i.style.width=i.dataset.w,anim?350:0)});if(user)stop()}
-function loop(){stop();timer=setInterval(()=>show(v?0:1),4200)}function stop(){clearInterval(timer)}
-$$('button',seg).forEach(b=>b.onclick=()=>show(+b.dataset.v,true));
-enter.shift=()=>{show(0);setTimeout(()=>show(1),anim?1600:0);if(anim)setTimeout(loop,1700)};leave.shift=stop;
+const st=$('#evStatus'),FINAL=st.innerHTML;let g=group();
+enter.shift=()=>{g.clear();st.classList.add('calc');st.innerHTML='<span class="calc" style="display:inline-block;width:220px;height:22px;border-radius:8px;background:linear-gradient(90deg,var(--bg3),var(--line),var(--bg3));background-size:200% 100%;animation:shim 1s linear infinite"></span>';
+  $$('#shift [data-count]').forEach(e=>{e.textContent='0';g.at(350,()=>countTo(e,+e.dataset.count,1100))});
+  g.at(1300,()=>{st.classList.remove('calc');st.innerHTML=FINAL})};
 }
 
-/* ---------- MODEL ---------- */
+/* ---------- PORTFOLIO VIEWS ---------- */
 {
+/* --- tree --- */
 const G=[
  {g:'Safe & reliable|operations',o:'Reduce unplanned downtime',i:['Predictive maintenance','OT cyber uplift'],p:[['EAM release','SAP · S/4HANA'],['Sensor data platform','Non-SAP · Azure DevOps'],['OT network segmentation','Non-SAP · ServiceNow']],e:[['412','sign-offs'],['1,980','test runs'],['146','open defects'],['38','milestones']]},
  {g:'Digital core|modernisation',o:'Retire the legacy ERP',i:['S/4HANA program','Data platform'],p:[['Finance & SC release','SAP · S/4HANA'],['Pricing engine','Non-SAP · Jira'],['Data platform phase 2','Non-SAP · Azure DevOps']],e:[['655','sign-offs'],['3,410','test runs'],['212','open defects'],['51','milestones']]},
@@ -842,29 +940,103 @@ const G=[
 const svg=$('#modelsvg'),pick=$('#goalPick');let sel=0,timer=0;
 G.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.g.replace('|',' ');b.onclick=()=>{draw(i);stop()};pick.appendChild(b)});
 const COLX=[0,258,516,774,1032],NW=208,NH=58,TOP=64;
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function node(x,y,t1,t2,cls,d){return '<g class="nd '+cls+'" style="animation-delay:'+d+'s"><rect x="'+x+'" y="'+y+'" width="'+NW+'" height="'+NH+'" rx="11"/>'+(cls.includes('ev')?'<text class="num" x="'+(x+16)+'" y="'+(y+36)+'">'+esc(t1)+'</text><text x="'+(x+16+t1.length*11+8)+'" y="'+(y+35)+'">'+esc(t2)+'</text>':'<text x="'+(x+16)+'" y="'+(y+(t2?25:35))+'">'+esc(t1)+'</text>'+(t2?'<text class="t2" x="'+(x+16)+'" y="'+(y+44)+'">'+esc(t2)+'</text>':''))+'</g>'}
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function node(x,y,t1,t2,cls){return '<g class="nd '+cls+'"><rect x="'+x+'" y="'+y+'" width="'+NW+'" height="'+NH+'" rx="11"/>'+(cls.includes('ev')?'<text class="num" x="'+(x+16)+'" y="'+(y+36)+'">'+esc(t1)+'</text><text x="'+(x+16+t1.length*11+8)+'" y="'+(y+35)+'">'+esc(t2)+'</text>':'<text x="'+(x+16)+'" y="'+(y+(t2?25:35))+'">'+esc(t1)+'</text>'+(t2?'<text class="t2" x="'+(x+16)+'" y="'+(y+44)+'">'+esc(t2)+'</text>':''))+'</g>'}
 function ys(n,h){const gap=(h-n*NH)/(n+1);return Array.from({length:n},(_,i)=>TOP+gap+(i*(NH+gap)))}
 function link(x1,y1,x2,y2,cls,d){const mx=(x1+x2)/2;const len=Math.round(Math.hypot(x2-x1,y2-y1)*1.15);return '<path class="lk '+cls+'" style="--len:'+len+';animation-delay:'+d+'s" d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'"/>'}
 function draw(i){sel=i;$$('button',pick).forEach((b,k)=>b.classList.toggle('on',k===i));const g=G[i],H=400;let s='';
-  const hd=[['Goal','board-level direction'],['Objective','measurable KPI'],['Initiatives','what we fund'],['Projects','SAP and non-SAP'],['Evidence','from the work itself']];
-  hd.forEach((h,k)=>{s+='<text class="colh" x="'+COLX[k]+'" y="22">'+h[0]+'</text><text class="colh2" x="'+COLX[k]+'" y="42">'+h[1]+'</text>'});
-  const gy=ys(3,H),oy=ys(1,H)[0],iy=ys(2,H),py=ys(3,H),ey=ys(4,H);
-  let L='';const c=NH/2;
-  L+=link(COLX[0]+NW,gy[i]+c,COLX[1],oy+c,'',0);
-  iy.forEach(y=>L+=link(COLX[1]+NW,oy+c,COLX[2],y+c,'',.25));
-  py.forEach((y,k)=>L+=link(COLX[2]+NW,iy[k<2?0:1]+c,COLX[3],y+c,'',.5));
-  ey.forEach((y,k)=>py.forEach(p=>{if((k+py.indexOf(p))%2===0)L+=link(COLX[3]+NW,p+c,COLX[4],y+c,'ev',.8)}));
-  s+=L;
-  G.forEach((gg,k)=>{const [a1,a2]=gg.g.split('|');s+=node(COLX[0],gy[k],a1,a2,k===i?'goal sel':'goal',0)});
-  s+='<g class="fade" style="animation-delay:.15s">'+node(COLX[1],oy,g.o,'Sample KPI','',0)+'</g>';
-  g.i.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.35+k*.08)+'s">'+node(COLX[2],iy[k],t,'Initiative','',0)+'</g>');
-  g.p.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.6+k*.08)+'s">'+node(COLX[3],py[k],t[0],t[1],'',0)+'</g>');
-  g.e.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.95+k*.08)+'s">'+node(COLX[4],ey[k],t[0],t[1],'ev',0)+'</g>');
-  svg.innerHTML=s;
-  $$('.nd.goal',svg).forEach((n,k)=>{n.style.cursor='pointer';n.onclick=()=>{draw(k);stop()}})}
-function loop(){stop();if(anim)timer=setInterval(()=>draw((sel+1)%3),6000)}function stop(){clearInterval(timer)}
-draw(0);enter.model=()=>{draw(sel);loop()};leave.model=stop;
+  [['Goal','board-level direction'],['Objective','measurable KPI'],['Initiatives','what we fund'],['Projects','SAP and non-SAP'],['Evidence','from the work itself']].forEach((h,k)=>{s+='<text class="colh" x="'+COLX[k]+'" y="22">'+h[0]+'</text><text class="colh2" x="'+COLX[k]+'" y="42">'+h[1]+'</text>'});
+  const gy=ys(3,H),oy=ys(1,H)[0],iy=ys(2,H),py=ys(3,H),ey=ys(4,H),c=NH/2;
+  s+=link(COLX[0]+NW,gy[i]+c,COLX[1],oy+c,'',0);
+  iy.forEach(y=>s+=link(COLX[1]+NW,oy+c,COLX[2],y+c,'',.25));
+  py.forEach((y,k)=>s+=link(COLX[2]+NW,iy[k<2?0:1]+c,COLX[3],y+c,'',.5));
+  ey.forEach((y,k)=>py.forEach((p,pi)=>{if((k+pi)%2===0)s+=link(COLX[3]+NW,p+c,COLX[4],y+c,'ev',.8)}));
+  G.forEach((gg,k)=>{const [a1,a2]=gg.g.split('|');s+=node(COLX[0],gy[k],a1,a2,k===i?'goal sel':'goal')});
+  s+='<g class="fade" style="animation-delay:.15s">'+node(COLX[1],oy,g.o,'Sample KPI','')+'</g>';
+  g.i.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.35+k*.08)+'s">'+node(COLX[2],iy[k],t,'Initiative','')+'</g>');
+  g.p.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.6+k*.08)+'s">'+node(COLX[3],py[k],t[0],t[1],'')+'</g>');
+  g.e.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.95+k*.08)+'s">'+node(COLX[4],ey[k],t[0],t[1],'ev')+'</g>');
+  svg.innerHTML=s;$$('.nd.goal',svg).forEach((n,k)=>{n.style.cursor='pointer';n.onclick=()=>{draw(k);stop()}})}
+function loop(){stop();if(anim)timer=setInterval(()=>draw((sel+1)%3),6500)}function stop(){clearInterval(timer)}
+
+/* --- roadmap --- */
+const RM=[
+ {g:'Safe & reliable operations',rows:[
+   {n:'Predictive maintenance',t:'SAP + Azure',c:'sap',s:.6,e:3.6,m:[[3.4,'']]},
+   {n:'OT cyber uplift',t:'ServiceNow',c:'ns',s:.2,e:2.9,m:[[2.6,'flag']]}]},
+ {g:'Digital core modernisation',rows:[
+   {n:'Finance & SC release',t:'SAP S/4HANA',c:'sap',s:0,e:3.2,m:[[3.1,'']]},
+   {n:'Pricing engine',t:'Jira',c:'ns',s:1.2,e:3.55,m:[[3.45,'']]},
+   {n:'Data platform',t:'Azure DevOps',c:'ns',s:.3,e:4.8,m:[[1.9,'']]}]},
+ {g:'Customer & market growth',rows:[
+   {n:'Wholesaler portal v2',t:'Jira',c:'ns',s:1.5,e:4.3,m:[[4.2,'']]},
+   {n:'Terminal scheduling',t:'Proposed',c:'prop',s:2.9,e:5.6,m:[]}]}];
+const DEPS=[[2,3.1,3,3.45],[4,1.9,0,2.0]]; // [fromRowIdx, x, toRowIdx, x]
+const BANDS=[['ta',2.35,2.85,'Turnaround'],['fz',3.75,4.08,'Freeze']],TODAY=1.55,SPAN=6;
+const road=$('#road');let rg=group();
+function buildRoad(){let L='<div class="rl"><div class="rhdr"></div>',T='<div class="rt" id="rtcol"><div class="rhdr"><div class="yr" style="grid-column:span 4">This year</div><div class="yr" style="grid-column:span 2;border-left:1px dashed var(--line)">Next year</div>';
+  ['Q1','Q2','Q3','Q4','Q1','Q2'].forEach(q=>T+='<div class="q">'+q+'</div>');T+='</div>';let ri=0;
+  RM.forEach(gr=>{L+='<div class="rg">'+gr.g+'</div>';T+='<div class="rg"></div>';gr.rows.forEach(r=>{L+='<div class="rr"><div>'+r.n+'<small>'+r.t+'</small></div></div>';
+    T+='<div class="rr" data-ri="'+(ri++)+'"><div class="rbar '+r.c+'" style="left:'+(r.s/SPAN*100)+'%;width:'+((r.e-r.s)/SPAN*100)+'%">'+r.n+'</div>'+r.m.map(m=>'<div class="rms '+m[1]+'" style="left:'+(m[0]/SPAN*100)+'%"></div>').join('')+'</div>'})});
+  BANDS.forEach(b=>T+='<div class="band '+b[0]+'" style="left:'+(b[1]/SPAN*100)+'%;width:'+((b[2]-b[1])/SPAN*100)+'%"><b>'+b[3]+'</b></div>');
+  T+='<div class="today" style="left:'+(TODAY/SPAN*100)+'%"></div><svg class="rdep" id="rdep"></svg></div>';road.innerHTML=L+'</div>'+T}
+function deps(){const col=$('#rtcol'),sv=$('#rdep');if(!col)return;const W=col.clientWidth;let h='';
+  DEPS.forEach(d=>{const a=$('.rr[data-ri="'+d[0]+'"]',col),b=$('.rr[data-ri="'+d[2]+'"]',col);const x1=d[1]/SPAN*W,y1=a.offsetTop+20,x2=d[3]/SPAN*W,y2=b.offsetTop+20;const my=(y1+y2)/2;
+    h+='<path d="M'+x1+' '+y1+' C'+(x1+30)+' '+y1+' '+(x2-30)+' '+y2+' '+x2+' '+y2+'"/><circle cx="'+x2+'" cy="'+y2+'" r="3.5"/>'});
+  sv.setAttribute('viewBox','0 0 '+W+' '+col.clientHeight);sv.style.width=W+'px';sv.style.height=col.clientHeight+'px';sv.innerHTML=h}
+function playRoad(){rg.clear();buildRoad();deps();const bars=$$('.rbar',road),ms=$$('.rms',road);
+  bars.forEach((b,k)=>rg.at(120+k*110,()=>b.classList.add('grow')));ms.forEach((m,k)=>rg.at(1000+k*90,()=>m.classList.add('on')));
+  rg.at(1500,()=>$$('#rdep path,#rdep circle').forEach(e=>e.classList.add('on')))}
+new ResizeObserver(()=>{if($('#rtcol')){deps();$$('#rdep path,#rdep circle').forEach(e=>e.classList.add('on'))}}).observe(road);
+
+/* --- capacity --- */
+const TEAMS=['SAP finance','SAP supply chain','ABAP & integration','Data engineering','Cloud & infrastructure','OT & cyber','Testing & QA'];
+const BEFORE=[[70,78,85,96,108,118,112,92,80,74,70,66],[62,70,80,88,104,110,98,86,78,72,68,64],[80,88,96,112,124,128,116,98,90,84,80,76],[55,60,72,84,90,96,102,108,96,88,80,74],[60,62,66,70,74,80,86,92,104,98,82,70],[50,54,58,70,88,112,106,72,60,58,56,54],[40,44,52,66,92,120,126,104,74,60,52,48]];
+const AFTER=[[74,80,88,96,99,98,97,94,90,82,74,68],[66,74,82,90,96,95,93,90,84,76,70,66],[86,92,98,100,101,99,98,97,96,92,88,82],[58,66,78,88,92,95,96,97,94,90,84,78],[62,66,70,76,80,86,90,94,96,94,88,80],[56,62,70,82,92,96,90,80,70,62,58,56],[48,56,66,80,94,98,97,96,88,74,62,54]];
+const MON=['J','F','M','A','M','J','J','A','S','O','N','D'];
+const heat=$('#heat'),capsum=$('#capsum');let lev=0,cg=group();
+function col(v){if(v>110)return['rgba(224,38,45,.78)','#fff'];if(v>100)return['rgba(224,38,45,.32)','var(--ink)'];if(v>=90)return['rgba(217,154,0,.28)','var(--ink)'];if(v>=75)return['rgba(20,150,95,.2)','var(--ink)'];return['var(--bg2)','var(--ink2)']}
+const over=d=>d.flat().filter(v=>v>100).length,peak=d=>Math.max(...d.flat());
+function buildHeat(){let h='<div></div>'+MON.map(m=>'<div class="hh">'+m+'</div>').join('');TEAMS.forEach((t,r)=>{h+='<div class="hl">'+t+'</div>';for(let m=0;m<12;m++)h+='<div class="hc" data-r="'+r+'" data-m="'+m+'"></div>'});heat.innerHTML=h}
+function paint(data,stagger){$$('.hc',heat).forEach(c=>{const v=data[+c.dataset.r][+c.dataset.m];const f=()=>{const [bg,fg]=col(v);c.style.background=bg;c.style.color=fg;c.textContent=v};if(stagger)cg.at(+c.dataset.m*70,f);else f()})}
+function summary(l){const d=l?AFTER:BEFORE;
+  capsum.innerHTML='<div class="cs2"><div class="k">Team-months over capacity</div><div class="v">'+(l?'<s>'+over(BEFORE)+'</s> ':'')+over(d)+'</div><div class="d">'+(l?'down from '+over(BEFORE)+' after levelling':'teams booked beyond 100%')+'</div></div>'+
+  '<div class="cs2"><div class="k">Peak load</div><div class="v">'+(l?'<s>'+peak(BEFORE)+'%</s> ':'')+peak(d)+'%</div><div class="d">'+(l?'one month just over, in integration':'integration team in June')+'</div></div>'+
+  '<div class="cs2"><div class="k">Go-lives moved</div><div class="v">'+(l?'2':'0')+'</div><div class="d">'+(l?'both non-critical, by 3 to 6 weeks':'nothing moved yet')+'</div></div>'+
+  '<div class="cs2"><div class="k">Hard dates</div><div class="v" style="font-size:18px">'+(l?'All kept':'Turnaround, year-end freeze')+'</div><div class="d">'+(l?'turnaround and year-end freeze untouched':'treated as fixed constraints')+'</div></div>'+
+  '<button class="pbtn '+(l?'':'red')+' capbtn" id="capBtn">'+(l?'↺ Show as planned':'⚖ Level the portfolio')+'</button>';
+  $('#capBtn').onclick=()=>setLev(l?0:1,true)}
+function setLev(l,stag){lev=l;$$('#capSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.l===l));$('#capSub').textContent=l?'Load after levelling, as % of capacity':'Planned load by team, as % of capacity';paint(l?AFTER:BEFORE,stag);summary(l)}
+$$('#capSeg button').forEach(b=>b.onclick=()=>{cg.clear();setLev(+b.dataset.l,true)});
+function playCap(){cg.clear();buildHeat();setLev(0,true);cg.at(2300,()=>setLev(1,true))}
+
+/* --- value vs risk --- */
+const VI=[['Predictive maintenance',8.5,3.4,12,'g1'],['OT cyber uplift',7.7,6.0,7,'g1'],['S/4HANA program',9.1,7.4,20,'g2','l'],['Data platform',7.1,4.2,9,'g2','l'],['Pricing engine',5.9,7.0,5,'g2'],['Wholesaler portal',6.2,2.4,5,'g3'],['Terminal scheduling',6.5,5.5,4,'g3'],['Legacy reporting refresh',2.4,6.6,3,'un'],['Shared drive migration',1.9,7.9,2,'un']];
+const vs=$('#valsvg');const X0=70,X1=960,Y0=14,Y1=380;
+const px=r=>X0+r/10*(X1-X0),py2=v=>Y1-v/10*(Y1-Y0);
+const FILL={g1:'var(--red)',g2:'var(--ink)',g3:'var(--steel)',un:'none'};
+function buildVal(){const mx=px(5),my=py2(5);let h='';
+  h+='<rect class="qd" x="'+X0+'" y="'+Y0+'" width="'+(mx-X0)+'" height="'+(my-Y0)+'" style="fill:rgba(20,150,95,.07)"/><rect class="qd" x="'+mx+'" y="'+Y0+'" width="'+(X1-mx)+'" height="'+(my-Y0)+'" style="fill:rgba(217,154,0,.08)"/><rect class="qd" x="'+X0+'" y="'+my+'" width="'+(mx-X0)+'" height="'+(Y1-my)+'" style="fill:var(--bg2)"/><rect class="qd" x="'+mx+'" y="'+my+'" width="'+(X1-mx)+'" height="'+(Y1-my)+'" style="fill:rgba(224,38,45,.07)"/>';
+  h+='<text class="ql" x="'+(X0+14)+'" y="'+(Y0+26)+'">Accelerate</text><text class="qs" x="'+(X0+14)+'" y="'+(Y0+44)+'">high value, low risk</text>';
+  h+='<text class="ql" x="'+(X1-14)+'" y="'+(Y0+26)+'" text-anchor="end">De-risk</text><text class="qs" x="'+(X1-14)+'" y="'+(Y0+44)+'" text-anchor="end">high value, high risk</text>';
+  h+='<text class="ql" x="'+(X0+14)+'" y="'+(Y1-28)+'">Keep lean</text><text class="qs" x="'+(X0+14)+'" y="'+(Y1-10)+'">low value, low risk</text>';
+  h+='<text class="ql" x="'+(X1-14)+'" y="'+(Y1-28)+'" text-anchor="end">Rethink</text><text class="qs" x="'+(X1-14)+'" y="'+(Y1-10)+'" text-anchor="end">low value, high risk</text>';
+  h+='<line class="ax" x1="'+X0+'" y1="'+Y1+'" x2="'+X1+'" y2="'+Y1+'"/><line class="ax" x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+Y1+'"/>';
+  h+='<text class="axl" x="'+X1+'" y="'+(Y1+28)+'" text-anchor="end">Delivery risk →</text><text class="axl" transform="translate('+(X0-22)+' '+Y0+') rotate(-90)" text-anchor="end">Strategic value →</text>';
+  VI.forEach((d,k)=>{const r=Math.sqrt(d[3])*6.5,x=px(d[2]),y=py2(d[1]),right=d[5]==='l'||x>X1-200;
+    h+='<g class="bub '+d[4]+'" data-x="'+x+'" data-y="'+y+'" style="transform:translate('+px(5)+'px,'+py2(5)+'px) scale(0);transition-delay:'+(k*.07)+'s"><circle r="'+r+'" style="fill:'+FILL[d[4]]+'"/><text x="'+(right?-(r+8):(r+8))+'" y="4" text-anchor="'+(right?'end':'start')+'">'+d[0]+'</text></g>'});
+  vs.innerHTML=h}
+function playVal(){buildVal();requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.bub',vs).forEach(b=>b.style.transform='translate('+b.dataset.x+'px,'+b.dataset.y+'px) scale(1)')))}
+
+/* --- view switching --- */
+const V=['tree','road','cap','val'];let curV='tree';
+function openView(v){curV=v;$$('#vtabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.dataset.view===v));
+  stop();rg.clear();cg.clear();
+  if(v==='tree'){draw(sel);loop()}else if(v==='road')playRoad();else if(v==='cap')playCap();else playVal()}
+$$('#vtabs button').forEach(b=>b.onclick=()=>openView(b.dataset.v));
+draw(0);
+enter.model=()=>openView(curV);leave.model=()=>{stop();rg.clear();cg.clear()};
+window.__views={next:()=>openView(V[(V.indexOf(curV)+1)%4]),prev:()=>openView(V[(V.indexOf(curV)+3)%4]),replay:()=>openView(curV)};
 }
 
 /* ---------- OFFICE ---------- */
@@ -974,9 +1146,9 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;cons
   else if(k==='t'||k==='T'){toggleTheme()}else if(k==='f'||k==='F'){fs()}
   else if(k==='m'||k==='M'){anim=!anim;root.classList.toggle('noanim',!anim)}
   else if(k==='?'){keys.classList.toggle('open')}else if(k==='Escape'){keys.classList.remove('open');menu.classList.remove('open')}
-  else if(k==='n'||k==='N'){const back=e.shiftKey;if(id==='agents')back?__agents.prev():__agents.next();else if(id==='office')back?__office.prev():__office.next();else if(id==='plan')back?__plan.prev():__plan.next()}
+  else if(k==='n'||k==='N'){const back=e.shiftKey;if(id==='model')back?__views.prev():__views.next();else if(id==='agents')back?__agents.prev():__agents.next();else if(id==='office')back?__office.prev():__office.next();else if(id==='plan')back?__plan.prev():__plan.next()}
   else if(k==='p'||k==='P'){if(id==='office')__office.toggle();else if(id==='plan')__plan.toggle()}
-  else if(k==='r'||k==='R'){if(id==='agents')__agents.replay();else if(id==='plan')__plan.replay();else if(enter[id])enter[id]()}
+  else if(k==='r'||k==='R'){if(id==='model')__views.replay();else if(id==='agents')__agents.replay();else if(id==='plan')__plan.replay();else if(enter[id])enter[id]()}
 });
 
 onScroll();
