@@ -152,7 +152,7 @@ h2{font-size:clamp(30px,3.4vw,52px);line-height:1.06;font-weight:700;max-width:1
 #modelsvg .nd text{font-family:var(--bf);font-size:14.5px;font-weight:600;fill:var(--ink)}
 #modelsvg .nd text.t2{font-size:11.5px;font-weight:500;fill:var(--mute)}
 #modelsvg .nd.goal rect{fill:var(--bg2)}
-#modelsvg .nd.goal text.t2{font-size:14.5px;font-weight:600;fill:var(--ink)}
+#modelsvg .nd.goal text.t2,#modelsvg .nd.obj text.t2{font-size:14.5px;font-weight:600;fill:var(--ink)}
 #modelsvg .nd.sel rect{fill:var(--ink);stroke:var(--ink)}#modelsvg .nd.sel text,#modelsvg .nd.goal.sel text.t2{fill:var(--bg)}
 #modelsvg .nd.ev rect{fill:var(--red-t);stroke:transparent}
 #modelsvg .nd.ev text.num{font-family:var(--hf);font-size:17px;font-weight:800;fill:var(--red)}
@@ -165,7 +165,7 @@ h2{font-size:clamp(30px,3.4vw,52px);line-height:1.06;font-weight:700;max-width:1
 .legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .lg{width:16px;height:10px;border-radius:3px;display:inline-block}
 .lg.sap{background:var(--ink)}.lg.ns{background:var(--steel-t);border:1px solid var(--line)}.lg.prop{border:1.5px dashed var(--steel)}
-.lg.ta{background:repeating-linear-gradient(45deg,rgba(217,154,0,.45) 0 3px,transparent 3px 6px)}.lg.fz{background:repeating-linear-gradient(45deg,rgba(138,148,166,.5) 0 3px,transparent 3px 6px)}
+.lg.mst{width:10px;height:10px;border-radius:1px;background:var(--red);transform:rotate(45deg);margin:0 2px}.lg.dep{width:18px;height:0;border-radius:0;border-top:2px dashed var(--red)}.lg.slip{background:repeating-linear-gradient(45deg,rgba(224,38,45,.6) 0 3px,rgba(224,38,45,.15) 3px 6px)}
 .lg.g1,.lg.g2,.lg.g3,.lg.un{border-radius:50%;width:11px;height:11px}.lg.g1{background:var(--red)}.lg.g2{background:var(--ink)}.lg.g3{background:var(--steel)}.lg.un{border:1.5px dashed var(--steel)}
 .rnote{margin-top:14px}
 /* roadmap */
@@ -185,6 +185,7 @@ h2{font-size:clamp(30px,3.4vw,52px);line-height:1.06;font-weight:700;max-width:1
 .rbar.ns{background:var(--steel-t);color:var(--ink)}
 .rbar.prop{background:var(--card);border:1.5px dashed var(--steel);color:var(--ink2)}
 .rbar.grow{transform:none}
+.rslip{position:absolute;top:8px;height:24px;border-radius:0 7px 7px 0;background:repeating-linear-gradient(45deg,rgba(224,38,45,.6) 0 4px,rgba(224,38,45,.14) 4px 8px);transform-origin:left center;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.7,.2,1);z-index:2}.rslip.on{transform:none}
 .rms{position:absolute;top:13px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg) scale(0);background:var(--red);border:2px solid var(--card);z-index:3;transition:transform .4s}
 .rms.flag{background:var(--warn);box-shadow:0 0 0 5px var(--warn-t)}
 .rms.on{transform:rotate(45deg) scale(1)}
@@ -201,7 +202,7 @@ h2{font-size:clamp(30px,3.4vw,52px);line-height:1.06;font-weight:700;max-width:1
 /* capacity */
 .capgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
 .heat{display:grid;grid-template-columns:minmax(120px,170px) repeat(12,minmax(0,1fr));gap:3px;font-size:12px}
-.heat .hh{font-weight:600;color:var(--mute);text-align:center;padding:4px 0;font-size:11.5px}
+.heat .hh{font-weight:600;color:var(--mute);text-align:center;padding:4px 0;font-size:11.5px}.heat .hh b{font-weight:600}.heat .hh i{font-style:normal}@media(max-width:640px){.heat .hh b,.heat .hh i{display:block}.heat .hh{font-size:9.5px;line-height:1.2}}
 .heat .hl{font-weight:600;font-size:13px;display:flex;align-items:center;padding-right:8px;line-height:1.2}
 .heat .hc{height:38px;border-radius:6px;display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums;transition:background .6s,color .6s}
 .capsum{display:grid;gap:8px}
@@ -629,7 +630,7 @@ table.t tr.hl td{background:var(--warn-t)}
     <div>
       <div class="eyebrow rv"><b>KTern.AI Portfolio</b>&nbsp; · &nbsp;Governance with AI agents</div>
       <h1 class="rv">Every initiative.<em>One line of sight.</em></h1>
-      <p class="lede rv">From strategic goals to the evidence on the ground, across SAP and non-SAP work. Monitored continuously by AI agents, so every portfolio call rests on facts, not status reports.</p>
+      <p class="lede rv">From strategic goals to the evidence on the ground, across SAP and non-SAP work. Monitored closely by AI agents, so every portfolio decision rests on facts, not status reports.</p>
       <div class="cta rv"><button class="pbtn red" data-go="shift">See how it works <span aria-hidden="true">→</span></button><button class="pbtn" data-go="ai">Explore KTern AI</button></div>
     </div>
     <div class="netbox rv" aria-label="Evidence from projects rolling up through initiatives to goals">
@@ -647,8 +648,8 @@ table.t tr.hl td{background:var(--warn-t)}
 <section class="chap" id="shift" data-label="The shift">
   <div class="wrap">
     <div class="kick rv"><i>01</i>Governance, redesigned</div>
-    <h2 class="rv">Status from the work itself.</h2>
-    <div class="shiftcap rv">Same project, same day: Plant maintenance release</div>
+    <h2 class="rv">What's reported vs. what's real.</h2>
+    <div class="shiftcap rv">Same project, same day.</div>
     <div class="cmp rv">
       <div class="cc rp">
         <div class="cl">Reported</div>
@@ -689,13 +690,13 @@ table.t tr.hl td{background:var(--warn-t)}
     <div class="view on rv" data-view="tree"><div class="vbox">
       <div class="vhead"><div><h5>Goals to evidence</h5><div class="sub">Every project rolls up to a goal; every goal drills down to the work</div></div><div class="goalpick" id="goalPick"></div></div>
       <svg id="modelsvg" viewBox="0 0 1240 470" role="img" aria-label="Goal to evidence hierarchy"></svg>
-      <div class="vfoot">Owners, capacity, risks, dependencies and outcomes roll up at every level · illustrative</div>
+      <div class="vfoot">Owners, capacity, risks, dependencies and outcomes roll up at every level</div>
     </div></div>
 
     <div class="view" data-view="road"><div class="vbox">
-      <div class="vhead"><div><h5>Roadmap</h5><div class="sub">Programs by goal, against the dates that can't move</div></div><div class="legend"><span><i class="lg sap"></i>SAP</span><span><i class="lg ns"></i>Non-SAP</span><span><i class="lg prop"></i>Proposed</span><span><i class="lg ta"></i>Turnaround</span><span><i class="lg fz"></i>Change freeze</span></div></div>
+      <div class="vhead"><div><h5>Roadmap</h5><div class="sub">Projects by goal, with milestones and dependencies</div></div><div class="legend"><span><i class="lg sap"></i>SAP</span><span><i class="lg ns"></i>Non-SAP</span><span><i class="lg mst"></i>Milestone</span><span><i class="lg dep"></i>Depends on</span><span><i class="lg slip"></i>Forecast slip</span></div></div>
       <div class="road" id="road"></div>
-      <div class="note rnote"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Flagged on the roadmap</div><b>OT network cutover lands inside the planned turnaround window.</b> Moving it four weeks later clears the window, and nothing downstream moves.</div>
+      <div class="note rnote"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Dependency risk</div><b>Pricing engine go-live is at risk.</b> It depends on the Supply chain release, now forecast three weeks late.</div>
     </div></div>
 
     <div class="view" data-view="cap"><div class="vbox">
@@ -865,25 +866,29 @@ chaps.forEach(c=>io.observe(c));
 
 /* ---------- HOME network ---------- */
 {
-const c=$('#net'),x=c.getContext('2d');let W=0,H=0,N=[],E=[],run=false,raf=0,last=0;const T0=performance.now();
+const c=$('#net'),x=c.getContext('2d');let W=0,H=0,N=[],P=[],gi=0,wait=.3,run=false,raf=0,last=0;const T0=performance.now(),SEG=1.3;
 const COLS=[3,5,8,13],XS=[.08,.36,.64,.92],R=[10,7,5,3.5];
-function build(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);N=[];
-  COLS.forEach((n,ci)=>{for(let i=0;i<n;i++)N.push({c:ci,i,n,bx:W*XS[ci],by:H*(.16+(i+.5)*(.8/n)),r:R[ci],glow:0,ph:Math.random()*6.283})});
+function build(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);N=[];P=[];
+  COLS.forEach((n,ci)=>{for(let i=0;i<n;i++)N.push({c:ci,i,n,bx:W*XS[ci],by:H*(.16+(i+.5)*(.8/n)),r:R[ci],glow:0,hl:0,ph:Math.random()*6.283})});
   N.forEach(m=>{m.x=m.bx;m.y=m.by;if(m.c===0)return;const prev=N.filter(p=>p.c===m.c-1);m.p=prev[Math.min(prev.length-1,Math.floor((m.i+.5)/m.n*prev.length))]});
-  E=N.filter(m=>m.p).map(m=>({a:m,b:m.p,t:Math.random(),dur:1.9+Math.random()*1.5}))}
+  N.forEach(m=>{let q=m;while(q.p)q=q.p;m.g=q})}
+function wave(){const goals=N.filter(m=>m.c===0),g=goals[gi++%goals.length];
+  const leaves=N.filter(m=>m.c===3&&m.g===g).sort(()=>Math.random()-.5),pick=[],used=new Set();
+  leaves.forEach(l=>{if(pick.length<3&&!used.has(l.p)){used.add(l.p);pick.push(l)}});leaves.forEach(l=>{if(pick.length<3&&!pick.includes(l))pick.push(l)});
+  pick.forEach((l,k)=>{const path=[l];let q=l;while(q.p){path.push(q.p);q=q.p}P.push({path,seg:0,t:-k*.3})})}
 const bz=(t,a,b,c2,d)=>Math.pow(1-t,3)*a+3*Math.pow(1-t,2)*t*b+3*(1-t)*t*t*c2+t*t*t*d;
 function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=(now-T0)/1000,dk=root.dataset.theme==='dark';x.clearRect(0,0,W,H);
-  N.forEach(m=>{m.x=m.bx+Math.cos(t*.3+m.ph)*1.5;m.y=m.by+Math.sin(t*.4+m.ph)*2.5});
-  x.lineWidth=1.2;x.strokeStyle=dk?'rgba(140,149,163,.26)':'rgba(91,107,124,.28)';
-  E.forEach(e=>{const a=e.a,b=e.b,mx=(a.x+b.x)/2;x.beginPath();x.moveTo(a.x,a.y);x.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y);x.stroke()});
-  x.fillStyle='#ED1C24';
-  E.forEach(e=>{e.t+=dt/e.dur;if(e.t>=1){e.t-=1;e.b.glow=Math.min(1,e.b.glow+.7)}
-    const a=e.a,b=e.b,mx=(a.x+b.x)/2,px=bz(e.t,a.x,mx,mx,b.x),py=bz(e.t,a.y,a.y,b.y,b.y),al=Math.min(1,e.t*6,(1-e.t)*6);
-    x.globalAlpha=al;x.beginPath();x.arc(px,py,3,0,7);x.fill()});
-  x.globalAlpha=1;
-  N.forEach(m=>{m.glow=Math.max(0,m.glow-dt*1.4);
-    if(m.c===0){x.beginPath();x.arc(m.x,m.y,m.r+6+Math.sin(t*1.1+m.ph)*2.5,0,7);x.fillStyle='rgba(237,28,36,.12)';x.fill()}
+  N.forEach(m=>{m.x=m.bx+Math.cos(t*.3+m.ph)*1.5;m.y=m.by+Math.sin(t*.4+m.ph)*2.5;m.glow=Math.max(0,m.glow-dt*1.1);m.hl=Math.max(0,m.hl-dt*.45)});
+  const curve=m=>{const b=m.p,mx=(m.x+b.x)/2;x.beginPath();x.moveTo(m.x,m.y);x.bezierCurveTo(mx,m.y,mx,b.y,b.x,b.y);x.stroke()};
+  x.lineWidth=1.2;x.strokeStyle=dk?'rgba(140,149,163,.26)':'rgba(91,107,124,.28)';N.forEach(m=>m.p&&curve(m));
+  x.lineWidth=1.8;N.forEach(m=>{if(m.p&&m.hl>.02){x.strokeStyle='rgba(237,28,36,'+(m.hl*.5)+')';curve(m)}});
+  if(!P.length){wait-=dt;if(wait<=0){wave();wait=.9}}
+  const D=[];P=P.filter(p=>{p.t+=dt/SEG;if(p.t<0)return true;if(p.t>=1){p.t-=1;p.seg++;p.path[p.seg].glow=1;if(p.seg>=p.path.length-1)return false}
+    const a=p.path[p.seg],b=p.path[p.seg+1];a.hl=1;const mx=(a.x+b.x)/2;D.push([bz(p.t,a.x,mx,mx,b.x),bz(p.t,a.y,a.y,b.y,b.y),p.seg===0?Math.min(1,p.t*5):1]);return true});
+  N.forEach(m=>{
+    if(m.c===0){x.beginPath();x.arc(m.x,m.y,m.r+6+Math.sin(t*1.1+m.ph)*2.5+m.glow*5,0,7);x.fillStyle='rgba(237,28,36,'+(.12+m.glow*.12)+')';x.fill()}
     x.beginPath();x.arc(m.x,m.y,m.r+m.glow*3,0,7);x.fillStyle=m.c===0?'#ED1C24':(m.glow>.05?'rgba(237,28,36,'+(.25+m.glow*.6)+')':(dk?'#1B212B':'#FFFFFF'));x.fill();x.lineWidth=1.5;x.strokeStyle=m.c===0?'#ED1C24':(dk?'#3A4352':'#B4BECB');x.stroke()});
+  x.fillStyle='#ED1C24';D.forEach(d=>{x.globalAlpha=d[2];x.beginPath();x.arc(d[0],d[1],3.4,0,7);x.fill()});x.globalAlpha=1;
   if(run)raf=requestAnimationFrame(frame)}
 const ro=new ResizeObserver(()=>{build();if(!run)frame(performance.now())});ro.observe(c);
 enter.home=()=>{if(!anim){build();frame(performance.now());return}if(!run){run=true;last=performance.now();raf=requestAnimationFrame(frame)}};
@@ -902,9 +907,9 @@ enter.shift=()=>{g.clear();st.classList.add('calc');st.innerHTML='<span class="c
 {
 /* --- tree --- */
 const G=[
- {g:'Safe & reliable|operations',o:'Reduce unplanned downtime',i:['Predictive maintenance','OT cyber uplift'],p:[['EAM release','SAP · S/4HANA'],['Sensor data platform','Non-SAP'],['OT network segmentation','Non-SAP']],e:[['412','sign-offs'],['1,980','test runs'],['146','open defects'],['38','milestones']]},
- {g:'Digital core|modernisation',o:'Retire the legacy ERP',i:['S/4HANA program','Data platform'],p:[['Supply chain release','SAP · S/4HANA'],['Pricing engine','Non-SAP'],['Data platform phase 2','Non-SAP']],e:[['655','sign-offs'],['3,410','test runs'],['212','open defects'],['51','milestones']]},
- {g:'Customer &|market growth',o:'Faster wholesaler ordering',i:['Wholesaler portal','Terminal automation'],p:[['Portal v2','Non-SAP'],['Terminal scheduling','Non-SAP'],['Order-to-cash on S/4','SAP · S/4HANA']],e:[['128','sign-offs'],['760','test runs'],['41','open defects'],['17','milestones']]}];
+ {g:'Safe & reliable|operations',o:'Reduce unplanned|downtime',i:['Predictive maintenance','OT cyber uplift'],p:[['EAM release','SAP · S/4HANA'],['Sensor data platform','Non-SAP'],['OT network segmentation','Non-SAP']],e:[['412','sign-offs'],['1,980','test runs'],['146','open defects'],['38','milestones']]},
+ {g:'Digital core|modernisation',o:'Retire the|legacy ERP',i:['S/4HANA program','Data platform'],p:[['Supply chain release','SAP · S/4HANA'],['Pricing engine','Non-SAP'],['Data platform phase 2','Non-SAP']],e:[['655','sign-offs'],['3,410','test runs'],['212','open defects'],['51','milestones']]},
+ {g:'Customer &|market growth',o:'Faster wholesaler|ordering',i:['Wholesaler portal','Terminal automation'],p:[['Portal v2','Non-SAP'],['Terminal scheduling','Non-SAP'],['Order-to-cash on S/4','SAP · S/4HANA']],e:[['128','sign-offs'],['760','test runs'],['41','open defects'],['17','milestones']]}];
 const svg=$('#modelsvg'),pick=$('#goalPick');let sel=0,timer=0;
 G.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.g.replace('|',' ');b.onclick=()=>{draw(i);stop()};pick.appendChild(b)});
 const COLX=[0,258,516,774,1032],NW=208,NH=58,TOP=64;
@@ -920,7 +925,7 @@ function draw(i){sel=i;$$('button',pick).forEach((b,k)=>b.classList.toggle('on',
   py.forEach((y,k)=>s+=link(COLX[2]+NW,iy[k<2?0:1]+c,COLX[3],y+c,'',.5));
   ey.forEach((y,k)=>py.forEach((p,pi)=>{if((k+pi)%2===0)s+=link(COLX[3]+NW,p+c,COLX[4],y+c,'ev',.8)}));
   G.forEach((gg,k)=>{const [a1,a2]=gg.g.split('|');s+=node(COLX[0],gy[k],a1,a2,k===i?'goal sel':'goal')});
-  s+='<g class="fade" style="animation-delay:.15s">'+node(COLX[1],oy,g.o,'Sample KPI','')+'</g>';
+  s+='<g class="fade" style="animation-delay:.15s">'+node(COLX[1],oy,g.o.split('|')[0],g.o.split('|')[1],'obj')+'</g>';
   g.i.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.35+k*.08)+'s">'+node(COLX[2],iy[k],t,'Program','')+'</g>');
   g.p.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.6+k*.08)+'s">'+node(COLX[3],py[k],t[0],t[1],'')+'</g>');
   g.e.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.95+k*.08)+'s">'+node(COLX[4],ey[k],t[0],t[1],'ev')+'</g>');
@@ -931,22 +936,21 @@ function loop(){stop();if(anim)timer=setInterval(()=>draw((sel+1)%3),6500)}funct
 const RM=[
  {g:'Safe & reliable operations',rows:[
    {n:'Predictive maintenance',t:'SAP + non-SAP',c:'sap',s:.6,e:3.6,m:[[3.4,'']]},
-   {n:'OT cyber uplift',t:'Non-SAP',c:'ns',s:.2,e:2.9,m:[[2.6,'flag']]}]},
+   {n:'OT cyber uplift',t:'Non-SAP',c:'ns',s:.2,e:2.9,m:[[2.6,'']]}]},
  {g:'Digital core modernisation',rows:[
-   {n:'Supply chain release',t:'SAP S/4HANA',c:'sap',s:0,e:3.2,m:[[3.1,'']]},
-   {n:'Pricing engine',t:'Non-SAP',c:'ns',s:1.2,e:3.55,m:[[3.45,'']]},
+   {n:'Supply chain release',t:'SAP S/4HANA',c:'sap',s:0,e:3.15,sl:3.42,m:[[3.08,'']]},
+   {n:'Pricing engine',t:'Non-SAP',c:'ns',s:1.2,e:3.7,m:[[3.36,'flag']]},
    {n:'Data platform',t:'Non-SAP',c:'ns',s:.3,e:4.8,m:[[1.9,'']]}]},
  {g:'Customer & market growth',rows:[
    {n:'Wholesaler portal v2',t:'Non-SAP',c:'ns',s:1.5,e:4.3,m:[[4.2,'']]},
-   {n:'Terminal scheduling',t:'Proposed',c:'prop',s:2.9,e:5.6,m:[]}]}];
-const DEPS=[[2,3.1,3,3.45],[4,1.9,0,2.0]]; // [fromRowIdx, x, toRowIdx, x]
-const BANDS=[['ta',2.35,2.85,'Turnaround'],['fz',3.75,4.08,'Freeze']],TODAY=1.55,SPAN=6;
+   {n:'Terminal scheduling',t:'Non-SAP',c:'ns',s:2.9,e:5.6,m:[[5.4,'']]}]}];
+const DEPS=[[2,3.08,3,3.36]]; // [fromRowIdx, x, toRowIdx, x]
+const TODAY=1.55,SPAN=6;
 const road=$('#road');let rg=group();
-function buildRoad(){let L='<div class="rl"><div class="rhdr"></div>',T='<div class="rt" id="rtcol"><div class="rhdr"><div class="yr" style="grid-column:span 4">This year</div><div class="yr" style="grid-column:span 2;border-left:1px dashed var(--line)">Next year</div>';
+function buildRoad(){let L='<div class="rl"><div class="rhdr"></div>',T='<div class="rt" id="rtcol"><div class="rhdr"><div class="yr" style="grid-column:span 4">2027</div><div class="yr" style="grid-column:span 2;border-left:1px dashed var(--line)">2028</div>';
   ['Q1','Q2','Q3','Q4','Q1','Q2'].forEach(q=>T+='<div class="q">'+q+'</div>');T+='</div>';let ri=0;
   RM.forEach(gr=>{L+='<div class="rg">'+gr.g+'</div>';T+='<div class="rg"></div>';gr.rows.forEach(r=>{L+='<div class="rr"><div>'+r.n+'<small>'+r.t+'</small></div></div>';
-    T+='<div class="rr" data-ri="'+(ri++)+'"><div class="rbar '+r.c+'" style="left:'+(r.s/SPAN*100)+'%;width:'+((r.e-r.s)/SPAN*100)+'%">'+r.n+'</div>'+r.m.map(m=>'<div class="rms '+m[1]+'" style="left:'+(m[0]/SPAN*100)+'%"></div>').join('')+'</div>'})});
-  BANDS.forEach(b=>T+='<div class="band '+b[0]+'" style="left:'+(b[1]/SPAN*100)+'%;width:'+((b[2]-b[1])/SPAN*100)+'%"><b>'+b[3]+'</b></div>');
+    T+='<div class="rr" data-ri="'+(ri++)+'"><div class="rbar '+r.c+'" style="left:'+(r.s/SPAN*100)+'%;width:'+((r.e-r.s)/SPAN*100)+'%">'+r.n+'</div>'+(r.sl?'<div class="rslip" style="left:'+(r.e/SPAN*100)+'%;width:'+((r.sl-r.e)/SPAN*100)+'%"></div>':'')+r.m.map(m=>'<div class="rms '+m[1]+'" style="left:'+(m[0]/SPAN*100)+'%"></div>').join('')+'</div>'})});
   T+='<div class="today" style="left:'+(TODAY/SPAN*100)+'%"></div><svg class="rdep" id="rdep"></svg></div>';road.innerHTML=L+'</div>'+T}
 function deps(){const col=$('#rtcol'),sv=$('#rdep');if(!col)return;const W=col.clientWidth;let h='';
   DEPS.forEach(d=>{const a=$('.rr[data-ri="'+d[0]+'"]',col),b=$('.rr[data-ri="'+d[2]+'"]',col);const x1=d[1]/SPAN*W,y1=a.offsetTop+20,x2=d[3]/SPAN*W,y2=b.offsetTop+20;const my=(y1+y2)/2;
@@ -954,24 +958,24 @@ function deps(){const col=$('#rtcol'),sv=$('#rdep');if(!col)return;const W=col.c
   sv.setAttribute('viewBox','0 0 '+W+' '+col.clientHeight);sv.style.width=W+'px';sv.style.height=col.clientHeight+'px';sv.innerHTML=h}
 function playRoad(){rg.clear();buildRoad();deps();const bars=$$('.rbar',road),ms=$$('.rms',road);
   bars.forEach((b,k)=>rg.at(120+k*110,()=>b.classList.add('grow')));ms.forEach((m,k)=>rg.at(1000+k*90,()=>m.classList.add('on')));
-  rg.at(1500,()=>$$('#rdep path,#rdep circle').forEach(e=>e.classList.add('on')))}
+  rg.at(1500,()=>$$('#rdep path,#rdep circle').forEach(e=>e.classList.add('on')));rg.at(2000,()=>$$('.rslip',road).forEach(e=>e.classList.add('on')))}
 new ResizeObserver(()=>{if($('#rtcol')){deps();$$('#rdep path,#rdep circle').forEach(e=>e.classList.add('on'))}}).observe(road);
 
 /* --- capacity --- */
 const TEAMS=['SAP maintenance','SAP supply chain','ABAP & integration','Data engineering','Cloud & infrastructure','OT & cyber','Testing & QA'];
 const BEFORE=[[70,78,85,96,108,118,112,92,80,74,70,66],[62,70,80,88,104,110,98,86,78,72,68,64],[80,88,96,112,124,128,116,98,90,84,80,76],[55,60,72,84,90,96,102,108,96,88,80,74],[60,62,66,70,74,80,86,92,104,98,82,70],[50,54,58,70,88,112,106,72,60,58,56,54],[40,44,52,66,92,120,126,104,74,60,52,48]];
 const AFTER=[[74,80,88,96,99,98,97,94,90,82,74,68],[66,74,82,90,96,95,93,90,84,76,70,66],[86,92,98,100,101,99,98,97,96,92,88,82],[58,66,78,88,92,95,96,97,94,90,84,78],[62,66,70,76,80,86,90,94,96,94,88,80],[56,62,70,82,92,96,90,80,70,62,58,56],[48,56,66,80,94,98,97,96,88,74,62,54]];
-const MON=['J','F','M','A','M','J','J','A','S','O','N','D'];
+const MON=["Feb '27","Mar '27","Apr '27","May '27","Jun '27","Jul '27","Aug '27","Sep '27","Oct '27","Nov '27","Dec '27","Jan '28"];
 const heat=$('#heat'),capsum=$('#capsum');let lev=0,cg=group();
 function col(v){if(v>110)return['rgba(224,38,45,.78)','#fff'];if(v>100)return['rgba(224,38,45,.32)','var(--ink)'];if(v>=90)return['rgba(217,154,0,.28)','var(--ink)'];if(v>=75)return['rgba(20,150,95,.2)','var(--ink)'];return['var(--bg2)','var(--ink2)']}
 const over=d=>d.flat().filter(v=>v>100).length,peak=d=>Math.max(...d.flat());
-function buildHeat(){let h='<div></div>'+MON.map(m=>'<div class="hh">'+m+'</div>').join('');TEAMS.forEach((t,r)=>{h+='<div class="hl">'+t+'</div>';for(let m=0;m<12;m++)h+='<div class="hc" data-r="'+r+'" data-m="'+m+'"></div>'});heat.innerHTML=h}
+function buildHeat(){let h='<div></div>'+MON.map(m=>'<div class="hh"><b>'+m.split(' ')[0]+'</b> <i>'+m.split(' ')[1]+'</i></div>').join('');TEAMS.forEach((t,r)=>{h+='<div class="hl">'+t+'</div>';for(let m=0;m<12;m++)h+='<div class="hc" data-r="'+r+'" data-m="'+m+'"></div>'});heat.innerHTML=h}
 function paint(data,stagger){$$('.hc',heat).forEach(c=>{const v=data[+c.dataset.r][+c.dataset.m];const f=()=>{const [bg,fg]=col(v);c.style.background=bg;c.style.color=fg;c.textContent=v};if(stagger)cg.at(+c.dataset.m*70,f);else f()})}
 function summary(l){const d=l?AFTER:BEFORE;
   capsum.innerHTML='<div class="cs2"><div class="k">Team-months over capacity</div><div class="v">'+(l?'<s>'+over(BEFORE)+'</s> ':'')+over(d)+'</div><div class="d">'+(l?'down from '+over(BEFORE)+' after levelling':'teams booked beyond 100%')+'</div></div>'+
-  '<div class="cs2"><div class="k">Peak load</div><div class="v">'+(l?'<s>'+peak(BEFORE)+'%</s> ':'')+peak(d)+'%</div><div class="d">'+(l?'one month just over, in integration':'integration team in June')+'</div></div>'+
+  '<div class="cs2"><div class="k">Peak load</div><div class="v">'+(l?'<s>'+peak(BEFORE)+'%</s> ':'')+peak(d)+'%</div><div class="d">'+(l?'one month just over, in integration':"integration team, Jul '27")+'</div></div>'+
   '<div class="cs2"><div class="k">Go-lives moved</div><div class="v">'+(l?'2':'0')+'</div><div class="d">'+(l?'both non-critical, by 3 to 6 weeks':'nothing moved yet')+'</div></div>'+
-  '<div class="cs2"><div class="k">Hard dates</div><div class="v" style="font-size:18px">'+(l?'All kept':'Turnaround, year-end freeze')+'</div><div class="d">'+(l?'turnaround and year-end freeze untouched':'treated as fixed constraints')+'</div></div>'+
+  '<div class="cs2"><div class="k">Critical go-lives</div><div class="v" style="font-size:18px">'+(l?'All kept':'Fixed')+'</div><div class="d">'+(l?'no critical date moved':"treated as dates that can't move")+'</div></div>'+
   '<button class="pbtn '+(l?'':'red')+' capbtn" id="capBtn">'+(l?'↺ Show as planned':'⚖ Level the portfolio')+'</button>';
   $('#capBtn').onclick=()=>setLev(l?0:1,true)}
 function setLev(l,stag){lev=l;$$('#capSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.l===l));$('#capSub').textContent=l?'Load after levelling, as % of capacity':'Planned load by team, as % of capacity';paint(l?AFTER:BEFORE,stag);summary(l)}
