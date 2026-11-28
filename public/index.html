@@ -454,6 +454,108 @@ table.t tr.hl td{background:var(--warn-t)}
 .ask span{color:#9AA3B0;font-size:15.5px}
 .endfoot{margin-top:clamp(30px,6vh,64px);padding-top:20px;border-top:1px solid #1E242E;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#7D8695;flex-wrap:wrap}
 
+
+/* ---------- ECOSYSTEM ---------- */
+.ecogrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);margin-top:clamp(20px,3.5vh,34px);align-items:stretch}
+.ecomap{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(14px,1.8vw,22px);display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,230px);grid-template-rows:auto 1fr auto;gap:12px}
+.ebar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:12.5px;border-radius:12px;padding:10px 14px}
+.ebar b{font-family:var(--hf);font-size:13.5px;margin-right:6px}
+.ebar span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--ink2);white-space:nowrap}
+.ebar.top{background:var(--ink);color:var(--bg)}.ebar.top span{background:transparent;border-color:rgba(255,255,255,.22);color:inherit}
+[data-theme=dark] .ebar.top span{border-color:rgba(0,0,0,.2)}
+.ebar.bot{background:var(--bg2)}
+.elevels{position:relative;display:grid;gap:10px;padding-left:22px}
+.flowline{position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line);border-radius:2px}
+.flowline i{position:absolute;left:-3px;width:8px;height:8px;border-radius:50%}
+.flowline .up{background:var(--red);animation:fup 2.6s linear infinite}
+.flowline .dn{background:var(--ink);animation:fdn 2.6s linear infinite 1.3s}
+@keyframes fup{0%{top:100%;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:0;opacity:0}}
+@keyframes fdn{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.lvl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.lnm b{display:block;font-family:var(--hf);font-size:17px}
+.lnm span{font-size:12px;color:var(--mute)}
+.ags{display:flex;flex-wrap:wrap;gap:8px}
+.ag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--ink);transition:all .25s;text-align:left;line-height:1.25}
+.ag i{width:8px;height:8px;border-radius:50%;flex:none}
+.ag.pf i{background:var(--red)}.ag.pg i{background:var(--ink)}.ag.pj i{background:var(--steel)}.ag.xc i{background:transparent;border:2px solid var(--red);width:9px;height:9px}
+.ag:hover{border-color:var(--ink)}
+.ag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ag.on i{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.ag.lit{border-color:var(--red);box-shadow:0 0 0 3px var(--red-t)}
+.xcut{border:1.5px dashed var(--red);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--red-t)}
+.xcut .xh{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.xcut .ags{flex-direction:column}
+.xcut .ag{width:100%}
+.agd{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(18px,2vw,28px);display:flex;flex-direction:column}
+.agd .lv{font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.agd h3{font-size:clamp(22px,2vw,30px);margin:8px 0 10px;line-height:1.1}
+.agd p.what{font-size:16px;color:var(--ink2);line-height:1.55}
+.agd .ex{margin-top:14px;background:var(--bg2);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink2);font-style:italic}
+.agd .ww{margin-top:16px;font-size:12.5px;color:var(--mute);font-weight:600}
+.agd .wwc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.agd .wwc span{font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:3px 10px}
+.agd .ctl{display:flex;gap:8px;margin-top:auto;padding-top:18px}
+.fadebox{transition:opacity .3s,transform .3s}.fadebox.swap{opacity:0;transform:translateY(6px)}
+
+/* ---------- USE CASES ---------- */
+.ucgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(18px,2.4vw,32px);align-items:start}
+.uclist{display:grid;gap:8px}
+.uc{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;transition:all .25s;align-items:center}
+.uc i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--bg3);display:grid;place-items:center;font-family:var(--hf);font-weight:800;color:var(--mute);transition:all .25s}
+.uc b{display:block;font-family:var(--hf);font-size:16px;line-height:1.2}
+.uc span{font-size:12.5px;color:var(--mute)}
+.uc:hover{border-color:var(--ink)}
+.uc.on{border-color:var(--ink);box-shadow:var(--shadow)}
+.uc.on i{background:var(--red);color:#fff}
+.ucstage{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(18px,2.2vw,30px);min-height:520px}
+.ucv{font-family:var(--hf);font-weight:700;font-size:clamp(22px,2vw,30px);line-height:1.15;letter-spacing:-.01em}
+.ucv em{font-style:normal;color:var(--red)}
+.ucwho{font-size:13px;color:var(--mute);margin-top:6px}
+.trig{margin-top:18px;border:1.5px solid var(--ink);border-radius:14px;padding:12px 16px;font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.trig .by{font-size:11.5px;font-weight:700;color:var(--mute);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding-top:3px}
+.trig .tx{min-height:22px}
+.trig .caret{display:inline-block;width:2px;height:17px;background:var(--red);margin-left:2px;animation:blink 1s steps(1) infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.steps{position:relative;margin-top:14px;display:grid;gap:8px;padding-left:22px}
+.steps::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.stp{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;opacity:0;transform:translateX(-8px);transition:opacity .45s,transform .45s}
+.stp.show{opacity:1;transform:none}
+.stp::before{content:"";position:absolute;left:-19px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--card);border:2px solid var(--red)}
+.stp .ag{pointer-events:none;white-space:nowrap}
+.stp .txt{font-size:14px;color:var(--ink2);line-height:1.45}
+.outc{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--ink);color:var(--bg);display:flex;gap:14px;align-items:center;flex-wrap:wrap;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.outc.show{opacity:1;transform:none}
+.outc .who{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.outc .t{font-size:15px;flex:1;min-width:200px}
+.outc .b{display:flex;gap:8px}
+.outc .b span{font-size:13px;font-weight:600;border-radius:8px;padding:7px 12px;background:var(--red);color:#fff}
+.outc .b span+span{background:transparent;border:1px solid rgba(255,255,255,.3);color:inherit}
+[data-theme=dark] .outc .b span+span{border-color:rgba(0,0,0,.25)}
+.ucctl{display:flex;gap:8px;margin-top:16px;align-items:center}
+
+/* ---------- GOVERNED (overrides) ---------- */
+.tc .q{font-family:var(--hf);font-size:21px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.tc .q::before{content:"?";width:30px;height:30px;border-radius:9px;background:var(--red-t);color:var(--red);display:grid;place-items:center;font-size:15px;flex:none}
+.tc{min-height:0}
+
+/* ---------- PROOF ---------- */
+.cases4{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);gap:14px}
+.cases4 .feat{grid-row:span 3;min-height:0}
+.cases4 .feat .bign div{font-size:clamp(44px,4.4vw,76px)}
+.case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+.case .lb,.case h4{grid-column:1}
+.case .lb{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.case h4{font-size:17px;line-height:1.3;margin:0}
+.case .cn{grid-column:2;grid-row:1/span 2;display:flex;gap:18px;align-items:flex-end}
+.case .cn>div{text-align:center}
+.case .cn b{display:block;font-family:var(--hf);font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1}
+.case .cn small{display:block;font-size:12px;color:var(--mute);margin-top:4px;white-space:nowrap}
+
+.statrow{margin-top:16px;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.statrow .lb{font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;padding-right:10px}
+.statrow b{font-family:var(--hf);font-weight:800;font-size:clamp(26px,2.4vw,36px);display:block;letter-spacing:-.02em;line-height:1.05}
+.statrow div span:not([data-count]){font-size:13.5px;color:var(--ink2)}
+
 /* ---------- keys panel ---------- */
 #keys{position:fixed;right:var(--pad);top:calc(var(--hdr) + 12px);z-index:60;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;width:320px;display:none}
 #keys.open{display:block}
@@ -463,7 +565,9 @@ table.t tr.hl td{background:var(--warn-t)}
 
 /* ---------- responsive ---------- */
 @media(max-width:1100px){
-  #home .wrap,.shiftgrid,.officegrid,.pane,.proof,.capgrid{grid-template-columns:minmax(0,1fr)}
+  #home .wrap,.shiftgrid,.officegrid,.pane,.proof,.capgrid,.ecogrid,.ucgrid{grid-template-columns:minmax(0,1fr)}
+  .cases4{grid-template-columns:minmax(0,1fr)}.cases4 .feat{grid-row:auto}
+  .statrow{grid-template-columns:repeat(2,minmax(0,1fr))}.statrow .lb{grid-column:1/-1}
   .cmp{grid-template-columns:minmax(0,1fr)}.varr{transform:rotate(90deg);height:44px}
   .trustline{display:none}
   .netbox{height:46vh}
@@ -473,6 +577,8 @@ table.t tr.hl td{background:var(--warn-t)}
 @media(max-width:700px){
   :root{--hdr:58px}
   .chips,.shift3{grid-template-columns:minmax(0,1fr)}
+  .ecomap{grid-template-columns:minmax(0,1fr)}.lvl{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.case .cn{grid-column:1;grid-row:auto;margin-top:8px}
+  .uclist{grid-template-columns:minmax(0,1fr)}.stp{grid-template-columns:minmax(0,1fr)}.stp .ag{justify-self:start}
   .heat{grid-template-columns:90px repeat(12,minmax(0,1fr));font-size:10px}.heat .hc{height:30px}.heat .hl{font-size:11px}
   .road{grid-template-columns:110px minmax(0,1fr)}.rr{font-size:12px}.rr small{display:none}.rbar{font-size:0}
   .legend{gap:8px;font-size:11px}
@@ -526,12 +632,12 @@ table.t tr.hl td{background:var(--warn-t)}
       <div class="eyebrow rv"><b>KTern.AI Portfolio</b>&nbsp; · &nbsp;Governance with AI agents</div>
       <h1 class="rv">Every initiative.<em>One line of sight.</em></h1>
       <p class="lede rv">From strategic goals to the evidence on the ground, across SAP and non-SAP work. Monitored continuously by AI agents, so every portfolio call rests on facts, not status reports.</p>
-      <div class="cta rv"><button class="pbtn red" data-go="shift">See how it works <span aria-hidden="true">→</span></button><button class="pbtn" data-go="office">Meet the agents</button></div>
+      <div class="cta rv"><button class="pbtn red" data-go="shift">See how it works <span aria-hidden="true">→</span></button><button class="pbtn" data-go="eco">Meet the agents</button></div>
     </div>
     <div class="netbox rv" aria-label="Evidence from projects rolling up through initiatives to goals">
       <canvas id="net"></canvas>
       <div class="netlbl" style="left:8%">Goals<small>where we're heading</small></div>
-      <div class="netlbl" style="left:36%">Initiatives<small>what we fund</small></div>
+      <div class="netlbl" style="left:36%">Programs<small>how we deliver</small></div>
       <div class="netlbl" style="left:64%">Projects<small>SAP and non-SAP</small></div>
       <div class="netlbl" style="left:92%">Evidence<small>what the work shows</small></div>
     </div>
@@ -589,7 +695,7 @@ table.t tr.hl td{background:var(--warn-t)}
     </div></div>
 
     <div class="view" data-view="road"><div class="vbox">
-      <div class="vhead"><div><h5>Roadmap</h5><div class="sub">Initiatives by goal, against the dates that can't move</div></div><div class="legend"><span><i class="lg sap"></i>SAP</span><span><i class="lg ns"></i>Non-SAP</span><span><i class="lg prop"></i>Proposed</span><span><i class="lg ta"></i>Turnaround</span><span><i class="lg fz"></i>Change freeze</span></div></div>
+      <div class="vhead"><div><h5>Roadmap</h5><div class="sub">Programs by goal, against the dates that can't move</div></div><div class="legend"><span><i class="lg sap"></i>SAP</span><span><i class="lg ns"></i>Non-SAP</span><span><i class="lg prop"></i>Proposed</span><span><i class="lg ta"></i>Turnaround</span><span><i class="lg fz"></i>Change freeze</span></div></div>
       <div class="road" id="road"></div>
       <div class="note rnote"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Flagged on the roadmap</div><b>OT network cutover lands inside the planned turnaround window.</b> Moving it four weeks later clears the window, and nothing downstream moves.</div>
     </div></div>
@@ -610,201 +716,59 @@ table.t tr.hl td{background:var(--warn-t)}
   </div>
 </section>
 
-<!-- ============ OFFICE ============ -->
-<section class="chap" id="office" data-label="AI office">
+<!-- ============ ECOSYSTEM ============ -->
+<section class="chap" id="eco" data-label="AI ecosystem">
   <div class="wrap">
-    <div class="officegrid">
-      <div class="orbitbox rv"><svg id="orbit" viewBox="0 0 600 600" aria-label="Governance cycle with seven agents"></svg></div>
-      <div>
-        <div class="kick rv"><i>03</i>The AI portfolio office</div>
-        <h2 class="rv" style="font-size:clamp(28px,2.8vw,44px)">AI that does the portfolio office's legwork, at every step of the cycle.</h2>
-        <div class="agcard rv" style="margin-top:24px">
-          <div class="fadebox" id="agBox"></div>
-          <div class="ctl"><button class="pbtn" id="agPrev">← Previous</button><button class="pbtn" id="agNext">Next →</button><button class="pbtn" id="agPlay" style="margin-left:auto">❚❚ Pause</button></div>
+    <div class="kick rv"><i>03</i>The AI ecosystem</div>
+    <h2 class="rv">Agents behind every project, program and portfolio.</h2>
+    <p class="lede rv">They read the work, keep plans and RAID current, and prepare the reporting, so people spend their time on delivery and decisions.</p>
+    <div class="ecogrid">
+      <div class="ecomap rv" id="ecoMap">
+        <div class="ebar top"><b>People</b><span>CIO &amp; leadership</span><span>PMO</span><span>Program managers</span><span>Project teams</span><span>Business owners</span></div>
+        <div class="elevels">
+          <div class="flowline" aria-hidden="true"><i class="up"></i><i class="dn"></i></div>
+          <div class="lvl" data-l="pf"><div class="lnm"><b>Portfolio</b><span>for CIO &amp; leadership</span></div><div class="ags"></div></div>
+          <div class="lvl" data-l="pg"><div class="lnm"><b>Program</b><span>for program managers</span></div><div class="ags"></div></div>
+          <div class="lvl" data-l="pj"><div class="lnm"><b>Project</b><span>for project teams</span></div><div class="ags"></div></div>
         </div>
+        <div class="xcut"><div class="xh">Across every level</div><div class="ags"></div></div>
+        <div class="ebar bot"><b>Delivery records</b><span>SAP and non-SAP</span><span>plans &amp; tasks</span><span>sign-offs</span><span>tests &amp; defects</span><span>RAID</span><span>cost</span></div>
+      </div>
+      <div class="agd rv">
+        <div class="fadebox" id="agd"></div>
+        <div class="ctl"><button class="pbtn" id="agPrev">←</button><button class="pbtn" id="agNext">→</button><button class="pbtn" id="agPlay" style="margin-left:auto">❚❚ Pause</button></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ AGENTS ============ -->
-<section class="chap alt" id="agents" data-label="Agents">
+<!-- ============ CASES ============ -->
+<section class="chap alt" id="cases" data-label="Use cases">
   <div class="wrap">
-    <div class="head"><div><div class="kick rv"><i>04</i>Agents at work</div><h2 class="rv">See each agent do the work.</h2></div><div class="illus rv">Product screens are illustrative and use sample data</div></div>
-    <div class="atabs rv" id="atabs"></div>
-
-    <!-- ALIGN -->
-    <div class="pane" data-p="align">
-      <div class="ptxt"><h3>Fund what moves the goals, and see what doesn't.</h3><p class="lede">Every initiative is mapped to your objectives. New requests arrive scored, with a draft business case and a capacity check already done.</p>
-        <ul><li><b>Coverage view:</b> under-invested goals, and spend with no goal behind it. The agent proposes the mapping; your PMO confirms it.</li><li><b>Scored intake:</b> value, fit, risk and capacity, using the same criteria for every request.</li><li><b>Stage gates:</b> approvals routed to the right owners, with an audit trail.</li></ul>
-        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
-      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Strategy &amp; intake</b></div></div>
-        <div class="body">
-          <div><h5>Strategic coverage</h5><div class="sub">Share of portfolio spend by goal</div></div>
-          <div class="cov">
-            <div class="g a"><div class="gt">Safe &amp; reliable operations</div><div class="gm">31% of spend</div><div class="mbar"><i class="grow" data-w="82%" style="background:var(--ok)"></i></div><div class="ini"><span class="dot d-ok"></span>Predictive maintenance</div><div class="ini"><span class="dot d-ok"></span>OT cyber uplift</div></div>
-            <div class="g a"><div class="gt">Digital core modernisation</div><div class="gm">48% of spend</div><div class="mbar"><i class="grow" data-w="95%" style="background:var(--ok)"></i></div><div class="ini"><span class="dot d-warn"></span>S/4HANA program</div><div class="ini"><span class="dot d-ok"></span>Data platform</div></div>
-            <div class="g a"><div class="gt">Customer &amp; market growth</div><div class="gm">16% of spend</div><div class="mbar"><i class="grow" data-w="34%" style="background:var(--warn)"></i></div><div class="ini"><span class="dot d-ok"></span>Wholesaler portal</div><div class="ini" style="color:var(--mute)">"Terminal throughput" objective has no funded work</div></div>
-            <div class="g unl a"><div class="gt">Not linked to any goal</div><div class="gm">5% of spend</div><div class="mbar"><i class="grow" data-w="100%" style="background:var(--risk)"></i></div><div class="ini">Legacy reporting refresh</div><div class="ini">Shared drive migration</div></div>
-          </div>
-          <div class="duo">
-            <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Intake Agent · new request</div><b>Terminal scheduling app.</b> Draft business case ready. It fits <b>Customer &amp; market growth</b> and covers the unfunded "terminal throughput" objective. The integration team is committed at 104% in Q2, so a Q3 start is recommended.<div class="btns"><span class="btn red">Review business case</span><span class="btn">Route to gate 1</span></div></div>
-            <div class="cardin a"><div style="font-weight:700;font-size:13px">Intake score</div><div style="display:flex;align-items:baseline;gap:10px;margin:8px 0 6px"><div class="score"><span data-count="78">0</span><small> / 100</small></div><span class="sub">top quartile this year</span></div><div class="kv"><span>Strategic fit</span><b>High · 2 objectives</b></div><div class="kv"><span>Indicative value</span><b>High · recurring</b></div><div class="kv"><span>Delivery risk</span><b>Moderate · new vendor</b></div><div class="kv" style="border:0"><span>Capacity</span><b>Available from Q3</b></div></div>
-          </div>
-        </div></div>
-    </div>
-
-    <!-- SENSE -->
-    <div class="pane" data-p="sense">
-      <div class="ptxt"><h3>Health computed from the work, not typed in.</h3><p class="lede">Portfolio Sentinel reads delivery signals continuously and sets what teams report beside what the evidence shows. Where the two disagree, that gap is the conversation to have.</p>
-        <ul><li><b>Signals:</b> sign-off aging, test execution and pass rate, defect inflow vs closure, scope churn, milestone drift, cost burn.</li><li><b>Non-SAP too:</b> stories, builds, tickets and releases from Jira, Azure DevOps and ServiceNow.</li><li><b>Early warning:</b> likely slips forecast weeks ahead, each linked to its records.</li></ul>
-        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
-      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Health</b></div></div>
-        <div class="body">
-          <div><h5>Initiative health</h5><div class="sub">What teams report vs what the evidence shows</div></div>
-          <table class="t">
-            <thead><tr><th>Initiative</th><th>Team reports</th><th>Evidence shows</th><th>Signals</th></tr></thead>
-            <tbody>
-            <tr class="a"><td><b>Finance &amp; supply chain release</b><div class="sub">SAP · S/4HANA</div></td><td><span class="vs"><span class="dot d-ok"></span>On track</span></td><td class="ev" data-final='<span class="vs"><span class="dot d-warn"></span>Cutover at risk</span>'><span class="calc"></span></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i><i style="background:var(--risk)"></i><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i></div></td></tr>
-            <tr class="a"><td><b>Terminal automation</b><div class="sub">Non-SAP · Jira</div></td><td><span class="vs"><span class="dot d-ok"></span>On track</span></td><td class="ev" data-final='<span class="vs"><span class="dot d-risk"></span>UAT pass rate 61%</span>'><span class="calc"></span></td><td><div class="sig"><i style="background:var(--risk)"></i><i style="background:var(--warn)"></i><i style="background:var(--risk)"></i><i style="background:var(--ok)"></i><i style="background:var(--risk)"></i></div></td></tr>
-            <tr class="a"><td><b>Predictive maintenance</b><div class="sub">SAP + Azure</div></td><td><span class="vs"><span class="dot d-warn"></span>Some concerns</span></td><td class="ev" data-final='<span class="vs"><span class="dot d-ok"></span>Recovering for 3 weeks</span>'><span class="calc"></span></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--warn)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i></div></td></tr>
-            <tr class="a"><td><b>OT cyber uplift</b><div class="sub">Non-SAP · ServiceNow</div></td><td><span class="vs"><span class="dot d-ok"></span>On track</span></td><td class="ev" data-final='<span class="vs"><span class="dot d-ok"></span>Matches the report</span>'><span class="calc"></span></td><td><div class="sig"><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i><i style="background:var(--ok)"></i></div></td></tr>
-            </tbody>
-          </table>
-          <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Sentinel · early warning</div><b>The finance &amp; supply chain release cutover is likely to slip about 3 weeks.</b> 22% of test cases have run against a 70% plan, and 14 business sign-offs have waited more than 10 days, mostly in one function. <span class="cite">38 test records</span><span class="cite">14 sign-offs</span></div>
-        </div></div>
-    </div>
-
-    <!-- RESOLVE -->
-    <div class="pane" data-p="resolve">
-      <div class="ptxt"><h3>Collisions found before they become incidents.</h3><p class="lede">Projects rarely fail alone. The Dependency Agent reads the systems, plans and rosters behind each project and shows where they touch, including links nobody declared.</p>
-        <ul><li><b>Shared systems:</b> the same SAP processes, objects or interfaces changed by two projects.</li><li><b>Shared people:</b> key experts committed to more than one critical path.</li><li><b>Shared windows:</b> releases, change freezes, turnarounds and management-of-change windows.</li></ul>
-        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
-      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Dependencies</b></div></div>
-        <div class="body">
-          <div class="graph"><svg viewBox="0 0 900 330">
-            <path class="ed" d="M200 60 C320 60 330 165 440 165"/>
-            <path class="ed" id="hotEdge" d="M200 165 L440 165"/>
-            <path class="ed" d="M200 270 C320 270 330 165 440 165"/>
-            <path class="ed amb" d="M580 165 C660 165 650 70 710 70"/>
-            <path class="ed" d="M580 165 C660 165 650 260 710 260"/>
-            <path class="ed amb" d="M200 270 C430 330 600 320 710 260"/>
-            <g class="gn"><rect x="10" y="32" width="190" height="58" rx="10"/><text x="26" y="57">Predictive maint.</text><text class="s" x="26" y="77">SAP + Azure</text></g>
-            <g class="gn" id="hotA"><rect x="10" y="137" width="190" height="58" rx="10"/><text x="26" y="162">Pricing engine</text><text class="s" x="26" y="182">Non-SAP · Jira</text></g>
-            <g class="gn"><rect x="10" y="242" width="190" height="58" rx="10"/><text x="26" y="267">Data platform</text><text class="s" x="26" y="287">Azure DevOps</text></g>
-            <g class="gn" id="hotB"><rect x="440" y="137" width="140" height="58" rx="10"/><text x="456" y="162">S/4 release</text><text class="s" x="456" y="182">SAP · Fin &amp; SC</text></g>
-            <g class="gn"><rect x="710" y="42" width="180" height="58" rx="10"/><text x="726" y="67">Integration team</text><text class="s" x="726" y="87">Shared people</text></g>
-            <g class="gn"><rect x="710" y="232" width="180" height="58" rx="10"/><text x="726" y="257">Release window</text><text class="s" x="726" y="277">Mar 9 – 20</text></g>
-          </svg></div>
-          <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Dependency Agent · critical collision</div><b>The pricing engine and the S/4 release both change pricing condition logic, and their go-lives overlap in the Mar 9–20 window.</b> Neither plan lists the other. Recommended: release pricing after cutover and run 18 shared regression scenarios jointly. <span class="cite">7 shared objects</span><span class="cite">2 release plans</span><div class="btns"><span class="btn red">Assign to both owners</span><span class="btn">Model in Scenario Agent</span></div></div>
-        </div></div>
-    </div>
-
-    <!-- DECIDE -->
-    <div class="pane" data-p="decide">
-      <div class="ptxt"><h3>Ask "what if", and see the whole portfolio respond.</h3><p class="lede">Describe a change in plain language. The Scenario Agent models its effect on capacity, timelines, cost and benefits, and lays the options side by side for the SteerCo.</p>
-        <ul><li><b>Accelerate, pause or stop:</b> each option shows what it frees and what it costs.</li><li><b>Hard dates respected:</b> turnarounds, regulatory deadlines and change freezes are fixed constraints.</li><li><b>One click to SteerCo:</b> the chosen options go straight into the decision pack.</li></ul>
-        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
-      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Scenarios</b></div></div>
-        <div class="body">
-          <div class="prompt"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span><span><span id="typeTarget"></span><span class="caret"></span></span></div>
-          <div class="opts">
-            <div class="opt pick a"><h6>A · Shift data platform phase 2 <span class="rec">Recommended</span></h6><div class="imp"><span>Predictive maintenance go-live</span><b>Q3 → Q2</b></div><div class="imp"><span>Benefit pulled forward</span><b>+1 quarter</b></div><div class="imp"><span>Data platform phase 2</span><b>slips 6 weeks</b></div><div class="imp" style="border:0"><span>Integration team peak</span><b>98% of capacity</b></div></div>
-            <div class="opt a"><h6>B · Add partner capacity</h6><div class="imp"><span>Predictive maintenance go-live</span><b>Q3 → Q2</b></div><div class="imp"><span>Benefit pulled forward</span><b>+1 quarter</b></div><div class="imp"><span>Additional cost</span><b>Partner team, 2 quarters</b></div><div class="imp" style="border:0"><span>Integration team peak</span><b>118% in Q1</b></div></div>
-          </div>
-          <div class="opts">
-            <div class="cardin a"><div style="font-weight:700;font-size:13px">Integration team load · option B</div><div class="capw"><div class="lim"></div><div class="b" data-h="58%"></div><div class="b" data-h="66%"></div><div class="b over" data-h="84%"></div><div class="b over" data-h="92%"></div><div class="b" data-h="62%"></div><div class="b" data-h="55%"></div></div><div class="capl"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div></div>
-            <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Scenario Agent</div>Option A delivers the same benefit at no added cost. No regulatory or turnaround date in the current plan is affected; confirm with turnaround planning before committing.<div class="btns"><span class="btn red">Add to SteerCo</span><span class="btn">Compare more</span></div></div>
-          </div>
-        </div></div>
-    </div>
-
-    <!-- REPORT -->
-    <div class="pane" data-p="report">
-      <div class="ptxt"><h3>The SteerCo pack, built from live data in one click.</h3><p class="lede">The SteerCo Agent puts portfolio health, decisions needed, risks and benefits into your SteerCo format. After the meeting it records the decisions and assigns the actions.</p>
-        <ul><li><b>Download as PowerPoint or PDF,</b> in your template and level of detail.</li><li><b>Decisions first:</b> the pack opens with what needs a call, not with status.</li><li><b>Closes the loop:</b> minutes, a decision log and assigned actions, all tracked.</li></ul>
-        <div class="ctl"><button class="pbtn red" data-replay><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Generate again</button></div></div>
-      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>SteerCo</b></div></div>
-        <div class="body">
-          <div class="rep">
-            <div><h5>Draft pack · monthly SteerCo</h5><div class="sub" style="margin-bottom:12px" id="repStatus">Ready to generate</div>
-              <div class="thumbs">
-                <div class="th a"><div class="rd"></div><div class="tt">Decisions required</div><div style="font-size:12.5px;line-height:1.6;color:var(--ink2)">1 · Pricing release sequencing<br>2 · Predictive maintenance: option A<br>3 · Terminal scheduling: gate 1</div></div>
-                <div class="th a"><div class="tt">Portfolio at a glance</div><div class="kp"><div>2/3<small>goals on plan</small></div><div>2<small>at risk</small></div><div>+1Q<small>benefit earlier</small></div></div></div>
-                <div class="th a"><div class="tt">Risks &amp; collisions</div><div class="ln" style="width:88%"></div><div class="ln" style="width:64%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:52%"></div></div>
-                <div class="th a"><div class="tt">Benefits vs plan</div><div style="display:flex;align-items:flex-end;gap:6px;height:66px"><div style="flex:1;height:64%;background:var(--steel-t);border-radius:3px"></div><div style="flex:1;height:96%;background:var(--steel);border-radius:3px"></div><div style="flex:1;height:52%;background:var(--steel-t);border-radius:3px"></div><div style="flex:1;height:84%;background:var(--steel);border-radius:3px"></div><div style="flex:1;height:44%;background:var(--red);border-radius:3px"></div></div></div>
-              </div></div>
-            <div class="cardin"><div style="font-family:var(--hf);font-weight:700">Generate SteerCo pack</div>
-              <div class="fmt"><span class="on">PPTX</span><span>PDF</span><span>Brief</span></div>
-              <div class="ck"><i></i>Health computed from live records</div>
-              <div class="ck"><i></i>Collisions and risks ranked</div>
-              <div class="ck"><i></i>3 decisions drafted with options</div>
-              <div class="ck"><i></i>Every number linked to its source</div>
-              <div style="display:grid;gap:8px;margin-top:12px"><span class="btn red dl">⤓ Download SteerCo pack</span><span class="btn" style="justify-content:center">Send to SteerCo members</span></div></div>
-          </div>
-        </div></div>
-    </div>
-
-    <!-- ASK -->
-    <div class="pane" data-p="ask">
-      <div class="ptxt"><h3>A portfolio you can question, with answers that show their evidence.</h3><p class="lede">Portfolio Copilot works across every agent. Ask in plain language and get a sourced answer. Every Monday a brief is waiting, written by the agents.</p>
-        <ul><li><b>Sourced answers:</b> each claim links to the agent and records behind it.</li><li><b>From question to action:</b> drafts the follow-up, and you approve before anything is sent.</li><li><b>The Monday brief:</b> decisions due, movements and confirmed benefits.</li></ul>
-        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
-      <div class="askgrid">
-        <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · <b>Copilot</b></div></div>
-          <div class="body chat">
-            <div class="msg u a">Which initiatives behind "Digital core modernisation" are at risk this quarter, and why?</div>
-            <div class="msg b a">Two of five need attention:<ol><li><b>Finance &amp; supply chain release:</b> cutover is likely to slip about 3 weeks. Test execution is at 22% against a 70% plan. <span class="cite">Sentinel</span></li><li><b>Pricing engine:</b> overlaps with that release on pricing logic in the March window. <span class="cite">Dependency</span></li></ol>Sequencing the pricing release after cutover resolves the second at no added cost.</div>
-            <div class="msg u a">Draft a note to both owners asking for a joint recovery plan by Friday.</div>
-            <div class="msg b a" style="color:var(--mute)">Drafted for your review: two recipients, evidence attached, action logged. <span class="btn red" style="margin-left:6px;padding:5px 11px">Review &amp; send</span></div>
-          </div></div>
-        <div class="brief a"><h6>Monday portfolio brief</h6><div class="s">Written by the agents · ready at 7:00</div>
-          <div class="it"><span class="dot d-risk"></span><div><b>1 decision this week:</b> pricing release sequencing, before the Mar 9 window.</div></div>
-          <div class="it"><span class="dot d-warn"></span><div><b>Release test execution</b> is up 9 points in a week, but still well short of plan.</div></div>
-          <div class="it"><span class="dot d-ok"></span><div><b>Predictive maintenance</b> has recovered after three weeks of gains.</div></div>
-          <div class="it"><span class="dot d-st"></span><div><b>2 new requests</b> scored and waiting for gate 1.</div></div>
-          <div class="it"><span class="dot d-ok"></span><div><b>Licence right-sizing</b> benefits confirmed for another month.</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- REALISE -->
-    <div class="pane" data-p="realise">
-      <div class="ptxt"><h3>Value tracking starts at go-live.</h3><p class="lede">Each initiative carries the benefits that justified it. The Value Agent tracks them against operational and financial data after go-live, and finds the cause when they fall short.</p>
-        <ul><li><b>Planned vs realised</b> for every initiative, rolled up by goal.</li><li><b>Root cause when value lags:</b> adoption, a workaround or a scope gap.</li><li><b>Feeds intake:</b> actual results calibrate future business cases.</li></ul>
-        <div class="ctl"><button class="pbtn" data-replay>↻ Replay</button></div></div>
-      <div class="app"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="crumb">KTern.AI · Portfolio / <b>Value</b></div></div>
-        <div class="body">
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><div><h5>Benefits realisation</h5><div class="sub">Bar = realised · line = plan to date</div></div><div style="text-align:right"><div class="score" style="font-size:38px"><span data-count="84">0</span>%</div><div class="sub">of planned benefits realised to date</div></div></div>
-          <div>
-            <div class="vrow"><b>Procurement automation</b><div class="vbar"><div class="pl" style="width:70%"></div><div class="re grow" data-w="45%" style="background:var(--warn)"></div></div><div class="vnum"><span data-count="64">0</span>%</div></div>
-            <div class="vrow"><b>Invoice processing on S/4</b><div class="vbar"><div class="pl" style="width:60%"></div><div class="re grow" data-w="66%" style="background:var(--ok)"></div></div><div class="vnum"><span data-count="110">0</span>%</div></div>
-            <div class="vrow"><b>Wholesaler portal</b><div class="vbar"><div class="pl" style="width:50%"></div><div class="re grow" data-w="48%" style="background:var(--ok)"></div></div><div class="vnum"><span data-count="96">0</span>%</div></div>
-            <div class="vrow"><b>Licence right-sizing</b><div class="vbar"><div class="pl" style="width:80%"></div><div class="re grow" data-w="86%" style="background:var(--ok)"></div></div><div class="vnum"><span data-count="108">0</span>%</div></div>
-            <div class="vrow"><b>Maintenance planning</b><div class="vbar"><div class="pl" style="width:40%"></div><div class="re grow" data-w="34%" style="background:var(--ok)"></div></div><div class="vnum"><span data-count="85">0</span>%</div></div>
-          </div>
-          <div class="note a"><div class="who"><span class="spark"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>Value Agent · why procurement automation lags</div>A large share of purchase requests in some business units still bypasses the new workflow. Bringing them onto it recovers most of the shortfall with no new build. <span class="cite">usage data</span><span class="cite">PO volumes</span></div>
-        </div></div>
+    <div class="head"><div><div class="kick rv"><i>04</i>Agents working together</div><h2 class="rv">The value is in what the agents do together.</h2></div><div class="illus rv">Illustrative scenarios with sample data</div></div>
+    <div class="ucgrid">
+      <div class="uclist rv" id="uclist"></div>
+      <div class="ucstage rv" id="ucstage"></div>
     </div>
   </div>
 </section>
 
 <!-- ============ TRUST ============ -->
-<section class="chap" id="trust" data-label="Trust">
+<section class="chap" id="trust" data-label="Governed AI">
   <div class="wrap">
-    <div class="head"><div><div class="kick rv"><i>05</i>Trust &amp; control</div><h2 class="rv">Agents recommend. People decide. Everything is traceable.</h2></div></div>
+    <div class="head"><div><div class="kick rv"><i>05</i>Governed by design</div><h2 class="rv">Agents do the legwork. People make the calls. Everything stays traceable.</h2></div></div>
     <div class="flow rv" id="flow"><div class="tok" id="tok"></div>
-      <div class="fs"><div class="c">1</div><b>Agent detects</b><span>from live delivery records</span></div>
-      <div class="fs"><div class="c">2</div><b>Agent recommends</b><span>with its evidence attached</span></div>
-      <div class="fs h"><div class="c">3</div><b>Owner decides</b><span>nothing moves without them</span></div>
-      <div class="fs"><div class="c">4</div><b>Action tracked</b><span>in the decision log</span></div>
-      <div class="fs"><div class="c">5</div><b>Outcome learned</b><span>sharpens the next call</span></div>
+      <div class="fs"><div class="c">1</div><b>Understand</b><span>reads plans, records and conversations</span></div>
+      <div class="fs"><div class="c">2</div><b>Accelerate</b><span>drafts updates, plans and reports</span></div>
+      <div class="fs"><div class="c">3</div><b>Govern</b><span>checks gates, RAID and compliance</span></div>
+      <div class="fs h"><div class="c">4</div><b>People decide</b><span>approve, adjust or reject</span></div>
+      <div class="fs"><div class="c">5</div><b>Traceable</b><span>every step logged with its evidence</span></div>
     </div>
     <div class="tcards">
-      <div class="tc rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h4>Human-gated by design</h4><p>No agent approves a gate, changes a plan or sends a message on its own. Every action waits for its owner.</p></div>
-      <div class="tc rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div><h4>Every answer shows its sources</h4><p>Each flag, forecast and figure links to the records behind it. If it can't be traced, it isn't shown.</p></div>
-      <div class="tc rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h4>Enterprise-grade access</h4><p>Single sign-on, role-based views from CIO to project, and a full audit trail of every decision and recommendation.</p></div>
-      <div class="tc rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></div><h4>Your data, your boundary</h4><p>Hosting region, AI model provider and data retention documented for your cyber and third-party risk review.</p></div>
+      <div class="tc rv"><div class="q">Who approves?</div><p>No agent approves a gate, changes a baseline or messages a stakeholder without its owner's confirmation.</p></div>
+      <div class="tc rv"><div class="q">Can I trust the answer?</div><p>Every flag, forecast and figure links to the records behind it. If it can't be traced, it isn't shown.</p></div>
+      <div class="tc rv"><div class="q">Who sees what?</div><p>Single sign-on and role-based views, from the CIO down to the project team, with a full audit trail.</p></div>
+      <div class="tc rv"><div class="q">Where does our data go?</div><p>Hosting region, AI model provider and data retention documented for your cyber and third-party risk review.</p></div>
     </div>
     <div class="tools2 rv"><span class="lbl">Reads from the tools teams already use:</span><span class="pill">SAP S/4HANA &amp; ECC</span><span class="pill">SAP Cloud ALM</span><span class="pill">Jira</span><span class="pill">Azure DevOps</span><span class="pill">ServiceNow</span><span class="pill">Microsoft Project</span><span class="pill">Smartsheet</span></div>
   </div>
@@ -813,22 +777,23 @@ table.t tr.hl td{background:var(--warn-t)}
 <!-- ============ PROOF ============ -->
 <section class="chap alt" id="proof" data-label="Proof">
   <div class="wrap">
-    <div class="head"><div><div class="kick rv"><i>06</i>Proof</div><h2 class="rv">Portfolio AI starts from evidence that already exists.</h2></div></div>
-    <div class="proof">
+    <div class="head"><div><div class="kick rv"><i>06</i>Proof</div><h2 class="rv">Already governing complex, multi-wave and multi-vendor transformations.</h2></div><div class="illus rv">Customer names withheld</div></div>
+    <div class="cases4">
       <div class="feat rv">
-        <div class="lb">US downstream energy · SAP transformation</div>
+        <div class="lb">Multi-wave SAP transformation</div>
         <h3>Eight waves governed on one platform, with one source of truth.</h3>
         <p>Workshops, sign-offs, testing and cutover readiness for every wave ran on KTern. Each wave started from the evidence and lessons of the one before.</p>
-        <div class="bign"><div><span data-count="8">0</span><small>waves governed</small></div><div><span data-count="250">0</span><small>members on one platform</small></div><div>1<small>source of truth</small></div></div>
+        <div class="bign"><div><span data-count="8">0</span><small>waves</small></div><div><span data-count="250">0</span><small>members on one platform</small></div><div><span data-count="1500" data-fmt="k">0</span>+<small>sign-offs</small></div></div>
       </div>
-      <div class="stats">
-        <div class="lb rv">Across KTern customers</div>
-        <div class="stat rv"><b><span data-count="600000" data-fmt="k">0</span>+</b><span>work items tracked in enterprise programs</span></div>
-        <div class="stat rv"><b><span data-count="110000" data-fmt="k">0</span>+</b><span>test cases captured for continuous UAT</span></div>
-        <div class="stat rv"><b><span data-count="4000" data-fmt="k">0</span>+</b><span>sign-off items driven by workflow</span></div>
-        <div class="stat rv"><b><span data-count="3000" data-fmt="k">0</span>+</b><span>live users across SAP programs</span></div>
-        <div class="more rv">More customer references available on request</div>
-      </div>
+      <div class="case rv"><div class="lb">Public sector · multi-entity rollout</div><h4>Ten entities rolled out and governed on one platform.</h4><div class="cn"><div><b><span data-count="10">0</span></b><small>entities</small></div></div></div>
+      <div class="case rv"><div class="lb">Multi-vendor transformation</div><h4>Three entities, three delivery partners and the customer, working in one place.</h4><div class="cn"><div><b>3</b><small>entities</small></div><div><b>4</b><small>organisations</small></div><div><b>18</b><small>months running</small></div></div></div>
+      <div class="case rv"><div class="lb">Two-wave transformation</div><h4>Two waves over two years, run on KTern from start to finish.</h4><div class="cn"><div><b>2</b><small>waves</small></div><div><b>2</b><small>years</small></div></div></div>
+    </div>
+    <div class="statrow rv"><span class="lb">Across KTern customers</span>
+      <div><b><span data-count="50">0</span>+</b><span>portfolios</span></div>
+      <div><b><span data-count="250">0</span>+</b><span>projects</span></div>
+      <div><b><span data-count="3000" data-fmt="k">0</span>+</b><span>users across programs</span></div>
+      <div><b><span data-count="600">0</span>K+</b><span>work items</span></div>
     </div>
   </div>
 </section>
@@ -945,7 +910,7 @@ function node(x,y,t1,t2,cls){return '<g class="nd '+cls+'"><rect x="'+x+'" y="'+
 function ys(n,h){const gap=(h-n*NH)/(n+1);return Array.from({length:n},(_,i)=>TOP+gap+(i*(NH+gap)))}
 function link(x1,y1,x2,y2,cls,d){const mx=(x1+x2)/2;const len=Math.round(Math.hypot(x2-x1,y2-y1)*1.15);return '<path class="lk '+cls+'" style="--len:'+len+';animation-delay:'+d+'s" d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'"/>'}
 function draw(i){sel=i;$$('button',pick).forEach((b,k)=>b.classList.toggle('on',k===i));const g=G[i],H=400;let s='';
-  [['Goal','board-level direction'],['Objective','measurable KPI'],['Initiatives','what we fund'],['Projects','SAP and non-SAP'],['Evidence','from the work itself']].forEach((h,k)=>{s+='<text class="colh" x="'+COLX[k]+'" y="22">'+h[0]+'</text><text class="colh2" x="'+COLX[k]+'" y="42">'+h[1]+'</text>'});
+  [['Goal','board-level direction'],['Objective','measurable KPI'],['Programs','how we deliver'],['Projects','SAP and non-SAP'],['Evidence','from the work itself']].forEach((h,k)=>{s+='<text class="colh" x="'+COLX[k]+'" y="22">'+h[0]+'</text><text class="colh2" x="'+COLX[k]+'" y="42">'+h[1]+'</text>'});
   const gy=ys(3,H),oy=ys(1,H)[0],iy=ys(2,H),py=ys(3,H),ey=ys(4,H),c=NH/2;
   s+=link(COLX[0]+NW,gy[i]+c,COLX[1],oy+c,'',0);
   iy.forEach(y=>s+=link(COLX[1]+NW,oy+c,COLX[2],y+c,'',.25));
@@ -953,7 +918,7 @@ function draw(i){sel=i;$$('button',pick).forEach((b,k)=>b.classList.toggle('on',
   ey.forEach((y,k)=>py.forEach((p,pi)=>{if((k+pi)%2===0)s+=link(COLX[3]+NW,p+c,COLX[4],y+c,'ev',.8)}));
   G.forEach((gg,k)=>{const [a1,a2]=gg.g.split('|');s+=node(COLX[0],gy[k],a1,a2,k===i?'goal sel':'goal')});
   s+='<g class="fade" style="animation-delay:.15s">'+node(COLX[1],oy,g.o,'Sample KPI','')+'</g>';
-  g.i.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.35+k*.08)+'s">'+node(COLX[2],iy[k],t,'Initiative','')+'</g>');
+  g.i.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.35+k*.08)+'s">'+node(COLX[2],iy[k],t,'Program','')+'</g>');
   g.p.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.6+k*.08)+'s">'+node(COLX[3],py[k],t[0],t[1],'')+'</g>');
   g.e.forEach((t,k)=>s+='<g class="fade" style="animation-delay:'+(.95+k*.08)+'s">'+node(COLX[4],ey[k],t[0],t[1],'ev')+'</g>');
   svg.innerHTML=s;$$('.nd.goal',svg).forEach((n,k)=>{n.style.cursor='pointer';n.onclick=()=>{draw(k);stop()}})}
@@ -1039,55 +1004,70 @@ enter.model=()=>openView(curV);leave.model=()=>{stop();rg.clear();cg.clear()};
 window.__views={next:()=>openView(V[(V.indexOf(curV)+1)%4]),prev:()=>openView(V[(V.indexOf(curV)+3)%4]),replay:()=>openView(curV)};
 }
 
-/* ---------- OFFICE ---------- */
+/* ---------- ECOSYSTEM ---------- */
 {
-const A=[
- {v:'Align',n:'Strategy Alignment Agent',w:'Links every initiative to a goal. It flags spend with no objective behind it, and objectives with no work behind them.',r:'Initiatives, objectives, budgets',p:'A coverage view and a proposed mapping',d:'Confirm the mapping and act on unlinked spend'},
- {v:'Prioritise',n:'Intake Agent',w:'Drafts the business case for new demand and scores it against goals, value, risk and capacity, using the same criteria every time.',r:'New requests, capacity plans, goal weights',p:'A scored request with a draft business case',d:'Pass or hold at the stage gate'},
- {v:'Sense',n:'Portfolio Sentinel',w:'Computes health from delivery evidence and warns weeks before a milestone is likely to slip.',r:'Sign-offs, tests, defects, milestones, cost',p:'Evidence-based health and early warnings',d:'Where to intervene, and with whom'},
- {v:'Resolve',n:'Dependency Agent',w:'Finds collisions between projects: shared systems, people, release windows, turnarounds and vendors, including ones nobody declared.',r:'System changes, rosters, release calendars',p:'Ranked collisions with a recommended fix',d:'Sequencing and ownership'},
- {v:'Decide',n:'Scenario Agent',w:'Models "what if" trade-offs and shows the knock-on effects across the portfolio before you commit.',r:'Plans, capacity, benefits, hard dates',p:'Side-by-side options with consequences',d:'Which option goes to the SteerCo'},
- {v:'Report',n:'SteerCo Agent',w:'Builds the SteerCo pack from live data in one click, then records the decisions and assigns the actions.',r:'Everything the other agents produce',p:'A decisions-first pack, minutes and an action log',d:'The calls in the room'},
- {v:'Realise',n:'Value Agent',w:'Tracks benefits after go-live against the business case that funded them, and explains any shortfall.',r:'Benefit plans, operational and financial data',p:'Planned vs realised, with root causes',d:'Adoption pushes, and calibration of future cases'}];
-const svg=$('#orbit'),box=$('#agBox');const CX=300,CY=300,RR=220,C=2*Math.PI*RR;let a=0,playing=true,timer=0;
-let s='<circle class="ring" cx="300" cy="300" r="'+RR+'"/><circle class="ringp" id="ringp" cx="300" cy="300" r="'+RR+'" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" transform="rotate(-90 300 300)"/>';
-s+='<g class="core"><circle cx="300" cy="300" r="92"/><text x="300" y="292" font-size="22">Portfolio</text><text x="300" y="318" font-size="22">Copilot</text><text x="300" y="342" font-size="12" style="font-family:Inter;font-weight:500;opacity:.6">ask across all agents</text></g>';
-A.forEach((ag,i)=>{const t=-Math.PI/2+i*2*Math.PI/7,x=CX+RR*Math.cos(t),y=CY+RR*Math.sin(t);const lx=CX+(RR+58)*Math.cos(t),ly=CY+(RR+58)*Math.sin(t)+4;
-  s+='<g class="an" data-i="'+i+'"><circle cx="'+x+'" cy="'+y+'" r="28"/><text class="num" x="'+x+'" y="'+(y+5)+'">'+(i+1)+'</text><text class="v" x="'+lx+'" y="'+ly+'">'+ag.v+'</text></g>'});
-svg.innerHTML=s;
-function set(i){a=(i+7)%7;const ag=A[a];$$('.an',svg).forEach((g,k)=>{g.classList.toggle('on',k===a);g.classList.toggle('done',k<a)});
-  $('#ringp').style.strokeDashoffset=C*(1-(a)/7);
-  box.classList.add('swap');setTimeout(()=>{box.innerHTML='<div class="stage">Step '+(a+1)+' of the cycle · '+ag.v+'</div><h3>'+ag.n+'</h3><p class="what">'+ag.w+'</p><dl><dt>Reads</dt><dd>'+ag.r+'</dd><dt>Produces</dt><dd>'+ag.p+'</dd><dt>You decide</dt><dd>'+ag.d+'</dd></dl>';box.classList.remove('swap')},anim?220:0)}
-$$('.an',svg).forEach(g=>g.onclick=()=>{set(+g.dataset.i);pause()});
-function loop(){clearInterval(timer);if(playing&&anim)timer=setInterval(()=>set(a+1),4200)}
+const AG=[
+ ['pf','Portfolio Intelligence Agent','Answers any question about the portfolio and monitors health across every program, with the evidence behind each answer.','"Which programs put Q3 go-lives at risk, and why?"',['Program Intelligence','RAID','Reporting']],
+ ['pf','Portfolio Planning Agent','Models scenarios and levels capacity across programs, keeping turnarounds, freezes and regulatory dates fixed.','"What happens if we bring predictive maintenance forward a quarter?"',['Program Planning','Value Realisation']],
+ ['pf','Value Realisation Agent','Tracks benefits after go-live against the business case, and finds the cause when value lags.','"Procurement automation is at 64% of plan. Adoption is the gap."',['Portfolio Intelligence','Reporting']],
+ ['pg','Program Intelligence Agent','Rolls up health across a program\'s projects and shows where the program is really heading.','"Wave 3 is on plan; wave 4 testing is falling behind."',['Project Intelligence','Dependency','RAID']],
+ ['pg','Dependency Agent','Finds interdependencies across projects and programs: shared systems, people, release windows and vendors.','"Two projects change pricing logic in the same release window."',['Program Planning','Stakeholder']],
+ ['pg','Program Planning Agent','Keeps the integrated plan, milestones and release windows consistent across projects.','"Sequencing pricing after cutover keeps both milestones."',['Project Planning','Dependency']],
+ ['pj','Project Intelligence Agent','Talk to your project: health, risks, dependencies and what changed since yesterday.','"What is blocking the finance stream this week?"',['Task Update','RAID','Program Intelligence']],
+ ['pj','Project Planning Agent','Drafts plans from your methodology and scope, then re-plans when reality moves.','"Draft the explore-phase plan for the EAM release."',['Program Planning','Task Update']],
+ ['pj','Task Update Agent','Turns plain-language updates into task, status and RAID changes. No forms, no chasing.','"Mapping done. Blocked on master data until Thursday."',['RAID','Project Intelligence','Stakeholder']],
+ ['xc','RAID Agent','Identifies and forecasts risks, assumptions, issues and dependencies from the work itself, and suggests the next action.','"Sign-off aging and test lag point to a 3-week cutover slip."',['Project Intelligence','Program Intelligence','Stakeholder']],
+ ['xc','Reporting Agent','Builds SteerCo and leadership reports from live data in your template, as PowerPoint or PDF.','"Prepare the December SteerCo pack."',['Portfolio Intelligence','RAID','Value Realisation']],
+ ['xc','PMO Audit Agent','Checks every project against your governance rules: gates, sign-offs, artefacts and overdue actions.','"3 projects are missing gate-2 sign-offs."',['Stakeholder','Reporting']],
+ ['xc','Stakeholder Agent','Collaborates with people: follow-ups, nudges, meeting minutes and decision capture.','"Sent the Finance lead the context and the date needed."',['RAID','Task Update','Reporting']]];
+const LV={pf:'Portfolio level',pg:'Program level',pj:'Project level',xc:'Across every level'};
+const map=$('#ecoMap'),box=$('#agd');let a=0,playing=true,timer=0;
+AG.forEach((g,i)=>{const b=document.createElement('button');b.className='ag '+g[0];b.innerHTML='<i></i>'+g[1].replace(' Agent','');b.onclick=()=>{set(i);pause()};
+  (g[0]==='xc'?$('.xcut .ags',map):$('.lvl[data-l="'+g[0]+'"] .ags',map)).appendChild(b);g.el=b});
+function set(i){a=(i+AG.length)%AG.length;const g=AG[a];AG.forEach((x,k)=>x.el.classList.toggle('on',k===a));
+  AG.forEach(x=>x.el.classList.toggle('lit',g[4].some(w=>x[1].startsWith(w))));
+  box.classList.add('swap');setTimeout(()=>{box.innerHTML='<div class="lv">'+LV[g[0]]+'</div><h3>'+g[1]+'</h3><p class="what">'+g[2]+'</p><div class="ex">'+g[3]+'</div><div class="ww">Works with</div><div class="wwc">'+g[4].map(w=>'<span>'+w+'</span>').join('')+'</div>';box.classList.remove('swap')},anim?200:0)}
+function loop(){clearInterval(timer);if(playing&&anim)timer=setInterval(()=>set(a+1),4000)}
 function pause(){playing=false;clearInterval(timer);$('#agPlay').textContent='▶ Play'}
 function play(){playing=true;$('#agPlay').textContent='❚❚ Pause';loop()}
 $('#agPrev').onclick=()=>{set(a-1);pause()};$('#agNext').onclick=()=>{set(a+1);pause()};$('#agPlay').onclick=()=>playing?pause():play();
-set(0);enter.office=()=>{if(playing)loop()};leave.office=()=>clearInterval(timer);
-window.__office={toggle:()=>playing?pause():play(),next:()=>{set(a+1);pause()},prev:()=>{set(a-1);pause()}};
+set(0);enter.eco=()=>{if(playing)loop()};leave.eco=()=>clearInterval(timer);
+window.__eco={toggle:()=>playing?pause():play(),next:()=>{set(a+1);pause()},prev:()=>{set(a-1);pause()}};
 }
 
-/* ---------- AGENTS ---------- */
+/* ---------- USE CASES ---------- */
 {
-const T=[['align','Align','Strategy Alignment + Intake'],['sense','Sense','Portfolio Sentinel'],['resolve','Resolve','Dependency Agent'],['decide','Decide','Scenario Agent'],['report','Report','SteerCo Agent'],['ask','Ask','Portfolio Copilot'],['realise','Realise','Value Agent']];
-const tabs=$('#atabs');let curT=0;const g=group();
-T.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML='<i>'+(i+1)+'</i>'+t[1]+'<span class="sb">· '+t[2]+'</span>';b.title=t[2];b.onclick=()=>open(i);tabs.appendChild(b)});
-function reset(p){$$('.show,.done,.ready,.drawn,.hot',p).forEach(e=>e.classList.remove('show','done','ready','drawn','hot'));$$('.grow',p).forEach(e=>e.style.width='0');$$('.capw .b',p).forEach(e=>e.style.height='0');$$('[data-count]',p).forEach(e=>e.textContent='0');$$('.ev',p).forEach(e=>e.innerHTML='<span class="calc"></span>');const tt=$('#typeTarget',p);if(tt)tt.textContent=''}
-function seqShow(els,start,step){els.forEach((e,k)=>g.at(start+k*step,()=>e.classList.add('show')))}
-const PLAY={
- align(p){const gs=$$('.cov .g',p);seqShow(gs,100,140);g.at(500,()=>$$('.grow',p).forEach(e=>e.style.width=e.dataset.w));const [n,c]=$$('.duo>*',p);g.at(1200,()=>c.classList.add('show'));g.at(1300,()=>countTo($('[data-count]',c),78,1200));g.at(1900,()=>n.classList.add('show'))},
- sense(p){const rows=$$('tbody tr',p);seqShow(rows,100,180);rows.forEach((r,k)=>{const ev=$('.ev',r);g.at(1000+k*420,()=>ev.innerHTML=ev.dataset.final)});g.at(1000+rows.length*420+200,()=>$('.note',p).classList.add('show'))},
- resolve(p){const eds=$$('.ed',p);eds.forEach((e,k)=>g.at(150+k*220,()=>e.classList.add('drawn')));g.at(1800,()=>{$('#hotEdge',p).classList.add('hot');$('#hotA',p).classList.add('hot');$('#hotB',p).classList.add('hot')});g.at(2400,()=>$('.note',p).classList.add('show'))},
- decide(p){const txt='Bring predictive maintenance forward one quarter. What does it cost us?';const el=$('#typeTarget',p);if(!anim){el.textContent=txt}else{for(let k=0;k<=txt.length;k++)g.at(200+k*28,()=>el.textContent=txt.slice(0,k))}const t0=anim?200+txt.length*28+300:0;
-   const op=$$('.opt',p);seqShow(op,t0,250);const cards=$$('.opts:last-child>*',p);g.at(t0+600,()=>cards[0].classList.add('show'));g.at(t0+800,()=>$$('.capw .b',p).forEach(b=>b.style.height=b.dataset.h));g.at(t0+1300,()=>cards[1].classList.add('show'))},
- report(p){const st=$('#repStatus',p);st.textContent='Generating from live records…';const ck=$$('.ck',p);ck.forEach((c,k)=>g.at(300+k*550,()=>c.classList.add('done')));const th=$$('.th',p);seqShow(th,500,550);g.at(300+ck.length*550+200,()=>{$('.dl',p).classList.add('ready');st.textContent='Generated just now · 9 slides · ready to download'})},
- ask(p){const m=$$('.msg',p);m.forEach((e,k)=>g.at([150,1000,2400,3200][k],()=>e.classList.add('show')));g.at(anim?600:0,()=>$('.brief',p).classList.add('show'))},
- realise(p){g.at(200,()=>$$('.grow',p).forEach(e=>e.style.width=e.dataset.w));$$('[data-count]',p).forEach(e=>g.at(200,()=>countTo(e,+e.dataset.count,1300)));g.at(1500,()=>$('.note',p).classList.add('show'))}
-};
-function open(i,noplay){curT=(i+T.length)%T.length;$$('button',tabs).forEach((b,k)=>b.classList.toggle('on',k===curT));$$('.pane').forEach(p=>p.classList.remove('on'));const p=$('.pane[data-p="'+T[curT][0]+'"]');p.classList.add('on');g.clear();reset(p);if(!noplay)PLAY[T[curT][0]](p)}
-$$('[data-replay]').forEach(b=>b.onclick=()=>open(curT));
-open(0,true);let seen=false;enter.agents=()=>{if(!seen){seen=true;open(curT)}};
-window.__agents={next:()=>open(curT+1),prev:()=>open(curT-1),replay:()=>open(curT)};
+const CL={'Portfolio Intelligence':'pf','Portfolio Planning':'pf','Value Realisation':'pf','Program Intelligence':'pg','Dependency':'pg','Program Planning':'pg','Project Intelligence':'pj','Project Planning':'pj','Task Update':'pj','RAID':'xc','Reporting':'xc','PMO Audit':'xc','Stakeholder':'xc'};
+const UC=[
+ {t:'Updates in plain language',who:'Project teams',v:'The plan updates itself from <em>one sentence</em>. Nobody chases status.',by:'Team member',tx:'Pricing mapping is done. Blocked on customer master data from Finance until Thursday.',
+  st:[['Task Update','Closes the mapping task and marks the next one blocked.'],['RAID','Raises an issue: customer master data, owner Finance lead, due Thursday.'],['Project Intelligence','Recomputes health: the blocker is on the critical path, with 2 days of float left.'],['Stakeholder','Sends the Finance lead the context and the date needed.']],
+  oc:['Project manager','Confirms the issue and the new date.'],ob:['Confirm','Edit']},
+ {t:'Risks forecast, not discovered',who:'Program managers',v:'<em>Weeks of warning</em> instead of a red status at the SteerCo.',by:'Nightly scan',tx:'Reading sign-offs, test runs, defects and meeting notes across the program.',
+  st:[['RAID','Spots a pattern: sign-offs aging, test execution at 22% against a 70% plan.'],['Project Intelligence','Forecasts the finance release cutover slipping about 3 weeks.'],['Program Intelligence','Checks the knock-on: the pricing release in the same window is exposed.'],['Project Planning','Proposes two recovery options, with what each costs.']],
+  oc:['Program manager','Picks a recovery option; owners are notified.'],ob:['Choose option','Discuss']},
+ {t:'Interdependencies resolved early',who:'Program managers',v:'Collisions resolved <em>in planning</em>, not in production.',by:'Dependency check',tx:'Comparing changes, rosters and release windows across all programs.',
+  st:[['Dependency','Finds two projects changing pricing condition logic, both going live Mar 9–20.'],['Program Planning','Proposes sequencing pricing after cutover; both milestones still hold.'],['Stakeholder','Sets up a joint review with both owners and drafts the agenda.']],
+  oc:['Both project owners','Agree the sequence in a 20-minute review.'],ob:['Accept','Reschedule']},
+ {t:'SteerCo reporting in minutes',who:'CIO & PMO',v:'SteerCo packs in <em>minutes, not days</em>, with decisions tracked to closure.',by:'PMO lead',tx:'Prepare the December SteerCo pack for the executive committee.',
+  st:[['Portfolio Intelligence','Compiles health across programs from live records.'],['RAID','Ranks the top risks and drafts the decisions needed, with options.'],['Value Realisation','Adds benefits realised against plan.'],['Reporting','Builds the pack in your template as PowerPoint and PDF.'],['Stakeholder','After the meeting, captures decisions and assigns the actions.']],
+  oc:['PMO lead','Reviews the pack and sends it to SteerCo members.'],ob:['Download PPTX','Send']},
+ {t:'Governance that checks itself',who:'PMO',v:'<em>Audit-ready</em> at any moment, without a PMO fire drill.',by:'Weekly audit',tx:'Checking every project against stage-gate rules and governance standards.',
+  st:[['PMO Audit','Finds 3 projects missing gate-2 sign-offs and 5 overdue RAID actions.'],['Stakeholder','Nudges each owner with exactly what is missing and by when.'],['Reporting','Updates the compliance view for the PMO and the audit trail.']],
+  oc:['PMO lead','Sees compliance recover before the gate review.'],ob:['Open report','Escalate']},
+ {t:'Ask the portfolio',who:'CIO & leadership',v:'Answers <em>in seconds</em>, each one linked to its evidence.',by:'CIO',tx:'Which programs put our Q3 go-lives at risk, and what are we doing about it?',
+  st:[['Portfolio Intelligence','Finds 2 programs at risk out of the Q3 go-lives.'],['Program Intelligence','Explains each: test lag in one, a vendor dependency in the other.'],['RAID','Lists the mitigations already in flight, with owners and dates.']],
+  oc:['CIO','Asks for a joint recovery review this week.'],ob:['Request review','Drill down']}];
+const list=$('#uclist'),stage=$('#ucstage');let cur=0,g=group(),auto=0;
+UC.forEach((u,i)=>{const b=document.createElement('button');b.className='uc';b.innerHTML='<i>'+(i+1)+'</i><div><b>'+u.t+'</b><span>'+u.who+'</span></div>';b.onclick=()=>{clearTimeout(auto);open(i)};list.appendChild(b)});
+function open(i,noplay){cur=(i+UC.length)%UC.length;const u=UC[cur];g.clear();$$('.uc',list).forEach((b,k)=>b.classList.toggle('on',k===cur));
+  stage.innerHTML='<div class="ucv">'+u.v+'</div><div class="ucwho">Helps: '+u.who+'</div><div class="trig"><span class="by">'+u.by+'</span><span class="tx"><span class="tt"></span><span class="caret"></span></span></div><div class="steps">'+u.st.map(s=>'<div class="stp"><span class="ag '+CL[s[0]]+'"><i></i>'+s[0]+'</span><span class="txt">'+s[1]+'</span></div>').join('')+'</div><div class="outc"><span class="who">'+u.oc[0]+' decides</span><span class="t">'+u.oc[1]+'</span><span class="b"><span>'+u.ob[0]+'</span><span>'+u.ob[1]+'</span></span></div><div class="ucctl"><button class="pbtn" id="ucRe">↻ Replay</button><button class="pbtn" id="ucNx">Next use case →</button></div>';
+  $('#ucRe').onclick=()=>open(cur);$('#ucNx').onclick=()=>open(cur+1);
+  const tt=$('.tt',stage),stp=$$('.stp',stage),oc=$('.outc',stage);
+  if(noplay||!anim){tt.textContent=u.tx;stp.forEach(x=>x.classList.add('show'));oc.classList.add('show');return}
+  const ty=Math.min(18,1400/u.tx.length);for(let k=0;k<=u.tx.length;k++)g.at(k*ty,()=>tt.textContent=u.tx.slice(0,k));
+  const t0=u.tx.length*ty+350;stp.forEach((x,k)=>g.at(t0+k*700,()=>x.classList.add('show')));g.at(t0+stp.length*700+200,()=>oc.classList.add('show'))}
+open(0,true);let seen=false;enter.cases=()=>{if(!seen){seen=true;open(cur)}};
+window.__cases={next:()=>open(cur+1),prev:()=>open(cur-1),replay:()=>open(cur)};
 }
 
 /* ---------- TRUST ---------- */
@@ -1146,9 +1126,9 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;cons
   else if(k==='t'||k==='T'){toggleTheme()}else if(k==='f'||k==='F'){fs()}
   else if(k==='m'||k==='M'){anim=!anim;root.classList.toggle('noanim',!anim)}
   else if(k==='?'){keys.classList.toggle('open')}else if(k==='Escape'){keys.classList.remove('open');menu.classList.remove('open')}
-  else if(k==='n'||k==='N'){const back=e.shiftKey;if(id==='model')back?__views.prev():__views.next();else if(id==='agents')back?__agents.prev():__agents.next();else if(id==='office')back?__office.prev():__office.next();else if(id==='plan')back?__plan.prev():__plan.next()}
-  else if(k==='p'||k==='P'){if(id==='office')__office.toggle();else if(id==='plan')__plan.toggle()}
-  else if(k==='r'||k==='R'){if(id==='model')__views.replay();else if(id==='agents')__agents.replay();else if(id==='plan')__plan.replay();else if(enter[id])enter[id]()}
+  else if(k==='n'||k==='N'){const back=e.shiftKey;if(id==='model')back?__views.prev():__views.next();else if(id==='cases')back?__cases.prev():__cases.next();else if(id==='eco')back?__eco.prev():__eco.next();else if(id==='plan')back?__plan.prev():__plan.next()}
+  else if(k==='p'||k==='P'){if(id==='eco')__eco.toggle();else if(id==='plan')__plan.toggle()}
+  else if(k==='r'||k==='R'){if(id==='model')__views.replay();else if(id==='cases')__cases.replay();else if(id==='plan')__plan.replay();else if(enter[id])enter[id]()}
 });
 
 onScroll();
