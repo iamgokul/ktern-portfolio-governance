@@ -3,8 +3,10 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 window.$=$;window.$$=$$;
 
-/* mobile nav */
+/* mobile nav + dropdowns */
 const nav=$('.nav'),bg=$('.burger');if(bg)bg.onclick=()=>nav.classList.toggle('open');
+$$('.dd .ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentElement,o=d.classList.toggle('open');$$('.dd').forEach(x=>{if(x!==d)x.classList.remove('open')});b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))$$('.dd.open').forEach(d=>d.classList.remove('open'))});
 
 /* reveal + generic in-view */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const f=e.target.__onin;if(f){f();e.target.__onin=null}io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
@@ -47,7 +49,7 @@ $$('[data-roles]').forEach(box=>{const chat=$('.chat',box),bs=$$('.roles button'
   onIn(box,()=>{go(0);timer=setInterval(()=>{if(auto)go((k+1)%bs.length)},9000)})});
 
 /* heatmap builder: window.buildHeat(el,{cols:[],groups:[[name,[[row,[levels]]...]]],marks:[]}) */
-window.buildHeat=function(el,d){let h='<table><thead><tr><th>Work package</th>'+d.cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>';let n=0;
+window.buildHeat=function(el,d){let h='<table><thead><tr><th>'+(d.label||'Factory')+'</th>'+d.cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>';let n=0;
   d.groups.forEach(g=>{h+='<tr class="grp"><th colspan="'+(d.cols.length+1)+'">'+g[0]+'</th></tr>';
     g[1].forEach(r=>{h+='<tr><th>'+r[0]+'</th>'+r[1].map(v=>'<td><div class="cl l'+v+'" style="transition-delay:'+((n++)%40*18)+'ms">'+(v?'L'+v:'')+'</div></td>').join('')+'</tr>'})});
   el.innerHTML=h+'</tbody></table>';onIn(el,()=>{})};

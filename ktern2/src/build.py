@@ -19,10 +19,9 @@ LOGO = ('<svg viewBox="0 0 505 104" role="img" aria-label="KTern.AI"><title>KTer
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
 
-PUBLIC_NAV = [('platform.html','Platform'),('wyn.html','Wyn'),('conversion.html','Conversion'),('governance.html','Governance'),
-              ('customers.html','Customers'),('partners.html','Partners'),('roadmap.html','Roadmap')]
-INTERNAL_NAV = [('index.html','The case'),('landscape.html','Landscape'),('value.html','Value'),('people.html','People'),
-                ('org.html','Org'),('milestones.html','Milestones'),('commercial.html','Commercial'),('ask.html','The ask')]
+import json
+sys.path.insert(0, HERE)
+import data as D
 
 def ar(): return '<span class="ar">→</span>'
 
@@ -67,55 +66,244 @@ def hero_svg():
     s.append('</svg>')
     return ''.join(s)
 
+
+def esc(t): return html.escape(t, quote=False)
+CHEV='<svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg>'
+INTERNAL_PAGES=[('case.html','The case','Why fund KTern 2.0'),('value.html','Value for KaarTech','Margin, RPE and capacity'),('people.html','People and change','Consultants, fear and adoption'),
+                ('org.html','Org and ownership','Teams, SMEs and what each owns'),('plan.html','Quarterly plan','Releases, factories, teams and value'),('okrs.html','OKRs','Objectives and key results by team'),
+                ('landscape.html','Landscape','Competitors and positioning'),('commercial.html','Commercial','Revenue streams and ARR'),('ask.html','The ask','People, period and gates')]
+
+def nav_html(site, active):
+    def a(h,t): return '<a href="%s"%s>%s</a>' % (h, ' class="on"' if h==active else '', t)
+    fac_pages=['factories.html']+['factory-%s.html'%f['slug'] for f in D.ALL]
+    cols=''.join('<div><h6>%s</h6>%s</div>' % (g, ''.join('<a href="factory-%s.html">%s</a>' % (f['slug'], esc(f['n'])) for f in fs)) for g,fs in D.GROUPS)
+    fac='<div class="dd mf%s"><button class="ddb" aria-expanded="false">Factories%s</button><div class="ddm mega"><div class="mcols">%s</div><a class="ddall" href="factories.html">All 18 factories on one map %s</a></div></div>' % (' on' if active in fac_pages else '', CHEV, cols, ar())
+    role_pages=['role-%s.html'%r['key'] for r in D.ROLES]
+    roles='<div class="dd%s"><button class="ddb" aria-expanded="false">Roles%s</button><div class="ddm list">%s</div></div>' % (' on' if active in role_pages else '', CHEV,
+          ''.join('<a href="role-%s.html"><b>%s</b><span>%s</span></a>' % (r['key'], r['name'], esc(r['lede'].split(',')[0].split('.')[0])) for r in D.ROLES))
+    out=a('platform.html','Platform')+fac+roles+a('wyn.html','Wyn')+a('governance.html','Governance')+a('roadmap.html','Roadmap')
+    if site=='internal':
+        ip=[p for p,_,_ in INTERNAL_PAGES]
+        out+='<div class="dd kt%s"><button class="ddb" aria-expanded="false">KaarTech%s</button><div class="ddm list right">%s</div></div>' % (' on' if active in ip else '', CHEV,
+              ''.join('<a href="%s"><b>%s</b><span>%s</span></a>' % (p,t,d) for p,t,d in INTERNAL_PAGES))
+    return out
+
+def releases_html():
+    out=[]
+    for qi,r in enumerate(D.RELEASES):
+        chips=''.join('<a href="factory-%s.html"><i class="cl l%d" style="opacity:1;transform:none">L%d</i>%s</a>' % (s, D.BY[s]['lv'][qi], D.BY[s]['lv'][qi], esc(D.BY[s]['n'])) for s in r['fac'])
+        out.append('<div class="rc rv"><div class="rq"><span>%s</span><b>%s</b></div><h3>%s</h3><div class="rl">Ships</div><ul>%s</ul><div class="rl">Factories that move</div><div class="rf">%s</div><div class="rm"><i></i>%s</div></div>' % (
+            r['q'], r['r'], esc(r['name']), ''.join('<li>%s</li>'%esc(x) for x in r['ships']), chips, esc(r['ms'])))
+    return '<div class="rel">%s</div>' % ''.join(out)
+
 def page(site, fname, title, body, active):
-    nav = PUBLIC_NAV if site=='public' else INTERNAL_NAV
-    links=''.join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if h==active else '', t) for h,t in nav)
     conf = '<div class="conf">KaarTech confidential · internal investment case · not for external distribution</div>' if site=='internal' else ''
-    tag = '<span class="tag2">2.0</span>' if site=='public' else '<span class="tag2">KaarTech · internal</span>'
-    cta = ('<a class="btn ink sm cta" href="index.html#start">Book a briefing '+ar()+'</a>') if site=='public' else ('<a class="btn ink sm cta" href="ask.html">The ask '+ar()+'</a>')
-    if site=='public':
-        foot=f'''<footer class="foot"><div class="wrap">
+    tag = '<span class="tag2">2.0</span>'
+    fcols=''.join('<a href="factory-%s.html">%s</a>' % (s, esc(D.BY[s]['n'])) for s in ['s4-conversion','s4-readiness','ai-readiness','pmo-governance','ams'])
+    rcols=''.join('<a href="role-%s.html">%s</a>' % (r['key'], r['name']) for r in D.ROLES)
+    extra = ''.join('<a href="%s">%s</a>' % (p,t) for p,t,_ in INTERNAL_PAGES[:5]) if site=='internal' else ''
+    foot=f"""<footer class="foot"><div class="wrap">
 <div><a class="brand" href="index.html">{LOGO}</a><p style="margin-top:16px;max-width:300px;color:#9AA0A9">SAP transformation, engineered. People lead. Wyn coordinates. Agents execute. KTern remembers.</p></div>
-<div><h5>Platform</h5><a href="platform.html">Platform</a><a href="wyn.html">Wyn</a><a href="conversion.html">S/4HANA conversion</a><a href="governance.html">Governance</a></div>
-<div><h5>Who it's for</h5><a href="customers.html">Enterprises</a><a href="partners.html">SI partners</a><a href="roadmap.html">Roadmap</a></div>
-<div><h5>Company</h5><a href="index.html">KTern.AI by KaarTech</a><a href="index.html#start">Book a briefing</a></div>
-<div class="fine"><span>© <span data-year></span> KTern.AI · KaarTech</span><span>Capabilities shown include items on the KTern 2.0 roadmap. Product views are illustrative and use sample data.</span></div>
-</div></footer>'''
-    else:
-        foot=f'''<footer class="foot"><div class="wrap">
-<div><a class="brand" href="index.html">{LOGO}</a><p style="margin-top:16px;max-width:300px;color:#9AA0A9">KTern 2.0 investment case for KaarTech leadership.</p></div>
-<div><h5>The case</h5><a href="index.html">Summary</a><a href="landscape.html">Landscape</a><a href="value.html">Value for KaarTech</a></div>
-<div><h5>Execution</h5><a href="people.html">People &amp; change</a><a href="org.html">Org &amp; SMEs</a><a href="milestones.html">Milestones</a></div>
-<div><h5>Decision</h5><a href="commercial.html">Commercial</a><a href="ask.html">The ask</a></div>
-<div class="fine"><span>KaarTech confidential</span><span>Figures marked <span class="tbd">to be set</span> are placeholders for Finance and leadership to confirm.</span></div>
-</div></footer>'''
+<div><h5>Platform</h5><a href="platform.html">Platform</a><a href="wyn.html">Wyn</a><a href="governance.html">Governance</a><a href="roadmap.html">Roadmap</a></div>
+<div><h5>Factories</h5><a href="factories.html">All factories</a>{fcols}</div>
+<div><h5>{'KaarTech' if site=='internal' else 'Roles'}</h5>{extra if site=='internal' else rcols}</div>
+<div class="fine"><span>© <span data-year></span> KTern.AI · KaarTech{' · Confidential' if site=='internal' else ''}</span><span>Capabilities shown include items on the KTern 2.0 roadmap. Product views and Wyn answers are illustrative and use sample data.</span></div>
+</div></footer>"""
+    if '{{RELEASES}}' in body: body=body.replace('{{RELEASES}}', releases_html())
+    body = re.sub(r'<!--int:(.*?):int-->', (lambda m: m.group(1)) if site=='internal' else '', body, flags=re.S)
     body = body.replace('{{AR}}', ar()).replace('{{HERO_SVG}}', hero_svg())
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="KTern 2.0 — the agentic delivery platform for SAP transformation.">
 {FONTS}<link rel="stylesheet" href="assets/site.css"><link rel="icon" href="assets/wyn.png"></head><body>
-{conf}<header class="nav"><div class="wrap"><a class="brand" href="index.html">{LOGO}{tag}</a><nav class="links">{links}</nav>{cta}<button class="burger" aria-label="Menu"><span></span></button></div></header>
+{conf}<header class="nav"><div class="wrap"><a class="brand" href="index.html">{LOGO}{tag}</a><nav class="links">{nav_html(site, active)}</nav><button class="burger" aria-label="Menu"><span></span></button></div></header>
 <main>{body}</main>
 {foot}
 <script src="assets/site.js"></script>
-</body></html>'''
+</body></html>"""
 
-def build(site, src, out):
+# ---------- generated pages ----------
+LV=['','Assist','Co-pilot','Supervised','Autonomous']
+def stage_strip(f):
+    out=[]
+    for i,(n,name) in enumerate(D.STAGES):
+        v=f['p'][i]
+        cls=['n','s','c'][v]
+        chip='<span class="sm-a">%s</span>' % ('Agent-led' if v==2 else 'Agent-assisted') if v else ''
+        lis=''.join('<li>%s</li>' % esc(x) for x in f['b'][i]) if v else '<li>Not in this programme</li>'
+        out.append('<div class="sm-st %s"><div class="sm-bar"><i></i></div><div class="sm-hd"><span class="sm-n">%s</span><h4>%s</h4></div>%s<ul>%s</ul></div>' % (cls,n,esc(name),chip,lis))
+    out.append('<div class="sm-st sm-gov c"><div class="sm-bar"><i></i></div><div class="sm-hd"><h4>Governance</h4></div><span class="sm-a">People decide</span><ul>%s</ul></div>' % ''.join('<li>%s</li>'%esc(x) for x in f['g']))
+    return '<div class="fstrip rv">%s</div>' % ''.join(out)
+
+def dots(f):
+    return '<span class="fdots">%s<i class="dg"></i></span>' % ''.join('<i class="d%d"></i>'%v for v in f['p'])
+
+def factory_page(f):
+    led=sum(1 for v in f['p'] if v==2); asst=sum(1 for v in f['p'] if v==1)
+    path=('Agent-led in %d stage%s' % (led,'' if led==1 else 's') if led else '')+(' · ' if led and asst else '')+('agent-assisted in %d' % asst if asst else '')
+    roles=''.join('<a class="card rv" href="role-%s.html"><span class="ix">%s</span><h4>%s</h4><p>%s</p></a>' % (r, D.ROLE_BY[r]['long'].upper(), esc(D.ROLE_BY[r]['h1'].split(': ')[1][:1].upper()+D.ROLE_BY[r]['h1'].split(': ')[1][1:]), esc(D.ROLE_BY[r]['lede'])) for r in f['roles'][:3])
+    sib=[x for x in D.ALL if x['grp']==f['grp'] and x['slug']!=f['slug']]
+    rel=''.join('<a class="frel" href="factory-%s.html"><b>%s</b><span>%s</span></a>' % (x['slug'], esc(x['n']), esc(x['s'])) for x in sib)
+    lvs=''.join('<div class="flv"><span>%s</span><i class="cl l%d" style="opacity:1;transform:none">%s</i></div>' % (q, v, ('L%d'%v) if v else '') for q,v in zip(D.QUARTERS, f['lv']))
+    body=f"""<!-- title: {esc(f['n'])} — KTern 2.0 factory -->
+<section class="phero grid-bg">
+  <div class="wrap">
+    <div class="eyebrow rv">Factory · {esc(f['grp'])}{(' · '+esc(f['tag'])) if f['tag'] else ''}</div>
+    <h1 class="rv d1">{esc(f['n'])}</h1>
+    <p class="lede rv d2">{esc(f['lede'])}</p>
+    <div class="fmeta rv d3">{dots(f)}<span>{path}, governed throughout</span></div>
+  </div>
+</section>
+<section class="sec tight">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">What it brings</div></div>
+    <div class="cards c3" style="margin-top:22px">{''.join('<div class="card rv"><span class="ix">0%d</span><h4>%s</h4><p>%s</p></div>' % (i+1, esc(t), esc(d)) for i,(t,d) in enumerate(f['out']))}</div>
+  </div>
+</section>
+<section class="sec tight alt">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">How it runs</div><h2>Stage by stage, with people deciding at every gate.</h2></div>
+    {stage_strip(f)}
+    <div class="sm-key" style="margin-top:20px"><span><i class="l2"></i><b>Agent-led</b> agents do the work, your people approve it</span><span><i class="l1"></i><b>Agent-assisted</b> your people lead, agents prepare and check</span></div>
+  </div>
+</section>
+<section class="sec tight">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="rv"><div class="eyebrow">What you get</div><ul class="fdl">{''.join('<li>%s</li>'%esc(x) for x in f['dl'])}</ul></div>
+      <div class="rv d1"><div class="eyebrow">Ask Wyn</div>
+        <div class="fwyn"><div class="q">{esc(f['q'])}</div><div class="a"><div class="who"><img src="assets/wyn.png" alt="">Wyn</div>{esc(f['a'])}</div><span class="fsam">Sample conversation</span></div></div>
+      <div class="rv d2"><div class="eyebrow">Depth by quarter</div><div class="flvs">{lvs}</div><p class="fnote">Autonomy this factory reaches each quarter. <a class="lnk" href="roadmap.html">Roadmap {ar()}</a></p></div>
+    </div>
+  </div>
+</section>
+<section class="sec tight alt">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Who it serves</div></div>
+    <div class="cards c3" style="margin-top:22px">{roles}</div>
+    <div class="eyebrow rv" style="margin-top:56px">Related factories · {esc(f['grp'])}</div>
+    <div class="frels rv">{rel}</div>
+  </div>
+</section>
+"""
+    return body
+
+def factories_index():
+    groups=''
+    for g,fs in D.GROUPS:
+        cards=''.join('<a class="fcard rv" href="factory-%s.html"><div class="ft"><b>%s</b>%s</div><p>%s</p>%s</a>' % (f['slug'], esc(f['n']), ('<em>%s</em>'%esc(f['tag'])) if f['tag'] else '', esc(f['s']), dots(f)) for f in fs)
+        groups+='<div class="fgrp"><div class="eyebrow rv">%s</div><div class="fcards">%s</div></div>' % (g, cards)
+    return f"""<!-- title: Factories — KTern 2.0 -->
+<section class="phero grid-bg">
+  <div class="wrap">
+    <div class="eyebrow rv">Factories</div>
+    <h1 class="rv d1">Eighteen factories. <span class="grad">One system.</span></h1>
+    <p class="lede rv d2">Each factory is a repeatable way to run one kind of SAP programme, drawing on the same agents, knowledge and governance.</p>
+    <div class="sm-key rv d3"><span><i class="l2"></i><b>Agent-led</b> agents do the work, your people approve it</span><span><i class="l1"></i><b>Agent-assisted</b> your people lead, agents prepare and check</span><span><svg viewBox="0 0 16 16"><path d="M8 1.5l5.5 2v4c0 3.4-2.4 6-5.5 7-3.1-1-5.5-3.6-5.5-7v-4z"/></svg><b>Governed</b> on every programme</span></div>
+    <div class="fhdr rv d3"><span></span>{''.join('<span>%s</span>'%esc(n) for _,n in D.STAGES)}<span>Gov.</span></div>
+  </div>
+</section>
+<section class="sec tight"><div class="wrap">{groups}</div></section>
+"""
+
+def role_page(r):
+    facs=''.join('<a class="card rv" href="factory-%s.html"><span class="ix">%s</span><h4>%s</h4><p>%s</p></a>' % (s, esc(D.BY[s]['grp']).upper(), esc(D.BY[s]['n']), esc(D.BY[s]['s'])) for s in r['fac'])
+    others=''.join('<a href="role-%s.html" class="btn ghost">%s</a>' % (o['key'], o['name']) for o in D.ROLES if o['key']!=r['key'])
+    return f"""<!-- title: {r['long']} — KTern 2.0 -->
+<section class="phero grid-bg">
+  <div class="wrap">
+    <div class="eyebrow rv">Roles · {r['long']}</div>
+    <h1 class="rv d1">{esc(r['h1'])}</h1>
+    <p class="lede rv d2">{esc(r['lede'])}</p>
+  </div>
+</section>
+<section class="sec tight">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">What changes for you</div></div>
+    <div class="cards c4" style="margin-top:22px">{''.join('<div class="card rv"><span class="ix">0%d</span><h4>%s</h4><p>%s</p></div>' % (i+1, esc(t), esc(d)) for i,(t,d) in enumerate(r['cards']))}</div>
+  </div>
+</section>
+<section class="sec tight alt">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div class="head rv"><div class="eyebrow">Wyn for the {r['name'] if r['name'].isupper() else r['name'].lower()}</div><h2>Ask in plain words. Get answers with evidence.</h2>
+        <p>Wyn knows the programme, the systems and the playbook. It tells you what needs your attention and gets the right agents moving.</p>
+        <div class="eyebrow" style="margin-top:34px">What you can track</div><div class="chips" style="margin-top:12px">{''.join('<span class="tag">%s</span>'%esc(t) for t in r['track'])}</div>
+        <p style="margin-top:26px"><a class="lnk" href="wyn.html">Meet Wyn {ar()}</a></p></div>
+      <div class="chat rv d1" data-chat="{r['chat']}"><div class="bar"><img src="assets/wyn.png" alt=""><b>Wyn</b><span class="who">for the {r['name'] if r['name'].isupper() else r['name'].lower()} · sample</span></div><div class="body"></div></div>
+    </div>
+  </div>
+</section>
+<section class="sec tight">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Factories you will use most</div></div>
+    <div class="cards c3" style="margin-top:22px">{facs}</div>
+    <div class="eyebrow rv" style="margin-top:56px">Other roles</div>
+    <div class="acts rv" style="margin-top:14px;flex-wrap:wrap">{others}</div>
+  </div>
+</section>
+<script src="assets/chats.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{{const c=document.querySelector('.chat[data-chat]');onIn(c,()=>playChat(c,c.dataset.chat))}});</script>
+"""
+
+def generated():
+    pages={'factories.html':factories_index()}
+    for f in D.ALL: pages['factory-%s.html'%f['slug']]=factory_page(f)
+    for r in D.ROLES: pages['role-%s.html'%r['key']]=role_page(r)
+    return pages
+
+def write_usecases_js():
+    data={'stages':D.STAGES,'start':3,'groups':[[g,[{k:f[k] for k in ('slug','n','s','p','b','g','tag') if f.get(k) is not None} for f in fs]] for g,fs in D.GROUPS]}
+    logic=open(os.path.join(HERE,'usecases_logic.js'),encoding='utf-8').read()
+    open(os.path.join(PUB_OUT,'assets','usecases.js'),'w',encoding='utf-8').write('/* generated from src/data.py */\nwindow.USECASES='+json.dumps(data,ensure_ascii=False)+';\n'+logic)
+    rm={'cols':D.QUARTERS,'groups':[[g,[[f['n'],f['lv']] for f in fs]] for g,fs in D.GROUPS]}
+    open(os.path.join(PUB_OUT,'assets','roadmap.js'),'w',encoding='utf-8').write('/* generated from src/data.py */\nwindow.ROADMAP='+json.dumps(rm,ensure_ascii=False)+';\n')
+
+def write_plan_js(out):
+    """Confidential: team plan data, written only into the confidential build."""
+    sys.path.insert(0, os.path.dirname(INT_SRC))
+    import plan_data as P
+    promo=[]
+    for qi in range(6):
+        ups=[]
+        for f in D.ALL:
+            prev=f['lv'][qi-1] if qi else 0
+            if f['lv'][qi]>prev: ups.append([f['slug'],f['n'],f['lv'][qi]])
+        promo.append(ups)
+    live=[sum(1 for f in D.ALL if f['lv'][qi]>=1) for qi in range(6)]
+    sup=[sum(1 for f in D.ALL if f['lv'][qi]>=3) for qi in range(6)]
+    data=dict(quarters=P.QUARTERS,tranches=P.TRANCHES,teams=P.TEAMS,value=P.VALUE,releases=D.RELEASES,promo=promo,live=live,sup=sup)
+    open(os.path.join(out,'assets','plan.js'),'w',encoding='utf-8').write('/* KaarTech confidential */\nwindow.PLAN='+json.dumps(data,ensure_ascii=False)+';\n')
+
+def render(site, out, fname, raw):
+    m=re.match(r'<!--\s*title:(.*?)\s*-->\s*', raw)
+    title=m.group(1).strip() if m else 'KTern'
+    body=raw[m.end():] if m else raw
+    open(os.path.join(out,fname),'w',encoding='utf-8').write(page(site,fname,title,body,fname))
+
+def build(site, out):
     os.makedirs(os.path.join(out,'assets'), exist_ok=True)
-    if site=='internal':
+    if site=='public':
+        write_usecases_js()
+        for f in os.listdir(out):
+            if f.endswith('.html'): os.remove(os.path.join(out,f))
+    else:
+        if os.path.isdir(out):
+            for f in os.listdir(out):
+                if f.endswith('.html'): os.remove(os.path.join(out,f))
         for f in os.listdir(os.path.join(PUB_OUT,'assets')):
             shutil.copy(os.path.join(PUB_OUT,'assets',f), os.path.join(out,'assets',f))
+        write_plan_js(out)
     n=0
-    for f in sorted(os.listdir(src)):
-        if not f.endswith('.html'): continue
-        raw=open(os.path.join(src,f),encoding='utf-8').read()
-        m=re.match(r'<!--\s*title:(.*?)\s*-->\s*', raw)
-        title=m.group(1).strip() if m else 'KTern'
-        body=raw[m.end():] if m else raw
-        open(os.path.join(out,f),'w',encoding='utf-8').write(page(site,f,title,body,f))
-        n+=1
+    srcs=[PUB_SRC]+([INT_SRC] if site=='internal' else [])
+    for src in srcs:
+        for f in sorted(os.listdir(src)):
+            if f.endswith('.html'):
+                render(site,out,f,open(os.path.join(src,f),encoding='utf-8').read()); n+=1
+    for f,raw in generated().items():
+        render(site,out,f,raw); n+=1
     print(site, n, 'pages ->', os.path.abspath(out))
 
 if __name__=='__main__':
     which = sys.argv[1] if len(sys.argv)>1 else 'all'
-    if which in ('all','public'): build('public', PUB_SRC, PUB_OUT)
-    if which in ('all','internal') and os.path.isdir(INT_SRC): build('internal', INT_SRC, INT_OUT)
+    if which in ('all','public'): build('public', PUB_OUT)
+    if which in ('all','internal'): build('internal', INT_OUT)

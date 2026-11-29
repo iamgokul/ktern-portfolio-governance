@@ -9,15 +9,25 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="head rv"><div class="eyebrow">Explore the stack</div><h2>How the layers fit together.</h2></div>
+    <div class="head rv"><div class="eyebrow">Explore the stack</div><h2>How the layers fit together.</h2><p>People ask and approve through Wyn. Orchestration turns intent into work for the agents. Every agent reads from and writes to one knowledge graph, on top of the delivery record your programme already runs on. Select a layer.</p></div>
     <div class="stack" data-tabs>
-      <div class="tabsv rv">
-        <button data-t="wyn" class="on"><span class="k">L5 · EXPERIENCE</span><b>Wyn</b></button>
-        <button data-t="orc"><span class="k">L4 · THE BRAIN</span><b>Orchestration</b></button>
-        <button data-t="fac"><span class="k">L3 · EXECUTION</span><b>Delivery factories</b></button>
-        <button data-t="mem"><span class="k">L2 · MEMORY</span><b>Knowledge graph</b></button>
-        <button data-t="bb"><span class="k">L1 · RECORD</span><b>Delivery backbone</b></button>
-        <button data-t="fnd"><span class="k">FOUNDATION</span><b>Enterprise grade</b></button>
+      <div class="lay rv">
+        <button data-t="fnd" class="lay-f"><span>Foundation · security, identity, audit, release</span></button>
+        <div class="lay-col">
+          <div class="lay-ends">People who lead and decide · owners, IT, PMO, delivery, consultants</div>
+          <i class="lay-c">ask and approve</i>
+          <button data-t="wyn" class="on"><span class="k">L5</span><b>Wyn</b><em>A companion for every role</em></button>
+          <i class="lay-c">intent down · evidence up</i>
+          <button data-t="orc"><span class="k">L4</span><b>Orchestration</b><em>Plans, assigns and decides next</em></button>
+          <i class="lay-c">assigns work</i>
+          <button data-t="fac"><span class="k">L3</span><b>Agent factories</b><em>Agents grouped by stage</em></button>
+          <i class="lay-c">read and write</i>
+          <button data-t="mem"><span class="k">L2</span><b>Knowledge graph</b><em>Everything the programme knows</em></button>
+          <i class="lay-c">records</i>
+          <button data-t="bb"><span class="k">L1</span><b>Delivery backbone</b><em>Plans, sign-offs, tests, defects</em></button>
+          <i class="lay-c">connectors</i>
+          <div class="lay-ends">Your systems · SAP ECC, S/4HANA, BTP, Cloud ALM, Jira, ServiceNow</div>
+        </div>
       </div>
       <div class="rv d1">
         <div class="pane on" data-pane="wyn">
@@ -29,7 +39,7 @@
             <div class="card"><span class="ix">03</span><h4>Coordinates agents</h4><p>Invokes the right part of the digital workforce to get the job done.</p></div>
             <div class="card"><span class="ix">04</span><h4>Writes back</h4><p>Updates tasks, RAID and status in KTern, with the evidence linked.</p></div>
             <div class="card"><span class="ix">05</span><h4>Learns</h4><p>Improves with every interaction, every programme, every day.</p></div>
-            <a class="card" href="wyn.html" style="background:var(--ink);color:#fff;border-color:var(--ink)"><span class="ix" style="color:#FF7A45">ROLES</span><h4>Wyn for five roles</h4><p style="color:#B4B9C2">Business owner, IT head, delivery head, PM and consultant.</p><p style="margin-top:14px"><span class="lnk" style="color:#FF7A45">Meet Wyn {{AR}}</span></p></a>
+            <a class="card" href="wyn.html" style="background:var(--ink);color:#fff;border-color:var(--ink)"><span class="ix" style="color:#FF7A45">ROLES</span><h4>Wyn for every role</h4><p style="color:#B4B9C2">CIO, business owner, PMO, delivery head and consultant.</p><p style="margin-top:14px"><span class="lnk" style="color:#FF7A45">Meet Wyn {{AR}}</span></p></a>
           </div>
         </div>
         <div class="pane" data-pane="orc">
@@ -37,7 +47,7 @@
           <p style="margin-top:12px;font-size:17px;max-width:720px">The brain plans the work, assigns it to people and agents, decides what happens next and learns from the outcome.</p>
           <div class="cards c2" style="margin-top:24px">
             <div class="card"><span class="ix">AGENT ORCHESTRATOR</span><h4>Creates, assigns and coordinates agents</h4><p>Breaks work into tasks, routes each to the right agent or person, and hands context from one to the next.</p></div>
-            <div class="card"><span class="ix">DELIVERY PLAYBOOK ENGINE</span><h4>Methodology becomes WBS, gates and controls</h4><p>SAP Activate or your own method, turned into an executable plan with entry and exit criteria.</p></div>
+            <div class="card"><span class="ix">DELIVERY PLAYBOOK ENGINE</span><h4>Methodology becomes WBS, gates and controls</h4><p>Any method, whether SAP Activate, your own or your partner's, turned into an executable plan with entry and exit criteria.</p></div>
             <div class="card"><span class="ix">DECISION ENGINE</span><h4>Next best action, mitigation and re-planning</h4><p>Weighs options against dependencies, capacity and dates, and proposes the change with its impact.</p></div>
             <div class="card"><span class="ix">COLLABORATION MESH</span><h4>Context flows between people, Wyn and agents</h4><p>A decision made in one meeting reaches every task, design and test it affects.</p></div>
             <div class="card"><span class="ix">LEARNING ENGINE</span><h4>Every programme improves the next</h4><p>Captures what worked, what failed and why, and feeds it back into playbooks and agents.</p></div>
@@ -45,8 +55,8 @@
           </div>
         </div>
         <div class="pane" data-pane="fac">
-          <h3 style="font-size:30px">Agentic delivery factories.</h3>
-          <p style="margin-top:12px;font-size:17px;max-width:720px">55+ specialised agents grouped by the work they do. Each factory has its own playbooks, quality checks and evaluation sets.</p>
+          <h3 style="font-size:30px">Agent factories, by stage.</h3>
+          <p style="margin-top:12px;font-size:17px;max-width:720px">55+ specialised agents grouped by the stage of work they do, each with its own playbooks, quality checks and evaluation sets. <a class="lnk" href="factories.html">Use-case factories</a> combine them: an S/4HANA conversion draws on Discover, Build, Data, QA and Deploy agents.</p>
           <div class="fac">
             <div class="f"><span class="n">01</span><b>Discover</b><ul><li>Process and landscape discovery</li><li>Transformation readiness</li><li>System sizing and data mining</li><li>EOS impact analysis</li><li>AI readiness, clean-core compliance</li></ul></div>
             <div class="f"><span class="n">02</span><b>Design</b><ul><li>Design document writer</li><li>Document quality audit</li><li>Requirements traceability</li><li>Fit-gap and fit-to-standard</li><li>Integration and analytics design</li></ul></div>
@@ -55,7 +65,7 @@
             <div class="f"><span class="n">05</span><b>QA</b><ul><li>Test strategy</li><li>Test case and script generation</li><li>Test execution</li><li>Defect resolution</li><li>Quality audit</li></ul></div>
             <div class="f"><span class="n">06</span><b>Deploy &amp; change</b><ul><li>OCM and stakeholder engagement</li><li>Training strategy</li><li>Training content generation</li><li>Cutover</li></ul></div>
             <div class="f"><span class="n">07</span><b>Governance</b><ul><li>Project planning and intelligence</li><li>RAID and scope monitoring</li><li>Sign-off and Q-gate</li><li>Meetings, audit and compliance</li><li>Capacity estimation, PMO audit</li></ul></div>
-            <div class="f"><span class="n">08</span><b>Service (AMS)</b><ul><li>Incident triage and resolution</li><li>Root cause analysis</li><li>Change impact and SLA monitoring</li><li>ERP monitoring, process exceptions</li><li>Licence optimisation, SoD compliance</li></ul></div>
+            <div class="f"><span class="n">08</span><b>Run (AMS)</b><ul><li>Incident triage and resolution</li><li>Root cause analysis</li><li>Change impact and SLA monitoring</li><li>ERP monitoring, process exceptions</li><li>Licence optimisation, SoD compliance</li></ul></div>
           </div>
         </div>
         <div class="pane" data-pane="mem">
@@ -93,8 +103,8 @@
 
 <section class="sec alt">
   <div class="wrap">
-    <div class="head rv"><div class="eyebrow">Works with what you run</div><h2>Built to sit alongside SAP, not in its way.</h2>
-      <p>KTern reads from and writes to the systems your programme already uses, and works with SAP's own lifecycle and AI tools.</p></div>
+    <div class="head rv"><div class="eyebrow">Works with what you run</div><h2>Complements SAP Cloud ALM, Joule and BTP.</h2>
+      <p>SAP's tools manage the lifecycle and the system. KTern adds the delivery layer on top: multi-partner governance, agents that do the work, and one knowledge model. It connects to the tools your teams already use.</p></div>
     <div class="cards c4" style="margin-top:40px">
       <div class="card rv"><span class="ix">SAP CLOUD ALM</span><h4>Complements the lifecycle</h4><p>Sync projects, tasks and test results. KTern adds partner delivery, multi-vendor governance and agents that do the work.</p></div>
       <div class="card rv d1"><span class="ix">JOULE</span><h4>Agents that interoperate</h4><p>KTern agents and Joule agents can call on each other through open agent protocols.</p></div>
@@ -113,7 +123,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="head rv"><div class="eyebrow">Deployment</div><h2>Runs where your rules require.</h2><p>The same platform, from shared cloud to fully disconnected environments.</p></div>
+    <div class="head rv"><div class="eyebrow">Deployment</div><h2>Runs where your security and data policies require.</h2><p>The same platform, from shared cloud to fully disconnected environments, with your choice of AI models.</p></div>
     <div class="cards c4" style="margin-top:40px">
       <div class="card rv"><span class="ix">01</span><h4>Multi-tenant SaaS</h4><p>Fastest start, with tenant isolation and regional hosting.</p></div>
       <div class="card rv d1"><span class="ix">02</span><h4>Dedicated SaaS</h4><p>A single-tenant environment operated for you.</p></div>
@@ -124,6 +134,7 @@
 </section>
 
 <section class="ctaband dark">
-  <div class="wrap"><div class="eyebrow">Next</div><h2>See the first factory at work.</h2>
-    <div class="acts"><a class="btn red" href="conversion.html">Agent-led S/4HANA conversion {{AR}}</a><a class="btn ghost" href="governance.html">Governance by design</a></div></div>
+  <div class="wrap"><div class="eyebrow">Next</div><h2>Eighteen factories run on this platform.</h2>
+    <p>Each one is a repeatable way to run one kind of SAP programme.</p>
+    <div class="acts"><a class="btn red" href="factories.html">Explore the factories {{AR}}</a><a class="btn ghost" href="governance.html">Governance by design</a></div></div>
 </section>
