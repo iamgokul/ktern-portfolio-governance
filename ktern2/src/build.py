@@ -44,7 +44,7 @@ def hero_svg():
       ('PEOPLE','Lead and decide',14,66,'0',[['Owner','IT head','Delivery','PM','Consultant']],'approve · decide'),
       ('WYN','A companion per role',100,66,'1',[['Senses','Recommends','Coordinates']],'context · next action'),
       ('ORCHESTRATION','Plans and decides',186,66,'1,2',[['Agents','Playbooks','Decisions','Learning']],'next best action'),
-      ('FACTORIES','Agents execute the work',272,96,'2',[['Discover','Design','Build','Data'],['QA','Deploy','Govern','Run']],'scoped · supervised'),
+      ('FACTORIES','Agents execute the work',272,96,'2',[['Discover','Design','Build','Data'],['QA','Deploy','Service','Govern']],'scoped · supervised'),
       ('MEMORY','Every decision and fix',388,66,'3',[['Graph','Twins','Scopes']],'evidence · lineage'),
       ('SYSTEMS','SAP and non-SAP',474,66,'',[['S/4HANA','ECC','BTP','Cloud ALM','Jira']],'read · write'),
     ]
@@ -75,7 +75,7 @@ def page(site, fname, title, body, active):
     cta = ('<a class="btn ink sm cta" href="index.html#start">Book a briefing '+ar()+'</a>') if site=='public' else ('<a class="btn ink sm cta" href="ask.html">The ask '+ar()+'</a>')
     if site=='public':
         foot=f'''<footer class="foot"><div class="wrap">
-<div><a class="brand" href="index.html">{LOGO}</a><p style="margin-top:16px;max-width:300px;color:#9AA0A9">The agentic delivery platform for SAP. People lead. Wyn coordinates. Agents execute. KTern remembers.</p></div>
+<div><a class="brand" href="index.html">{LOGO}</a><p style="margin-top:16px;max-width:300px;color:#9AA0A9">SAP transformation, engineered. People lead. Wyn coordinates. Agents execute. KTern remembers.</p></div>
 <div><h5>Platform</h5><a href="platform.html">Platform</a><a href="wyn.html">Wyn</a><a href="conversion.html">S/4HANA conversion</a><a href="governance.html">Governance</a></div>
 <div><h5>Who it's for</h5><a href="customers.html">Enterprises</a><a href="partners.html">SI partners</a><a href="roadmap.html">Roadmap</a></div>
 <div><h5>Company</h5><a href="index.html">KTern.AI by KaarTech</a><a href="index.html#start">Book a briefing</a></div>
