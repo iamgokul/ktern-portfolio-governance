@@ -44,7 +44,7 @@ def hero_svg():
       ('PEOPLE','Lead and decide',14,66,'0',[['Owner','IT head','Delivery','PM','Consultant']],'approve · decide'),
       ('WYN','A companion per role',100,66,'1',[['Senses','Recommends','Coordinates']],'context · next action'),
       ('ORCHESTRATION','Plans and decides',186,66,'1,2',[['Agents','Playbooks','Decisions','Learning']],'next best action'),
-      ('FACTORIES','Agents execute the work',272,96,'2',[['Discover','Design','Build','Data'],['QA','Deploy','Service','Govern']],'scoped · supervised'),
+      ('FACTORIES','Agents execute the work',272,96,'2',[['Discover','Design','Build','Data'],['QA','Deploy','Run','Govern']],'scoped · supervised'),
       ('MEMORY','Every decision and fix',388,66,'3',[['Graph','Twins','Scopes']],'evidence · lineage'),
       ('SYSTEMS','SAP and non-SAP',474,66,'',[['S/4HANA','ECC','BTP','Cloud ALM','Jira']],'read · write'),
     ]
