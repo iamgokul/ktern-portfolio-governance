@@ -1,0 +1,51 @@
+<!-- title: Roadmap — KTern 2.0 -->
+<section class="phero grid-bg">
+  <div class="wrap">
+    <div class="eyebrow rv">Roadmap</div>
+    <h1 class="rv d1">Wide horizon. <span class="grad">Depth first.</span></h1>
+    <p class="lede rv d2">KTern 2.0 spans the whole SAP lifecycle. We take each kind of work to supervised autonomy before we widen, so every capability we ship is one you can rely on.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <div class="head rv"><div class="eyebrow">How we choose</div><h2>The next work package must pass three tests.</h2>
+        <p>We prioritise by evidence, not ambition. A work package widens only when the one before it runs supervised on real programmes.</p></div>
+      <div class="cards rv d1" style="gap:12px">
+        <div class="card"><span class="ix">REPEATABLE</span><p style="color:var(--ink)">The same steps on every programme, so what agents learn once applies everywhere.</p></div>
+        <div class="card"><span class="ix">EFFORT-HEAVY</span><p style="color:var(--ink)">It carries enough hours that automating it changes the economics of delivery.</p></div>
+        <div class="card"><span class="ix">GOVERNABLE</span><p style="color:var(--ink)">Its output can be checked objectively, so autonomy can be earned and verified.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Autonomy by quarter</div><h2>Where each kind of work is heading.</h2></div>
+    <div class="heat rv" id="fullheat"></div>
+    <div class="legend"><span><i class="cl l1"></i>L1 Assist</span><span><i class="cl l2"></i>L2 Co-pilot</span><span><i class="cl l3"></i>L3 Supervised</span><span><i class="cl l4"></i>L4 Autonomous</span></div>
+    <div class="mrow" id="marks"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Four tracks, one plan</div><h2>Depth only counts when it is proven, safe and used.</h2></div>
+    <div class="cards c4" style="margin-top:44px">
+      <div class="card rv"><span class="ix">PRODUCT</span><h4>Autonomy depth</h4><p>Work packages climb the ladder on their evaluation sets.</p></div>
+      <div class="card rv d1"><span class="ix">PROOF</span><h4>Customer zero to customers</h4><p>KaarTech programmes first, then partner pilots, then customers.</p></div>
+      <div class="card rv d2"><span class="ix">PLATFORM</span><h4>Foundation and interoperability</h4><p>Runtime, memory, security and SAP integration mature ahead of demand.</p></div>
+      <div class="card rv d3"><span class="ix">PEOPLE</span><h4>Adoption</h4><p>Wyn becomes the way consultants and PMs work, measured weekly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ctaband dark">
+  <div class="wrap"><div class="eyebrow">Join early</div><h2>Shape the next work package with us.</h2>
+    <div class="acts"><a class="btn red" href="partners.html#models">Become a partner {{AR}}</a><a class="btn ghost" href="customers.html#start">For enterprises</a></div></div>
+</section>
+<script src="assets/roadmap.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{buildHeat(document.getElementById('fullheat'),ROADMAP);
+document.getElementById('marks').innerHTML=ROADMAP.marks.map(m=>'<div class="m rv in"><b>'+m[0]+'</b><p>'+m[1]+'</p></div>').join('')});</script>

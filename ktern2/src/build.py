@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Build KTern 2.0 sites from page fragments.
+Public site  -> ktern2/public          (pages in src/pages)
+Internal site -> /home/claude/ktern2-internal/public (pages in /home/claude/ktern2-internal/src/pages)
+"""
+import os, re, shutil, sys, html
+HERE = os.path.dirname(os.path.abspath(__file__))
+PUB_SRC = os.path.join(HERE, 'pages')
+PUB_OUT = os.path.join(HERE, '..', 'public')
+INT_SRC = '/home/claude/ktern2-internal/src/pages'
+INT_OUT = '/home/claude/ktern2-internal/public'
+
+LOGO = ('<svg viewBox="0 0 505 104" role="img" aria-label="KTern.AI"><title>KTern.AI</title>'
+ '<path class="lt" d="M163.7 93.6557C163.7 106.646 184.9 106.373 184.9 93.6557V19.6214H211.7C226.1 19.6214 226.1 0.817559 211.7 0.817559H135.4C121.4 0.817559 121.4 19.6214 135.4 19.6214H163.7V93.6557ZM295.6 102.74C311.4 102.74 310.3 83.4817 295.6 83.4817H246.4V61.4985H287.1C301.5 61.4985 301.5 42.2405 287.1 42.2405H246.4V20.3481H292.9C307.4 20.3481 307.7 1.3626 292.9 1.3626H234.9C229.3 1.3626 224.9 5.17786 224.9 10.4466V93.6557C224.9 98.7427 229.3 102.74 234.9 102.74H295.6ZM333.1 66.6763H358.4L382.7 98.2885C392.4 109.462 409.2 98.6519 400.8 87.2969L379.3 63.5878C413.5 51.1427 405.1 1.3626 364.2 1.3626H321.3C316 1.3626 311.6 5.17786 311.6 10.3557V93.5649C311.6 106.464 333.1 106.01 333.1 93.2015V66.6763V66.6763ZM333.1 19.0763H364.3C386.5 19.0763 385.2 49.871 364.3 49.871H333.1V19.0763ZM408.1 92.6565C408.1 99.1061 413.2 102.831 419 102.831C424.8 102.831 429.2 99.1969 429.2 92.6565V36.0634L482.6 97.5618C487.3 101.559 490 102.74 495.6 102.74C499.8 101.559 504.2 99.1061 504.2 92.5656V10.0832C504.2 5.2687 498.6 0 492.8 0C487.3 0 482.6 5.2687 482.6 10.0832V66.9489L429.2 6.26794C424.9 2.45267 423.6 1.18092 417.8 1.18092C409.4 1.18092 408.2 6.26794 408.2 11.5366V92.6565H408.1Z"/>'
+ '<path class="lk1" fill-rule="evenodd" d="M60.5 49.2351L118.4 103.83L60.1 87.3878L37.5 66.0405L60.5 49.2351ZM70.1 1.09009H118.4L33.7 63.0428L9.5 91.7481L13 42.8764L70.1 1.09009Z"/>'
+ '<path class="lk2" fill-rule="evenodd" d="M9.5 1.09009V39.697L32.5 22.8008L9.5 1.09009Z"/>'
+ '<path class="lk2" fill-rule="evenodd" d="M7.9 15.1702V1.09009L0 8.17558L7.9 15.1702Z"/></svg>')
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
+
+PUBLIC_NAV = [('platform.html','Platform'),('wyn.html','Wyn'),('conversion.html','Conversion'),('governance.html','Governance'),
+              ('customers.html','Customers'),('partners.html','Partners'),('roadmap.html','Roadmap')]
+INTERNAL_NAV = [('index.html','The case'),('landscape.html','Landscape'),('value.html','Value'),('people.html','People'),
+                ('org.html','Org'),('milestones.html','Milestones'),('commercial.html','Commercial'),('ask.html','The ask')]
+
+def ar(): return '<span class="ar">→</span>'
+
+def hero_svg():
+    """Home hero schematic: six layers with signals flowing down (intent) and up (evidence)."""
+    W=560; x0=18; w=W-36
+    def chip(x,y,t,cw=None):
+        cw=cw or max(44,int(len(t)*6.6)+18)
+        return f'<g class="chip"><rect x="{x}" y="{y}" width="{cw}" height="22" rx="6"/><text x="{x+cw/2}" y="{y+15}" text-anchor="middle">{html.escape(t)}</text></g>',cw
+    def chips_right(y,items,right=W-30):
+        out=[];ws=[]
+        for t in items:
+            _,cw=chip(0,0,t);ws.append(cw)
+        x=right-sum(ws)-6*(len(ws)-1)
+        for t,cw in zip(items,ws):
+            s,_=chip(x,y,t,cw);out.append(s);x+=cw+6
+        return ''.join(out)
+    L=[ # (label, title, y, h, data-l, chips rows, annotation)
+      ('PEOPLE','Lead and decide',14,66,'0',[['Owner','IT head','Delivery','PM','Consultant']],'approve · decide'),
+      ('WYN','A companion per role',100,66,'1',[['Senses','Recommends','Coordinates']],'context · next action'),
+      ('ORCHESTRATION','Plans and decides',186,66,'1,2',[['Agents','Playbooks','Decisions','Learning']],'next best action'),
+      ('FACTORIES','Agents execute the work',272,96,'2',[['Discover','Design','Build','Data'],['QA','Deploy','Govern','Run']],'scoped · supervised'),
+      ('MEMORY','Every decision and fix',388,66,'3',[['Graph','Twins','Scopes']],'evidence · lineage'),
+      ('SYSTEMS','SAP and non-SAP',474,66,'',[['S/4HANA','ECC','BTP','Cloud ALM','Jira']],'read · write'),
+    ]
+    s=[f'<svg class="schem" viewBox="0 0 {W} 556" role="img" aria-label="KTern platform layers">']
+    # wires behind
+    for wx in (150,300,450):
+        s.append(f'<line class="wire" x1="{wx}" y1="80" x2="{wx}" y2="474"/>')
+    # signals
+    for i,(wx,cls,a,b) in enumerate([(150,'dn',80,474),(300,'up',474,80),(450,'dn',80,474),(150,'dn',80,474),(450,'up',474,80),(300,'up',474,80)]):
+        beg=f'{i*0.9:.1f}s'
+        s.append(f'<circle class="{cls}" r="3.6"><animateMotion dur="4.6s" begin="{beg}" repeatCount="indefinite" path="M{wx} {a} V{b}"/></circle>')
+    for lab,tit,y,h,dl,rows,ann in L:
+        s.append(f'<g class="lyr" data-l="{dl}"><rect class="b" x="{x0}" y="{y}" width="{w}" height="{h}" rx="14"/>'
+                 f'<text class="l" x="{x0+18}" y="{y+24}">{lab}</text><text class="t" x="{x0+18}" y="{y+46}">{html.escape(tit)}</text>')
+        if len(rows)==1:
+            s.append(chips_right(y+h/2-11,rows[0]))
+        else:
+            s.append(chips_right(y+18,rows[0]));s.append(chips_right(y+48,rows[1]))
+        s.append('</g>')
+    s.append('</svg>')
+    return ''.join(s)
+
+def page(site, fname, title, body, active):
+    nav = PUBLIC_NAV if site=='public' else INTERNAL_NAV
+    links=''.join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if h==active else '', t) for h,t in nav)
+    conf = '<div class="conf">KaarTech confidential · internal investment case · not for external distribution</div>' if site=='internal' else ''
+    tag = '<span class="tag2">2.0</span>' if site=='public' else '<span class="tag2">KaarTech · internal</span>'
+    cta = ('<a class="btn ink sm cta" href="index.html#start">Book a briefing '+ar()+'</a>') if site=='public' else ('<a class="btn ink sm cta" href="ask.html">The ask '+ar()+'</a>')
+    if site=='public':
+        foot=f'''<footer class="foot"><div class="wrap">
+<div><a class="brand" href="index.html">{LOGO}</a><p style="margin-top:16px;max-width:300px;color:#9AA0A9">The agentic delivery platform for SAP. People lead. Wyn coordinates. Agents execute. KTern remembers.</p></div>
+<div><h5>Platform</h5><a href="platform.html">Platform</a><a href="wyn.html">Wyn</a><a href="conversion.html">S/4HANA conversion</a><a href="governance.html">Governance</a></div>
+<div><h5>Who it's for</h5><a href="customers.html">Enterprises</a><a href="partners.html">SI partners</a><a href="roadmap.html">Roadmap</a></div>
+<div><h5>Company</h5><a href="index.html">KTern.AI by KaarTech</a><a href="index.html#start">Book a briefing</a></div>
+<div class="fine"><span>© <span data-year></span> KTern.AI · KaarTech</span><span>Capabilities shown include items on the KTern 2.0 roadmap. Product views are illustrative and use sample data.</span></div>
+</div></footer>'''
+    else:
+        foot=f'''<footer class="foot"><div class="wrap">
+<div><a class="brand" href="index.html">{LOGO}</a><p style="margin-top:16px;max-width:300px;color:#9AA0A9">KTern 2.0 investment case for KaarTech leadership.</p></div>
+<div><h5>The case</h5><a href="index.html">Summary</a><a href="landscape.html">Landscape</a><a href="value.html">Value for KaarTech</a></div>
+<div><h5>Execution</h5><a href="people.html">People &amp; change</a><a href="org.html">Org &amp; SMEs</a><a href="milestones.html">Milestones</a></div>
+<div><h5>Decision</h5><a href="commercial.html">Commercial</a><a href="ask.html">The ask</a></div>
+<div class="fine"><span>KaarTech confidential</span><span>Figures marked <span class="tbd">to be set</span> are placeholders for Finance and leadership to confirm.</span></div>
+</div></footer>'''
+    body = body.replace('{{AR}}', ar()).replace('{{HERO_SVG}}', hero_svg())
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title><meta name="description" content="KTern 2.0 — the agentic delivery platform for SAP transformation.">
+{FONTS}<link rel="stylesheet" href="assets/site.css"><link rel="icon" href="assets/wyn.png"></head><body>
+{conf}<header class="nav"><div class="wrap"><a class="brand" href="index.html">{LOGO}{tag}</a><nav class="links">{links}</nav>{cta}<button class="burger" aria-label="Menu"><span></span></button></div></header>
+<main>{body}</main>
+{foot}
+<script src="assets/site.js"></script>
+</body></html>'''
+
+def build(site, src, out):
+    os.makedirs(os.path.join(out,'assets'), exist_ok=True)
+    if site=='internal':
+        for f in os.listdir(os.path.join(PUB_OUT,'assets')):
+            shutil.copy(os.path.join(PUB_OUT,'assets',f), os.path.join(out,'assets',f))
+    n=0
+    for f in sorted(os.listdir(src)):
+        if not f.endswith('.html'): continue
+        raw=open(os.path.join(src,f),encoding='utf-8').read()
+        m=re.match(r'<!--\s*title:(.*?)\s*-->\s*', raw)
+        title=m.group(1).strip() if m else 'KTern'
+        body=raw[m.end():] if m else raw
+        open(os.path.join(out,f),'w',encoding='utf-8').write(page(site,f,title,body,f))
+        n+=1
+    print(site, n, 'pages ->', os.path.abspath(out))
+
+if __name__=='__main__':
+    which = sys.argv[1] if len(sys.argv)>1 else 'all'
+    if which in ('all','public'): build('public', PUB_SRC, PUB_OUT)
+    if which in ('all','internal') and os.path.isdir(INT_SRC): build('internal', INT_SRC, INT_OUT)
