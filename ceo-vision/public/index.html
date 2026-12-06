@@ -190,7 +190,7 @@
       </div>
 
       <!-- Exact Vision Hero Banner (Matching Screenshot 1) -->
-      <div class="earth-horizon-bg rounded-xl px-6 py-4 text-white shadow-sm shrink-0">
+      <div id="visionHero" class="earth-horizon-bg rounded-xl px-6 py-4 text-white shadow-sm shrink-0">
         <div class="earth-horizon-arc"></div>
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="max-w-3xl">
@@ -229,8 +229,8 @@
       </div>
 
       <!-- Architectural Blueprint View (Hidden by Default) -->
-      <div id="archBlueprintContainer" class="hidden flex-1 min-h-0 exec-card p-4 bg-white flex flex-col items-center justify-center">
-        <img id="blueprintImg" src="ktern-architecture.png" alt="KTern.AI 2.0 System Architecture Blueprint" class="max-h-full max-w-full object-contain rounded-lg" onerror="this.style.display='none'; document.getElementById('blueprintFallback').classList.remove('hidden');" />
+      <div id="archBlueprintContainer" class="hidden flex-1 min-h-0 exec-card p-2 bg-white overflow-auto">
+        <img id="blueprintImg" src="ktern-architecture.png" alt="KTern.AI 2.0 System Architecture Blueprint" class="block w-full h-auto rounded-lg cursor-zoom-in" title="Click to open full size in a new tab" onclick="window.open(this.src, '_blank')" onerror="this.style.display='none'; document.getElementById('blueprintFallback').classList.remove('hidden');" />
         <div id="blueprintFallback" class="hidden text-center max-w-lg space-y-3 p-6 rounded-xl bg-slate-50 border border-slate-200">
           <div class="text-sm font-extrabold text-[#0E2841]">Enterprise Transformation Operating System — Blueprint Diagram</div>
           <p class="text-xs text-slate-600">Paste a hosted blueprint URL below if viewing offline, or switch back to <strong>Layer-by-Layer</strong> to inspect all 6 architectural layers interactively.</p>
@@ -1154,6 +1154,8 @@
       const isLayers = mode === 'layers';
       layersC.classList.toggle('hidden', !isLayers);
       blueC.classList.toggle('hidden', isLayers);
+      const hero = document.getElementById('visionHero');
+      if (hero) hero.classList.toggle('hidden', !isLayers);
 
       if (btnL && btnB) {
         btnL.className = isLayers
